@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { INSIGHT_ARTICLES, type InsightArticle } from "@/lib/insights-data";
+import { SITE_CONFIG } from "@/lib/constants";
 import styles from "./article.module.css";
 
 interface ArticlePageProps {
@@ -25,26 +26,34 @@ export async function generateMetadata({
 
   if (!article) {
     return {
-      title: "Article Not Found — Studio Journal"
+      title: "Guide Not Found"
     };
   }
 
   return {
-    title: `${article.title} — Studio Journal`,
+    title: article.title,
     description: article.excerpt,
     keywords: article.tags,
     openGraph: {
-      title: `${article.title} | Rayvix Digital Journal`,
+      title: `${article.title} | Rayvix Digital`,
       description: article.excerpt,
-      url: `https://rayvixdigital.com/insights/${article.slug}`,
-      siteName: "Rayvix Digital",
-      locale: "en_US",
+      url: `${SITE_CONFIG.url}/insights/${article.slug}`,
+      siteName: SITE_CONFIG.name,
+      locale: SITE_CONFIG.locale,
       type: "article",
       publishedTime: article.publishedDate,
-      authors: [article.author.name]
+      authors: [article.author.name],
+      images: [
+        {
+          url: `${SITE_CONFIG.url}/opengraph-image`,
+          width: 1200,
+          height: 630,
+          alt: SITE_CONFIG.name
+        }
+      ]
     },
     alternates: {
-      canonical: `/insights/${article.slug}`,
+      canonical: `${SITE_CONFIG.url}/insights/${article.slug}`,
     }
   };
 }
@@ -64,7 +73,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
 
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "TechArticle",
+    "@type": "Article",
     headline: article.title,
     description: article.excerpt,
     author: {
@@ -74,8 +83,8 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
     },
     publisher: {
       "@type": "Organization",
-      name: "Rayvix Digital",
-      url: "https://rayvixdigital.com"
+      name: SITE_CONFIG.name,
+      url: SITE_CONFIG.url
     },
     datePublished: article.publishedDate,
     articleSection: article.category,
@@ -84,7 +93,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
 
   return (
     <div className={styles.pageWrapper}>
-      {/* Schema.org TechArticle JSON-LD */}
+      {/* Schema.org Article JSON-LD */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -93,7 +102,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
       {/* ────────────────────────────────────────────────────────────
           1. ARTICLE HEADER
           ──────────────────────────────────────────────────────────── */}
-      <header className={styles.articleHeader} aria-label="Essay Overview">
+      <header className={styles.articleHeader} aria-label="Guide Overview">
         <div className={styles.headerGlow} aria-hidden="true" />
         <div className={styles.container}>
           <div className={styles.readingContainer}>
@@ -106,7 +115,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
                 /
               </span>
               <Link href="/insights" className={styles.breadcrumbLink}>
-                Insights
+                Guides
               </Link>
               <span className={styles.breadcrumbSeparator} aria-hidden="true">
                 /
@@ -142,12 +151,12 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
       {/* ────────────────────────────────────────────────────────────
           2. ARTICLE BODY CONTENT
           ──────────────────────────────────────────────────────────── */}
-      <main className={styles.contentSection} aria-label="Essay Body">
+      <main className={styles.contentSection} aria-label="Guide Body">
         <div className={styles.container}>
           <div className={styles.readingContainer}>
             {/* Key Takeaways Box */}
-            <aside className={styles.takeawaysBox} aria-label="Executive Takeaways">
-              <h2 className={styles.takeawaysHeading}>Executive Takeaways</h2>
+            <aside className={styles.takeawaysBox} aria-label="Quick Takeaways">
+              <h2 className={styles.takeawaysHeading}>Quick Takeaways</h2>
               <ul className={styles.takeawaysList}>
                 {article.keyTakeaways.map((takeaway, idx) => (
                   <li key={idx} className={styles.takeawayItem}>
@@ -186,7 +195,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
                     <div className={styles.codeBlockWrap}>
                       <div className={styles.codeHeader}>
                         <span>{section.codeSnippet.language}</span>
-                        <span>Architectural Snippet</span>
+                        <span>Code Example</span>
                       </div>
                       <pre className={styles.codeContent}>
                         <code>{section.codeSnippet.code}</code>
@@ -219,9 +228,9 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
                 <h3 className={styles.bioName}>{article.author.name}</h3>
                 <div className={styles.bioRole}>{article.author.role} • Rayvix Digital</div>
                 <p className={styles.bioDesc}>
-                  Directing software systems architecture and brand engineering at Rayvix Digital.
-                  Obsessed with zero-bloat Next.js platforms, typographic harmony, and compounding
-                  commercial leverage.
+                  Based in Mathura, helping clinics, coaching institutes and local
+                  businesses across Mathura, Agra and Noida get found on Google
+                  and turn visits into calls.
                 </p>
               </div>
             </aside>
@@ -231,9 +240,9 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
               style={{
                 marginTop: "var(--space-10)",
                 padding: "var(--space-8)",
-                backgroundColor: "var(--color-ivory)",
-                border: "1px solid var(--color-border)",
-                borderRadius: "var(--radius-xl)",
+                backgroundColor: "var(--dm-surface)",
+                border: "1px solid var(--dm-border)",
+                borderRadius: "var(--radius-sm)",
                 display: "flex",
                 flexDirection: "column",
                 gap: "var(--space-4)",
@@ -242,36 +251,36 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
               <div>
                 <span
                   style={{
-                    fontSize: "var(--text-xs)",
+                    fontSize: "0.72rem",
                     textTransform: "uppercase",
-                    letterSpacing: "var(--tracking-widest)",
-                    color: "var(--color-champagne-dark)",
-                    fontWeight: 700,
+                    letterSpacing: "0.2em",
+                    color: "var(--dm-gold)",
+                    fontWeight: 600,
                     display: "block",
                     marginBottom: "var(--space-2)",
                   }}
                 >
-                  Studio Perspective
+                  Free Presence Check
                 </span>
                 <h3
                   style={{
-                    fontFamily: "var(--font-heading)",
+                    fontFamily: "var(--dm-font-display)",
                     fontSize: "var(--text-xl)",
-                    color: "var(--color-burgundy)",
+                    color: "var(--dm-text-primary)",
                     marginBottom: "var(--space-2)",
                   }}
                 >
-                  Putting these principles into practice for your business.
+                  Want these fixes applied to your own website?
                 </h3>
                 <p
                   style={{
                     fontSize: "var(--text-sm)",
-                    color: "var(--color-warm-gray)",
+                    color: "var(--dm-text-body)",
                     lineHeight: "var(--leading-relaxed)",
                     margin: 0,
                   }}
                 >
-                  We help growing brands design, engineer, and scale enduring digital systems. Schedule a direct consultation with our principal team.
+                  Send your business name on WhatsApp and get three honest suggestions for your site or Google profile.
                 </p>
               </div>
               <div>
@@ -281,10 +290,10 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
                     display: "inline-flex",
                     alignItems: "center",
                     gap: "var(--space-2)",
-                    backgroundColor: "var(--color-burgundy)",
-                    color: "var(--color-ivory)",
+                    backgroundColor: "var(--dm-gold)",
+                    color: "var(--dm-bg)",
                     padding: "var(--space-3) var(--space-5)",
-                    borderRadius: "var(--radius-md)",
+                    borderRadius: "var(--radius-sm)",
                     fontSize: "var(--text-sm)",
                     fontWeight: 600,
                     textDecoration: "none",
@@ -315,13 +324,13 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
       {/* ────────────────────────────────────────────────────────────
           3. RELATED ESSAYS & STUDIO CTA
           ──────────────────────────────────────────────────────────── */}
-      <section className={styles.relatedSection} aria-label="Related Architectural Essays">
+      <section className={styles.relatedSection} aria-label="Related Guides">
         <div className={styles.container}>
           <div className={styles.readingContainer}>
             <div className={styles.relatedHeader}>
-              <h2 className={styles.relatedTitle}>Further Reading</h2>
+              <h2 className={styles.relatedTitle}>More Guides</h2>
               <Link href="/insights" className={styles.relatedAllLink}>
-                View All Publications →
+                View All Guides →
               </Link>
             </div>
 
@@ -331,15 +340,14 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
                   key={rel.slug}
                   href={`/insights/${rel.slug}`}
                   style={{
-                    backgroundColor: "var(--color-white)",
-                    border: "1px solid var(--color-border)",
-                    borderRadius: "var(--radius-xl)",
+                    backgroundColor: "var(--dm-surface)",
+                    border: "1px solid var(--dm-border)",
+                    borderRadius: "var(--radius-sm)",
                     padding: "var(--space-6)",
                     textDecoration: "none",
                     color: "inherit",
                     display: "flex",
-                    flexDirection: "column",
-                    boxShadow: "var(--shadow-sm)"
+                    flexDirection: "column"
                   }}
                 >
                   <span
@@ -347,7 +355,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
                       fontSize: "var(--text-xs)",
                       letterSpacing: "var(--tracking-wider)",
                       textTransform: "uppercase",
-                      color: "var(--color-champagne-dark)",
+                      color: "var(--dm-gold)",
                       fontWeight: "var(--font-semibold)",
                       marginBottom: "var(--space-2)"
                     }}
@@ -356,9 +364,9 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
                   </span>
                   <h3
                     style={{
-                      fontFamily: "var(--font-heading)",
+                      fontFamily: "var(--dm-font-display)",
                       fontSize: "var(--text-lg)",
-                      color: "var(--color-burgundy)",
+                      color: "var(--dm-text-primary)",
                       lineHeight: "var(--leading-snug)",
                       marginBottom: "var(--space-3)"
                     }}
@@ -368,12 +376,12 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
                   <span
                     style={{
                       fontSize: "var(--text-xs)",
-                      color: "var(--color-burgundy)",
+                      color: "var(--dm-gold)",
                       fontWeight: "var(--font-medium)",
                       marginTop: "auto"
                     }}
                   >
-                    Read Essay →
+                    Read guide →
                   </span>
                 </Link>
               ))}

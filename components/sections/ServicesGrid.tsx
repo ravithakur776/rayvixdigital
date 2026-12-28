@@ -14,7 +14,7 @@ export function ServicesGrid() {
         {/* Asymmetric Section Header */}
         <div className={styles.headerGrid} data-reveal="">
           <div>
-            <span className={styles.sectionLabel}>Capabilities & Disciplines</span>
+            <span className={styles.sectionLabel}>Capabilities & Services</span>
             <h2 className={styles.sectionHeading}>
               End-to-End Digital Capabilities. Built Without Compromise.
             </h2>
@@ -26,7 +26,7 @@ export function ServicesGrid() {
           </p>
         </div>
 
-        {/* 9-Cell Flat Hairline Architectural Grid */}
+        {/* 9-Cell Flat Hairline Technical Grid */}
         <div className={styles.grid} data-reveal="">
           {SERVICES_DATA.map((service) => (
             <Link
@@ -37,15 +37,15 @@ export function ServicesGrid() {
             >
               <div className={styles.cardHeader}>
                 <span className={styles.number}>{service.number}</span>
-                <span className={styles.tag}>{service.shortTag}</span>
+                <span className={styles.tag}>{service.startingPrice}</span>
               </div>
 
               <h3 className={styles.cardTitle}>{service.title}</h3>
-              <p className={styles.cardDescription}>{service.description}</p>
+              <p className={styles.cardDescription}>{service.shortLine}</p>
 
               {/* Top Deliverables (plain text, no pills) */}
               <p className={styles.deliverables}>
-                {service.deliverables.slice(0, 3).join("  ·  ")}
+                {service.included.slice(0, 3).join("  ·  ")}
               </p>
 
               {/* Action Link Footer */}
@@ -78,8 +78,8 @@ export function ServicesGrid() {
               Require a Custom Multi-Disciplinary Partnership?
             </h4>
             <p className={styles.bottomText}>
-              We craft tailored engagement models combining web architecture,
-              brand identity, and automated systems for scaling enterprises.
+              We craft tailored engagement models combining web structure,
+              brand identity, and automated systems for scaling largers.
             </p>
           </div>
 

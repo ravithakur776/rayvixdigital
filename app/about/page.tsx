@@ -6,7 +6,7 @@ import {
   TEAM_MEMBERS,
   STUDIO_PRINCIPLES,
 } from "@/lib/about-data";
-import { Button } from "@/components/ui/Button";
+import { SITE_CONFIG } from "@/lib/constants";
 import styles from "./about.module.css";
 
 export const metadata: Metadata = {
@@ -17,14 +17,14 @@ export const metadata: Metadata = {
     title: "About Our Team | Rayvix Digital",
     description:
       "Meet Ravi Thakur and the Rayvix Digital team based in Mathura, serving local businesses in Mathura, Agra and Noida.",
-    url: "https://rayvixdigital.com/about",
-    siteName: "Rayvix Digital",
-    locale: "en_IN",
+    url: `${SITE_CONFIG.url}/about`,
+    siteName: SITE_CONFIG.name,
+    locale: SITE_CONFIG.locale,
     type: "website",
-    images: [{ url: "https://rayvixdigital.com/opengraph-image", width: 1200, height: 630, alt: "Rayvix Digital" }],
+    images: [{ url: `${SITE_CONFIG.url}/opengraph-image`, width: 1200, height: 630, alt: SITE_CONFIG.name }],
   },
   alternates: {
-    canonical: "https://rayvixdigital.com/about",
+    canonical: `${SITE_CONFIG.url}/about`,
   },
 };
 
@@ -37,8 +37,8 @@ export default function AboutPage() {
       "Meet Ravi Thakur and the Rayvix Digital team based in Mathura, serving Mathura, Agra and Noida.",
     publisher: {
       "@type": "Organization",
-      name: "Rayvix Digital",
-      url: "https://rayvixdigital.com",
+      name: SITE_CONFIG.name,
+      url: SITE_CONFIG.url,
     },
   };
 
@@ -89,22 +89,19 @@ export default function AboutPage() {
             <div
               className={styles.founderPhotoPlaceholder}
               role="img"
-              aria-label="Photo placeholder for Ravi Thakur — Founder and Creative Director"
+              aria-label="Ravi Thakur — Founder and Creative Director"
             >
               <div className={styles.photoMeta}>
-                <span>PORTRAIT / 4:5</span>
+                <span>FOUNDER</span>
                 <span>MATHURA</span>
               </div>
               <div className={styles.photoCenter} aria-hidden="true">
                 <span className={styles.initials}>RT</span>
                 <span className={styles.photoRule} />
-                <span className={styles.photoLabel}>Photo Placeholder</span>
-                <span className={styles.photoHint}>
-                  Replace with a real portrait of Ravi Thakur
-                </span>
+                <span className={styles.photoLabel}>Ravi Thakur</span>
               </div>
               <div className={styles.photoFooter}>
-                <span>Ravi Thakur</span>
+                <span>Rayvix Digital</span>
               </div>
             </div>
 
@@ -145,13 +142,10 @@ export default function AboutPage() {
                 <div
                   className={styles.memberPhotoPlaceholder}
                   role="img"
-                  aria-label={`Photo placeholder for ${member.name}`}
+                  aria-label={`${member.name} — ${member.role}`}
                 >
                   <span className={styles.memberInitials} aria-hidden="true">
                     {member.initials}
-                  </span>
-                  <span className={styles.memberPlaceholderLabel}>
-                    Photo Placeholder
                   </span>
                 </div>
 
@@ -193,33 +187,6 @@ export default function AboutPage() {
                 </p>
               </article>
             ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ──────────────────────────────────────────────────
-          5. BOTTOM CTA
-          ────────────────────────────────────────────────── */}
-      <section className={styles.ctaSection} aria-label="Get a free check">
-        <div className={styles.container}>
-          <div className={styles.ctaInner}>
-            <div>
-              <h2 className={styles.ctaTitle}>
-                Want to talk directly with our team?
-              </h2>
-              <p className={styles.ctaLead}>
-                Send your business name on WhatsApp and get three honest fixes
-                for your website or Google profile.
-              </p>
-            </div>
-            <div className={styles.ctaActions}>
-              <Button href="/contact" variant="primary" size="lg">
-                Get My Free Check
-              </Button>
-              <Button href="/portfolio" variant="outline" size="lg">
-                See Our Work
-              </Button>
-            </div>
           </div>
         </div>
       </section>

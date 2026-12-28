@@ -12,18 +12,16 @@ import styles from "./Header.module.css";
 
 export function Header() {
   const pathname = usePathname();
-  const isHomeDark = pathname === "/";
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileOpen, setIsMobileOpen] = useState(false);
 
-  // Monitor scroll for subtle elevation change
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 15);
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
-    handleScroll(); // Initial check
+    handleScroll();
 
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
@@ -34,15 +32,8 @@ export function Header() {
         className={cn(styles.header, isScrolled && styles.headerScrolled)}
       >
         <div className={cn("container", styles.inner)}>
-          {/* Brand Logo */}
-          <Logo
-            variant={isHomeDark ? "dark" : "light"}
-            size="md"
-            layout="horizontal"
-            priority
-          />
+          <Logo variant="dark" size="md" layout="horizontal" priority />
 
-          {/* Desktop Navigation */}
           <nav className={styles.desktopNav} aria-label="Main Navigation">
             {NAV_LINKS.map((item) => {
               const isActive =
@@ -65,14 +56,9 @@ export function Header() {
             })}
           </nav>
 
-          {/* Actions: CTA and Mobile Menu Trigger */}
           <div className={styles.actions}>
             <div className={styles.desktopCta}>
-              <Button
-                href="/contact"
-                variant={isHomeDark ? "outlineLight" : "primary"}
-                size="sm"
-              >
+              <Button href="/contact" variant="outlineLight" size="sm">
                 Get My Free Check
               </Button>
             </div>
@@ -96,7 +82,6 @@ export function Header() {
         </div>
       </header>
 
-      {/* Mobile Navigation Drawer */}
       <MobileNav
         isOpen={isMobileOpen}
         onClose={() => setIsMobileOpen(false)}

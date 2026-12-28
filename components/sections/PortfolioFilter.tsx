@@ -30,7 +30,7 @@ export function PortfolioFilter({ initialProjects }: PortfolioFilterProps) {
   return (
     <div className={styles.filterContainer}>
       {/* Category Tabs */}
-      <div className={styles.filterTabs} role="tablist" aria-label="Filter case studies by discipline">
+      <div className={styles.filterTabs} role="tablist" aria-label="Filter case studies by category">
         {CATEGORIES.map((cat) => (
           <button
             key={cat}
@@ -53,7 +53,7 @@ export function PortfolioFilter({ initialProjects }: PortfolioFilterProps) {
           <div className={styles.emptyIcon} aria-hidden="true">✦</div>
           <h3 className={styles.emptyTitle}>Demonstrations in Development</h3>
           <p className={styles.emptyText}>
-            We are actively modeling bespoke studio concept prototypes for {activeCategory}. In the meantime, explore our active concept systems across other disciplines.
+            We are actively modeling custom studio concept prototypes for {activeCategory}. In the meantime, explore our active concept systems across other services.
           </p>
           <button
             type="button"
@@ -109,7 +109,7 @@ export function PortfolioFilter({ initialProjects }: PortfolioFilterProps) {
                 </div>
 
                 <div className={styles.linkRow}>
-                  <span>Explore Concept Architecture</span>
+                  <span>See Concept Notes</span>
                   <svg
                     className={styles.arrow}
                     width="16"

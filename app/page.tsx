@@ -10,6 +10,7 @@ import { HomePricing } from "@/components/sections/HomePricing";
 import { HomeFaq } from "@/components/sections/HomeFaq";
 import { HomeFinalCta } from "@/components/sections/HomeFinalCta";
 import { CursorGlow } from "@/components/ui/CursorGlow";
+import { SITE_CONFIG } from "@/lib/constants";
 
 export const metadata: Metadata = {
   title: {
@@ -19,12 +20,12 @@ export const metadata: Metadata = {
   description:
     "Websites that bring you calls, not just compliments. Rayvix Digital builds websites, Google Business profiles and content for clinics, coaching institutes and local businesses in Mathura, Agra and Noida.",
   alternates: {
-    canonical: "https://rayvixdigital.com",
+    canonical: SITE_CONFIG.url,
   },
   openGraph: {
-    url: "https://rayvixdigital.com",
-    locale: "en_IN",
-    siteName: "Rayvix Digital",
+    url: SITE_CONFIG.url,
+    locale: SITE_CONFIG.locale,
+    siteName: SITE_CONFIG.name,
     type: "website",
     title:
       "Rayvix Digital — Websites, Google Profiles & Content in Mathura, Agra & Noida",
@@ -32,7 +33,7 @@ export const metadata: Metadata = {
       "Rayvix Digital builds websites, Google Business profiles and content for clinics, coaching institutes and local businesses in Mathura, Agra and Noida.",
     images: [
       {
-        url: "https://rayvixdigital.com/opengraph-image",
+        url: `${SITE_CONFIG.url}/opengraph-image`,
         width: 1200,
         height: 630,
         alt: "Rayvix Digital — Websites, Google Profiles & Content in Mathura, Agra & Noida",
@@ -45,7 +46,7 @@ export const metadata: Metadata = {
       "Rayvix Digital — Websites, Google Profiles & Content in Mathura, Agra & Noida",
     description:
       "Rayvix Digital builds websites, Google Business profiles and content for clinics, coaching institutes and local businesses in Mathura, Agra and Noida.",
-    images: ["https://rayvixdigital.com/opengraph-image"],
+    images: [`${SITE_CONFIG.url}/opengraph-image`],
   },
 };
 

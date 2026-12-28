@@ -246,6 +246,41 @@
   max-width: 68%;
 }
 
+.typePanelCenter {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding-block: var(--space-6);
+}
+
+.typePanelIndex {
+  font-family: var(--dm-font-display);
+  font-size: 0.72rem;
+  font-weight: var(--font-semibold);
+  letter-spacing: 0.2em;
+  color: var(--dm-gold);
+  font-variant-numeric: tabular-nums;
+}
+
+.typePanelTitle {
+  font-family: var(--dm-font-display);
+  font-size: clamp(1.75rem, 3.2vw, 2.75rem);
+  font-weight: var(--font-bold);
+  color: var(--dm-text-primary);
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+  max-width: 18ch;
+}
+
+.typePanelRule {
+  width: 40px;
+  height: 1px;
+  background-color: var(--dm-gold);
+}
+
 .placeholderFooter {
   position: relative;
   z-index: 1;

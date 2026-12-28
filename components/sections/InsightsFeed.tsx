@@ -10,10 +10,10 @@ import {
 import styles from "./InsightsFeed.module.css";
 
 export function InsightsFeed() {
-  const [selectedCategory, setSelectedCategory] = useState<string>("All Publications");
+  const [selectedCategory, setSelectedCategory] = useState<string>("All Guides");
 
   const filteredArticles =
-    selectedCategory === "All Publications"
+    selectedCategory === "All Guides"
       ? INSIGHT_ARTICLES
       : INSIGHT_ARTICLES.filter((art) => art.category === selectedCategory);
 
@@ -23,7 +23,7 @@ export function InsightsFeed() {
       <div
         className={styles.filterWrap}
         role="tablist"
-        aria-label="Filter insights by discipline"
+        aria-label="Filter guides by topic"
       >
         <div className={styles.pillsList}>
           {INSIGHT_CATEGORIES.map((cat) => {
@@ -75,7 +75,7 @@ export function InsightsFeed() {
                 </div>
 
                 <span className={styles.readLink}>
-                  Read Essay
+                  Read guide
                   <svg
                     width="12"
                     height="12"
@@ -98,7 +98,7 @@ export function InsightsFeed() {
         </div>
       ) : (
         <div className={styles.emptyState}>
-          <p>No essays published in this category yet.</p>
+          <p>No guides in this topic yet.</p>
         </div>
       )}
     </div>

@@ -1,6 +1,6 @@
 /* ============================================================
-   RAYVIX DIGITAL — Portfolio Page (Proof-First Layout)
-   Clean flat surfaces, 1px borders, no AI poster images.
+   RAYVIX DIGITAL — Portfolio Page (Proof-First, Zero Placeholders)
+   Clean flat surfaces, dark typographic project panels, 1px borders.
    ============================================================ */
 
 .pageWrapper {
@@ -8,14 +8,11 @@
   color: var(--color-text-primary);
 }
 
-/* ──────────────────────────────────────────────────
-   1. HEADER
-   ────────────────────────────────────────────────── */
-
+/* Header */
 .pageHeader {
   padding-top: var(--space-20);
   padding-bottom: var(--space-14);
-  background-color: var(--color-ivory);
+  background-color: var(--dm-bg);
   border-bottom: 1px solid var(--color-border);
 }
 
@@ -30,7 +27,7 @@
   font-weight: var(--font-semibold);
   letter-spacing: var(--tracking-widest);
   text-transform: uppercase;
-  color: var(--color-champagne-dark);
+  color: var(--dm-gold);
   margin-bottom: var(--space-3);
 }
 
@@ -38,7 +35,7 @@
   font-family: var(--font-heading);
   font-size: clamp(2.25rem, 4.8vw, 3.75rem);
   font-weight: var(--font-bold);
-  color: var(--color-burgundy);
+  color: var(--dm-text-primary);
   line-height: 1.08;
   letter-spacing: var(--tracking-tight);
   margin-bottom: var(--space-5);
@@ -52,63 +49,7 @@
   max-width: 60ch;
 }
 
-/* ──────────────────────────────────────────────────
-   2. RESULTS STRIP (PLACEHOLDERS)
-   ────────────────────────────────────────────────── */
-
-.resultsSection {
-  padding-block: var(--space-12);
-  background-color: var(--color-white);
-  border-bottom: 1px solid var(--color-border);
-}
-
-.resultsGrid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: var(--space-6);
-  max-width: 780px;
-}
-
-.resultItem {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
-  padding-right: var(--space-6);
-  border-right: 1px solid var(--color-border);
-}
-
-.resultItem:last-child {
-  border-right: none;
-  padding-right: 0;
-}
-
-.resultValue {
-  font-family: var(--font-heading);
-  font-size: clamp(1.75rem, 3.5vw, 2.75rem);
-  font-weight: var(--font-bold);
-  color: var(--color-burgundy);
-  line-height: 1.1;
-}
-
-.resultLabel {
-  font-size: var(--text-xs);
-  font-weight: var(--font-semibold);
-  letter-spacing: var(--tracking-wider);
-  text-transform: uppercase;
-  color: var(--color-warm-gray);
-}
-
-.resultsNote {
-  margin-top: var(--space-5);
-  font-size: var(--text-xs);
-  color: var(--color-warm-gray);
-  letter-spacing: 0.02em;
-}
-
-/* ──────────────────────────────────────────────────
-   3. SECTIONS & HEADERS
-   ────────────────────────────────────────────────── */
-
+/* Sections */
 .projectsSection {
   padding-block: var(--space-20);
   background-color: var(--color-bg-primary);
@@ -116,7 +57,7 @@
 
 .conceptsSection {
   padding-block: var(--space-20);
-  background-color: var(--color-ivory-warm);
+  background-color: var(--dm-surface);
   border-top: 1px solid var(--color-border);
 }
 
@@ -129,7 +70,7 @@
   font-family: var(--font-heading);
   font-size: clamp(1.85rem, 3.4vw, 2.75rem);
   font-weight: var(--font-bold);
-  color: var(--color-burgundy);
+  color: var(--dm-text-primary);
   line-height: 1.15;
   letter-spacing: var(--tracking-tight);
   margin-bottom: var(--space-3);
@@ -142,23 +83,100 @@
   max-width: 60ch;
 }
 
-/* ──────────────────────────────────────────────────
-   4. CARDS & SCREENSHOT SLOTS
-   ────────────────────────────────────────────────── */
-
-.projectGrid {
-  display: grid;
-  grid-template-columns: 1fr;
+/* Live Demo Card */
+.liveList {
+  display: flex;
+  flex-direction: column;
   gap: var(--space-8);
 }
 
+.liveCard {
+  display: grid;
+  grid-template-columns: 1fr;
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.typePanel {
+  background-color: #0B090A;
+  background-image: radial-gradient(
+    ellipse 70% 60% at 85% 15%,
+    rgba(74, 14, 23, 0.42) 0%,
+    transparent 65%
+  );
+  color: #F4EFE6;
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 280px;
+}
+
+.panelTop,
+.panelBottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #A9A29B;
+}
+
+.panelTop {
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid rgba(244, 239, 230, 0.12);
+}
+
+.panelBottom {
+  padding-top: var(--space-3);
+  border-top: 1px solid rgba(244, 239, 230, 0.12);
+}
+
+.panelBadge {
+  font-size: 0.65rem;
+  font-weight: var(--font-semibold);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #C8AD8D;
+  border: 1px solid rgba(200, 173, 141, 0.45);
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+}
+
+.panelCenter {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding-block: var(--space-6);
+}
+
+.panelTitle {
+  font-family: var(--font-heading);
+  font-size: clamp(1.85rem, 3.2vw, 2.75rem);
+  font-weight: var(--font-bold);
+  color: #F4EFE6;
+  line-height: 1.08;
+}
+
+.panelRule {
+  width: 36px;
+  height: 1px;
+  background-color: #C8AD8D;
+}
+
+/* Concept Grid */
 .conceptGrid {
   display: grid;
   grid-template-columns: 1fr;
   gap: var(--space-8);
 }
 
-.projectCard,
 .conceptCard {
   display: flex;
   flex-direction: column;
@@ -168,84 +186,31 @@
   overflow: hidden;
 }
 
-.projectCardPlaceholder {
-  border-style: dashed;
-  border-color: var(--color-champagne);
-}
-
-.screenshotSlot,
-.conceptSlot {
-  aspect-ratio: 16 / 10;
-  background-color: var(--color-ivory-warm);
-  border-bottom: 1px solid var(--color-border);
-  padding: var(--space-5);
+.conceptPanel {
+  aspect-ratio: 16 / 9;
+  background-color: #0B090A;
+  background-image: radial-gradient(
+    ellipse 70% 60% at 85% 15%,
+    rgba(74, 14, 23, 0.36) 0%,
+    transparent 65%
+  );
+  padding: var(--space-6);
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-}
-
-.conceptSlot {
-  background-color: var(--color-ivory);
   justify-content: center;
   align-items: flex-start;
-  gap: var(--space-2);
-}
-
-.slotTop {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
   gap: var(--space-3);
-  font-size: 0.68rem;
-  font-weight: var(--font-semibold);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--color-warm-gray);
-  padding-bottom: var(--space-3);
-  border-bottom: 1px solid var(--color-border);
 }
 
-.slotBadge,
-.conceptTag {
-  font-size: 0.65rem;
-  font-weight: var(--font-semibold);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--color-burgundy);
-  border: 1px solid var(--color-champagne);
-  background-color: var(--color-white);
-  padding: 2px 8px;
-  border-radius: var(--radius-sm);
+.conceptPanelTitle {
+  font-family: var(--font-heading);
+  font-size: clamp(1.5rem, 2.4vw, 2.15rem);
+  font-weight: var(--font-bold);
+  color: #F4EFE6;
+  line-height: 1.15;
 }
 
-.slotCenter {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--space-2);
-  padding-block: var(--space-4);
-}
-
-.slotRule {
-  width: 28px;
-  height: 1px;
-  background-color: var(--color-champagne-dark);
-}
-
-.slotTitle {
-  font-size: 0.72rem;
-  font-weight: var(--font-semibold);
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--color-burgundy);
-}
-
-.slotHint {
-  font-size: var(--text-xs);
-  color: var(--color-warm-gray);
-  max-width: 34ch;
-}
-
+/* Card Body */
 .cardBody {
   padding: var(--space-6);
   display: flex;
@@ -266,7 +231,7 @@
   font-weight: var(--font-semibold);
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--color-champagne-dark);
+  color: var(--dm-gold);
 }
 
 .dot {
@@ -281,7 +246,7 @@
   font-family: var(--font-heading);
   font-size: var(--text-2xl);
   font-weight: var(--font-bold);
-  color: var(--color-burgundy);
+  color: var(--dm-text-primary);
   line-height: 1.2;
   margin: 0;
 }
@@ -332,12 +297,6 @@
   margin-top: auto;
 }
 
-.slotActionNote {
-  font-size: var(--text-xs);
-  color: var(--color-warm-gray);
-  font-style: italic;
-}
-
 .conceptLink {
   display: inline-flex;
   align-items: center;
@@ -345,20 +304,17 @@
   font-weight: var(--font-semibold);
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--color-burgundy);
+  color: var(--dm-text-primary);
   text-decoration: none;
   border-bottom: 1px solid var(--color-champagne);
   padding-bottom: 2px;
 }
 
 .conceptLink:hover {
-  color: var(--color-burgundy-light);
+  color: var(--dm-gold);
 }
 
-/* ──────────────────────────────────────────────────
-   5. BOTTOM CTA
-   ────────────────────────────────────────────────── */
-
+/* Bottom CTA */
 .ctaSection {
   padding-block: var(--space-16);
   background-color: var(--color-white);
@@ -376,7 +332,7 @@
 .ctaHeading {
   font-family: var(--font-heading);
   font-size: clamp(1.5rem, 3vw, 2.25rem);
-  color: var(--color-burgundy);
+  color: var(--dm-text-primary);
   margin-bottom: var(--space-2);
 }
 
@@ -386,10 +342,6 @@
   max-width: 52ch;
   margin: 0;
 }
-
-/* ──────────────────────────────────────────────────
-   RESPONSIVE
-   ────────────────────────────────────────────────── */
 
 @media (min-width: 768px) {
   .conceptGrid {
@@ -402,27 +354,8 @@
   }
 }
 
-@media (min-width: 1024px) {
-  .projectGrid {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-
-@media (max-width: 639px) {
-  .resultsGrid {
-    grid-template-columns: 1fr;
-    gap: var(--space-5);
-  }
-
-  .resultItem {
-    border-right: none;
-    padding-right: 0;
-    padding-bottom: var(--space-4);
-    border-bottom: 1px solid var(--color-border);
-  }
-
-  .resultItem:last-child {
-    border-bottom: none;
-    padding-bottom: 0;
+@media (min-width: 900px) {
+  .liveCard {
+    grid-template-columns: 1.15fr 1fr;
   }
 }

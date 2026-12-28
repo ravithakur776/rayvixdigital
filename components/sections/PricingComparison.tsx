@@ -24,19 +24,19 @@ export function PricingComparison() {
             </th>
             <th scope="col" className={styles.thTier}>
               <span className={styles.tierHeadTitle}>Foundational</span>
-              <span className={styles.tierHeadPrice}>Custom Quote</span>
+              <span className={styles.tierHeadPrice}>From ₹15,000</span>
             </th>
             <th
               scope="col"
               className={`${styles.thTier} ${styles.thTierPopular}`}
             >
-              <span className={styles.popularBadgeSm}>Flagship</span>
-              <span className={styles.tierHeadTitle}>Flagship Platform</span>
-              <span className={styles.tierHeadPrice}>Custom Quote</span>
+              <span className={styles.popularBadgeSm}>Featured</span>
+              <span className={styles.tierHeadTitle}>Growth Website</span>
+              <span className={styles.tierHeadPrice}>From ₹15,000</span>
             </th>
             <th scope="col" className={styles.thTier}>
-              <span className={styles.tierHeadTitle}>Enterprise</span>
-              <span className={styles.tierHeadPrice}>Custom Quote</span>
+              <span className={styles.tierHeadTitle}>Custom</span>
+              <span className={styles.tierHeadPrice}>Custom</span>
             </th>
           </tr>
         </thead>

@@ -1,11 +1,12 @@
 /* ============================================================
-   RAYVIX DIGITAL — Services Data & Specifications
-   Single source of truth for the studio's 9 core capability areas.
+   RAYVIX DIGITAL — Services Data (Single 6-Service Taxonomy)
+   Shared across Homepage, Services page, Service detail pages,
+   Footer, Contact Form, and Sitemap.
    ============================================================ */
 
-export interface ServiceFeature {
-  title: string;
-  description: string;
+export interface WhoItIsFor {
+  audience: string;
+  need: string;
 }
 
 export interface ServiceFAQ {
@@ -14,485 +15,304 @@ export interface ServiceFAQ {
 }
 
 export interface ServiceDetail {
-  slug: string;
+  slug:
+    | "websites"
+    | "branding"
+    | "google-profile-local-seo"
+    | "reels-content"
+    | "ads"
+    | "whatsapp-automation";
   number: string;
   title: string;
-  shortTag: string;
-  tagline: string;
-  description: string;
-  longDescription: string;
-  deliverables: string[];
-  features: ServiceFeature[];
-  outcomes: string[];
+  shortLine: string;
+  intro: string;
+  whoItIsFor: WhoItIsFor[];
+  included: string[];
+  timeline: string;
+  startingPrice: string;
+  priceNote: string;
+  whatsappMessage: string;
   faqs: ServiceFAQ[];
 }
 
 export const SERVICES_DATA: ServiceDetail[] = [
   {
-    slug: "web-development",
+    slug: "websites",
     number: "01",
-    title: "Web Development",
-    shortTag: "Engineering",
-    tagline: "High-Performance Digital Architecture Built to Scale",
-    description:
-      "Bespoke websites and web applications engineered with Next.js, React, and pure CSS. Sub-second page speeds, seamless responsive fluidity, and clean architecture without bloated page builders.",
-    longDescription:
-      "We build tailored digital flagships that position your brand ahead of the competition. By pairing cutting-edge Next.js App Router performance with tailor-crafted CSS modules, your site achieves stellar Core Web Vitals, bulletproof reliability, and effortless lead conversion across every device.",
-    deliverables: [
-      "Custom Next.js & React Architecture",
-      "Headless CMS & Content Workflows",
-      "Sub-Second Speed & Core Web Vitals",
-      "Dynamic Portals & Custom Web Apps",
-      "Accessible Semantic HTML5 Standards",
-    ],
-    features: [
+    title: "Websites",
+    shortLine:
+      "Fast, mobile-friendly websites built to turn visitors into phone calls and WhatsApp enquiries.",
+    intro:
+      "Most people open your website on their phone in a few seconds. We build clean, fast websites with clear service details, trust points and one-tap call and WhatsApp buttons.",
+    whoItIsFor: [
       {
-        title: "Zero-Bloat Performance",
-        description:
-          "Handcrafted CSS and optimized script payloads deliver lightning-fast first contentful paint and frictionless user navigation.",
+        audience: "Clinics & Doctors",
+        need: "Clear timings, doctor profile, treatments list and one-tap appointment booking.",
       },
       {
-        title: "Omni-Device Responsiveness",
-        description:
-          "Pixel-perfect adaptations for mobile, tablet, and ultra-wide cinematic desktop displays.",
+        audience: "Coaching Institutes",
+        need: "Course pages, batch timings, fee enquiry form and direct WhatsApp callback.",
       },
       {
-        title: "Secure API & Headless Integrations",
-        description:
-          "Seamless connections to Stripe, Supabase, HubSpot, Webhooks, and custom REST/GraphQL backends.",
+        audience: "Local Shops & Services",
+        need: "A clean online storefront with location map, photos and quick customer contact.",
       },
     ],
-    outcomes: [
-      "Significantly faster load times compared to template-heavy site builders",
-      "Stronger search foundation and user engagement through superior Core Web Vitals",
-      "Significantly reduced bounce rates on mobile traffic",
+    included: [
+      "Mobile-first pages designed around your services and location",
+      "Direct Call and WhatsApp buttons on every page",
+      "Google Maps embed, timings and contact form",
+      "Fast static build with clean code you fully own",
+      "Basic Google search setup (titles, descriptions, sitemap)",
+      "Simple walkthrough so your team knows how everything works",
     ],
+    timeline: "2 to 4 weeks",
+    startingPrice: "From ₹15,000",
+    priceNote: "One-time build. Optional Care Plan from ₹2,999/month.",
+    whatsappMessage: "Hi Ravi, I want to ask about Websites for my business.",
     faqs: [
       {
-        question: "Why does Rayvix build custom code instead of using WordPress or Wix?",
+        question: "Will the website work well on cheap Android phones?",
         answer:
-          "Custom Next.js platforms offer unparalleled speed, security, and brand distinction. Unlike template site builders, custom platforms never suffer from plugin bloat, security exploits, or rigid design constraints.",
+          "Yes. Every page is tested for mobile screens first and kept lightweight so it opens quickly on mobile data.",
       },
       {
-        question: "Can our team easily edit text, images, and blog posts?",
+        question: "Do I own the domain and website code?",
         answer:
-          "Yes. We configure intuitive headless CMS solutions (such as Sanity or custom admin panels) allowing your team to publish updates effortlessly without writing code.",
+          "Yes. Your domain stays in your name and all custom code is handed over to you upon completion.",
       },
     ],
   },
   {
-    slug: "creative-direction",
+    slug: "branding",
     number: "02",
-    title: "Creative Direction",
-    shortTag: "Aesthetics",
-    tagline: "Visionary Storytelling & Visual Art Direction",
-    description:
-      "Transforming brand perception through cohesive visual language, cinematic campaign design, editorial art direction, and immersive digital narrative.",
-    longDescription:
-      "Our creative direction unifies every client touchpoint into a singular, unforgettable brand world. We direct aesthetics, typography, palette curation, photography guidelines, and digital motion to establish unquestioned authority in your category.",
-    deliverables: [
-      "Comprehensive Visual Guidelines",
-      "Editorial Art Direction & Palette Rules",
-      "Campaign Concept & Storyboarding",
-      "Motion & Micro-Interaction Design",
-      "Digital Asset & Media Direction",
-    ],
-    features: [
+    title: "Branding",
+    shortLine:
+      "Clean logos, colours and graphics that make your business look reliable online and offline.",
+    intro:
+      "People decide whether to trust a business in seconds. Consistent logos, colours, visiting cards and social templates make you look organized and memorable everywhere.",
+    whoItIsFor: [
       {
-        title: "Category-Defining Aesthetics",
-        description:
-          "We steer your visual identity away from commoditized trends toward enduring prestige and elegance.",
+        audience: "Clinics & Doctors",
+        need: "Calm, trustworthy logo, clinic signage style and clean prescription/post headers.",
       },
       {
-        title: "Cinematic Atmosphere",
-        description:
-          "Curated lighting, editorial moodboards, and cohesive sensory elements that resonate with discerning clientele.",
+        audience: "Coaching Institutes",
+        need: "Sharp institute identity, pamphlet designs and result-announcement templates.",
       },
       {
-        title: "Cross-Channel Harmony",
-        description:
-          "Consistent visual execution across your website, social campaigns, advertising, and investor collateral.",
+        audience: "Local Shops & Services",
+        need: "Readable logo, WhatsApp DP, menu/price-list layouts and clean packaging cues.",
       },
     ],
-    outcomes: [
-      "Immediate elevation in perceived brand value",
-      "Ability to command premium price points",
-      "Cohesive brand expression across all marketing channels",
+    included: [
+      "Primary logo plus dark and light versions for print and web",
+      "Brand colour palette and easy-to-read font pairing",
+      "Social media profile photo and highlight cover set",
+      "Simple brand sheet so future printers and designers stay consistent",
+      "Source files in PNG, SVG and PDF formats",
     ],
+    timeline: "1 to 2 weeks",
+    startingPrice: "Quoted upfront",
+    priceNote: "Written fixed quote after a quick WhatsApp check. Care Plan from ₹2,999/month.",
+    whatsappMessage: "Hi Ravi, I want to ask about Branding for my business.",
     faqs: [
       {
-        question: "What is the difference between Creative Direction and Graphic Design?",
+        question: "Can you refresh my old logo without changing it completely?",
         answer:
-          "Graphic design executes individual assets. Creative direction defines the overarching strategic vision, psychological tone, and sensory standard that guides all design, copy, and interaction.",
+          "Yes. We can clean up your existing name or mark so regular customers still recognize you right away.",
       },
       {
-        question: "How do you ensure the creative direction aligns with our business goals?",
+        question: "Do I get editable files for printing boards and cards?",
         answer:
-          "We begin with in-depth market positioning and audience psychology audits before drafting any creative concepts, ensuring beauty serves commercial outcomes.",
+          "Yes. You receive print-ready vector files you can share with any local printer.",
       },
     ],
   },
   {
-    slug: "brand-identity",
+    slug: "google-profile-local-seo",
     number: "03",
-    title: "Brand Identity",
-    shortTag: "Identity",
-    tagline: "Definitive Brand Systems That Command Attention",
-    description:
-      "Enduring logo marks, bespoke typography hierarchies, color psychology systems, and comprehensive design tokens engineered to stand the test of time.",
-    longDescription:
-      "A great brand identity is an unfair commercial advantage. We engineer timeless identity systems—from bespoke monograms and responsive logomarks to custom typography pairings and full design token libraries—giving your business an unmistakable presence.",
-    deliverables: [
-      "Primary Logo, Secondary Marks & Monograms",
-      "Bespoke Typography Hierarchy & Font Pairing",
-      "Full Color System & Semantic Tokens",
-      "Comprehensive Brand Style Bible (PDF & Web)",
-      "Digital & Print-Ready Vector Asset Suite",
-    ],
-    features: [
+    title: "Google Profile & Local SEO",
+    shortLine:
+      "Complete setup, photos, hours and updates so nearby customers find you first on Google Maps.",
+    intro:
+      "When someone searches 'clinic near me' or 'coaching in Mathura', Google Maps decides who gets the first call. We clean up your profile, categories, photos and local pages.",
+    whoItIsFor: [
       {
-        title: "Symbolic Monograms & Marks",
-        description:
-          "Iconic vector marks that remain crisp and legible from 16px favicons to billboard displays.",
+        audience: "Clinics & Doctors",
+        need: "Accurate timings, services list, real clinic photos and easy review links for patients.",
       },
       {
-        title: "Living Design Token Systems",
-        description:
-          "Production-ready CSS tokens exported directly into code for instant, unified frontend deployment.",
+        audience: "Coaching Institutes",
+        need: "Stronger Maps visibility around exam seasons and clear address/directions.",
       },
       {
-        title: "Psychological Color Stratification",
-        description:
-          "Strategic color palettes engineered to evoke trust, prestige, and high conversion probability.",
+        audience: "Local Shops & Services",
+        need: "Updated phone number, products, categories and weekly updates that build local trust.",
       },
     ],
-    outcomes: [
-      "Instantly recognizable brand recall in competitive markets",
-      "Seamless alignment across marketing and engineering teams",
-      "Scalable asset system ready for trademark registration",
+    included: [
+      "Complete Google Business Profile audit and category cleanup",
+      "Services, products, business hours and contact link setup",
+      "Photo guidance and branded cover/post uploads",
+      "Direct Google review link plus a polite review-request message template",
+      "Local search basics on your website (Mathura, Agra or Noida pages)",
     ],
+    timeline: "1 to 2 weeks for setup",
+    startingPrice: "From ₹2,999/month",
+    priceNote: "Included in our ongoing Care Plan; Growth Plan starts at ₹7,999/month.",
+    whatsappMessage:
+      "Hi Ravi, I want to ask about Google Profile & Local SEO for my business.",
     faqs: [
       {
-        question: "What files and formats do we receive upon completion?",
+        question: "Can you guarantee #1 ranking on Google Maps?",
         answer:
-          "You receive complete vector packages (SVG, EPS, PDF) along with high-res PNG, WebP, favicon packages, and our interactive brand guide book.",
+          "No honest team can guarantee #1. We fix every technical and profile gap properly so your business has the strongest chance to appear in local searches.",
       },
       {
-        question: "Can you rebrand an existing established company without losing equity?",
+        question: "Will the Google Business Profile stay in my Gmail account?",
         answer:
-          "Absolutely. We specialize in brand evolution—modernizing outdated marks while preserving the recognizable equity your customers trust.",
+          "Always. You remain the primary owner and simply grant us manager access while we work.",
       },
     ],
   },
   {
-    slug: "digital-marketing",
+    slug: "reels-content",
     number: "04",
-    title: "Digital Marketing",
-    shortTag: "Growth",
-    tagline: "High-ROI Performance Marketing & Funnel Architecture",
-    description:
-      "Data-driven paid media, multi-stage acquisition funnels, retargeting engines, and conversion rate optimization designed to capture qualified high-value demand.",
-    longDescription:
-      "We cut through marketing noise with laser-focused acquisition strategies. From Google Search intent targeting to Meta and LinkedIn performance campaigns, we engineer full-funnel customer journeys with rigorous attribution and conversion rate optimization.",
-    deliverables: [
-      "Paid Search & Social Campaign Management",
-      "Full-Funnel Conversion Architecture",
-      "High-Converting Landing Page Design",
-      "Automated Retargeting & Nurture Loops",
-      "Attribution & Analytics Dashboard Setup",
-    ],
-    features: [
+    title: "Reels & Content",
+    shortLine:
+      "Simple posts and short videos that explain what you offer and help people remember your name.",
+    intro:
+      "You do not need dancing trends or noisy templates. Clear, honest reels and informative posts answer real customer questions and keep your page active every week.",
+    whoItIsFor: [
       {
-        title: "Intent-Driven Targeting",
-        description:
-          "Capturing in-market buyers actively searching for your high-ticket products and services.",
+        audience: "Clinics & Doctors",
+        need: "Short educational clips explaining common problems, timings and when to visit.",
       },
       {
-        title: "Continuous CRO Testing",
-        description:
-          "A/B testing headlines, CTA friction, and form ergonomics to extract maximum value from ad spend.",
+        audience: "Coaching Institutes",
+        need: "Quick tip reels, faculty intros, batch announcements and student info posts.",
       },
       {
-        title: "Clear Multi-Touch Attribution",
-        description:
-          "Transparent reporting that tracks actual customer acquisition cost (CAC) and customer lifetime value (LTV).",
+        audience: "Local Shops & Services",
+        need: "Clear product showcases, new arrivals and offer posts ready for Instagram and WhatsApp Status.",
       },
     ],
-    outcomes: [
-      "Drastic reduction in customer acquisition cost (CAC)",
-      "Predictable pipeline of qualified commercial inquiries",
-      "Maximized return on advertising spend (ROAS)",
+    included: [
+      "Monthly topic plan written in plain English or Hindi",
+      "Short reel editing with clean subtitles and matching brand colours",
+      "Simple carousel and single-image graphics for Instagram and WhatsApp",
+      "Clear captions with location tags for Mathura, Agra or Noida",
+      "Scheduled posting checklist or direct publishing support",
     ],
+    timeline: "Ongoing monthly cycle",
+    startingPrice: "From ₹7,999/month",
+    priceNote: "Available inside our Growth Plan. Custom monthly volume quoted upfront.",
+    whatsappMessage:
+      "Hi Ravi, I want to ask about Reels & Content for my business.",
     faqs: [
       {
-        question: "Which platforms do you run ad campaigns on?",
+        question: "Can posts and captions be written in Hindi or Hinglish?",
         answer:
-          "We specialize in Google Search & Display, Meta (Instagram & Facebook), and LinkedIn, tailored strictly to where your ideal customers spend their decision-making time.",
+          "Yes. We write in English, Hindi or Hinglish depending on what your local customers actually read.",
       },
       {
-        question: "How quickly can we expect measurable results?",
+        question: "Do you buy followers or fake views?",
         answer:
-          "Paid search and acquisition funnels typically produce qualified leads within the first 14 days following launch and initial data calibration.",
+          "Never. We only make real content aimed at genuine customers in your city.",
       },
     ],
   },
   {
-    slug: "social-media",
+    slug: "ads",
     number: "05",
-    title: "Social Media",
-    shortTag: "Presence",
-    tagline: "Authority Social Management & Community Growth",
-    description:
-      "Strategic social architectures that turn social profiles into high-trust client acquisition channels through compelling narratives, executive positioning, and consistent momentum.",
-    longDescription:
-      "Social media for premium brands requires restraint and polish. We build content ecosystems that establish founder authority, demonstrate craft mastery, and keep your business top-of-mind with prospective enterprise buyers.",
-    deliverables: [
-      "Social Content Calendar & Strategy",
-      "Executive & Founder Personal Branding",
-      "High-Fidelity Visual Templates & Reels Design",
-      "Community Engagement Protocols",
-      "Monthly Growth & Sentiment Reporting",
-    ],
-    features: [
+    title: "Ads",
+    shortLine:
+      "Google and Instagram ads aimed at people in your city who are ready to call or enquire.",
+    intro:
+      "Boosting random posts wastes money. We set up focused local campaigns pointing to a clean call, WhatsApp or enquiry page — with full transparency on your ad spend.",
+    whoItIsFor: [
       {
-        title: "Thought Leadership Publishing",
-        description:
-          "Deep-dive threads, carousel breakdowns, and case study highlights that position your firm as the foremost expert.",
+        audience: "Clinics & Doctors",
+        need: "Targeted search and local awareness ads for specific treatments and appointments.",
       },
       {
-        title: "Visual Elegance in the Feed",
-        description:
-          "Bespoke layouts matching your brand's editorial guidelines, avoiding cheap clickbait formats.",
+        audience: "Coaching Institutes",
+        need: "Admission-season campaigns targeting students and parents within your radius.",
       },
       {
-        title: "Inbound Lead Routing",
-        description:
-          "Strategic CTA prompts that guide social viewers into your qualification funnels.",
+        audience: "Local Shops & Services",
+        need: "Offer and festival campaigns driving WhatsApp messages and store visits.",
       },
     ],
-    outcomes: [
-      "Consistent organic inbound deal flow from social channels",
-      "Reinforced social proof for clients researching your reputation",
-      "Dramatically improved engagement from decision-makers",
+    included: [
+      "City and radius targeting for Mathura, Agra or Noida",
+      "Ad copy and clean static or short-video creatives",
+      "Direct setup for Click-to-WhatsApp, Call or website enquiry ads",
+      "Clear monthly summary showing spend, clicks and enquiries",
+      "Your ad account stays owned directly by you",
     ],
+    timeline: "1 week to set up, monthly management",
+    startingPrice: "From ₹7,999/month",
+    priceNote: "Management fee starts inside Growth Plan. Ad spend is paid directly by you to Google/Meta.",
+    whatsappMessage: "Hi Ravi, I want to ask about Ads for my business.",
     faqs: [
       {
-        question: "Do you handle content posting or just design the assets?",
+        question: "Is ad budget included in the monthly fee?",
         answer:
-          "We offer end-to-end management, from strategy and visual production to scheduling, copy crafting, and community interaction.",
+          "No. You pay Google or Meta directly from your own card or account so you see every rupee spent clearly.",
       },
       {
-        question: "Can you help our founders build personal LinkedIn brands?",
+        question: "Can I pause ads anytime?",
         answer:
-          "Yes, executive personal branding is one of our highest-impact specialties for B2B and high-ticket service companies.",
+          "Yes. Campaigns run inside your own account and can be paused whenever seats or slots are full.",
       },
     ],
   },
   {
-    slug: "seo",
+    slug: "whatsapp-automation",
     number: "06",
-    title: "SEO & Search",
-    shortTag: "Visibility",
-    tagline: "Strategic Search Visibility & Local Business Footprint",
-    description:
-      "Technical SEO architecture, Google Business Profile optimization, structured data schemas, and content strategies designed to build sustainable organic discovery.",
-    longDescription:
-      "Sustainable organic search traffic is built on technical excellence and semantic relevance. We optimize site architecture, metadata, schema markup, and Google Business Profiles to ensure your business is easily discoverable by high-intent local and national clients.",
-    deliverables: [
-      "Comprehensive Technical SEO Audit",
-      "Google Maps & Local Pack Optimization",
-      "Semantic Schema Markup (JSON-LD)",
-      "High-Intent Keyword Strategy & Mapping",
-      "Competitor Gap Analysis & Link Architecture",
-    ],
-    features: [
+    title: "WhatsApp Automation",
+    shortLine:
+      "Instant enquiry alerts and auto-replies so you never lose a lead while busy with customers.",
+    intro:
+      "When someone messages late at night or while you are with a patient or class, waiting hours costs the sale. We set up simple instant replies, menus and enquiry alerts.",
+    whoItIsFor: [
       {
-        title: "Technical Search Hygiene",
-        description:
-          "Zero crawl errors, canonical optimization, optimized internal link graphs, and clean server-rendered HTML.",
+        audience: "Clinics & Doctors",
+        need: "Auto-reply with timings, address, fee info and quick appointment request prompts.",
       },
       {
-        title: "Google Maps & Local Optimization",
-        description:
-          "Targeted local SEO strategies covering regional and multi-location business footprints.",
+        audience: "Coaching Institutes",
+        need: "Instant course details, batch timings and demo-class registration replies.",
       },
       {
-        title: "Entity & Schema Structuring",
-        description:
-          "Rich snippets, organization schemas, and service taxonomy that modern search engines readily parse.",
+        audience: "Local Shops & Services",
+        need: "Quick greetings, location pin, catalogue links and instant lead alerts to your phone.",
       },
     ],
-    outcomes: [
-      "Substantially improved local search presence and map visibility",
-      "Sustainable compound organic discovery without continuous ad spend",
-      "Steady stream of qualified inbound calls and enquiries",
+    included: [
+      "WhatsApp Business greeting and away-message setup",
+      "Quick-reply buttons for timings, location, fees and booking",
+      "Website form-to-WhatsApp routing so leads land directly in chat",
+      "Simple notification flow so your team never misses a new message",
+      "Clear handover guide in Hindi or English",
     ],
+    timeline: "3 to 7 days",
+    startingPrice: "From ₹2,999/month",
+    priceNote: "Basic setup quoted upfront or included with ongoing Care/Growth plans.",
+    whatsappMessage:
+      "Hi Ravi, I want to ask about WhatsApp Automation for my business.",
     faqs: [
       {
-        question: "How does Rayvix approach local SEO for regional businesses?",
+        question: "Do I have to change my existing business WhatsApp number?",
         answer:
-          "We optimize your Google Business profile, synchronize local citations across 50+ directories, embed geo-targeted schema markup, and generate hyper-local landing pages.",
+          "No. Simple setups work with your current WhatsApp Business number so customers keep messaging the same number.",
       },
       {
-        question: "How long before we see rankings improve?",
+        question: "Will automated replies sound robotic?",
         answer:
-          "Technical fixes and local profile optimizations often show impact in 3–6 weeks, while competitive organic keywords compound steadily over 3–6 months.",
-      },
-    ],
-  },
-  {
-    slug: "content-strategy",
-    number: "07",
-    title: "Content Strategy",
-    shortTag: "Storytelling",
-    tagline: "Compelling Narrative & High-Converting Copy",
-    description:
-      "Editorial storytelling, strategic messaging frameworks, video scripts, and high-conversion sales copy that moves prospects through conviction to conversion.",
-    longDescription:
-      "Words create worlds. We develop proprietary messaging matrices and sales narratives that articulate your unique value proposition clearly, eliminating ambiguity and compelling dream clients to choose you without hesitation.",
-    deliverables: [
-      "Brand Positioning & Messaging Guide",
-      "High-Converting Website Copywriting",
-      "Short-Form Video & Reel Scripts",
-      "Case Study & Impact Story Frameworks",
-      "Email Nurture Sequence Drafting",
-    ],
-    features: [
-      {
-        title: "Conversion-Centric Copy",
-        description:
-          "Direct-response psychology tailored for luxury and B2B buyers who demand substance over fluff.",
-      },
-      {
-        title: "Proprietary Tone of Voice",
-        description:
-          "A distinct linguistic signature that makes your company sound like an undisputed market authority.",
-      },
-      {
-        title: "Multi-Format Repurposing",
-        description:
-          "Turn 1 cornerstone case study into 10 multi-channel assets across web, social, and email.",
-      },
-    ],
-    outcomes: [
-      "Significantly higher conversion rates on inquiry forms",
-      "Shorter sales cycles as prospects arrive pre-sold",
-      "Clear differentiation from regional competitors",
-    ],
-    faqs: [
-      {
-        question: "Do you write all the website copy for our new site?",
-        answer:
-          "Yes. We write every word—from hero headlines and value propositions to service breakdowns, CTAs, and microcopy.",
-      },
-      {
-        question: "Can you interview our team or clients to write case studies?",
-        answer:
-          "Yes, we conduct structured client interviews to extract real financial impact data and transform it into compelling success stories.",
-      },
-    ],
-  },
-  {
-    slug: "ai-automation",
-    number: "08",
-    title: "AI Automation",
-    shortTag: "Intelligence",
-    tagline: "Intelligent Workflows & Autonomous Operations",
-    description:
-      "Custom AI assistants, dynamic lead scoring, automated CRM pipeline synchronization, and automated client onboarding systems that multiply operational throughput.",
-    longDescription:
-      "Scale your output without expanding headcount. We integrate modern LLMs and intelligent workflow automation directly into your web applications and internal tools, automating repetitive tasks and ensuring zero prospective leads ever slip through the cracks.",
-    deliverables: [
-      "Custom AI Concierge & Chat Workflows",
-      "Automated Lead Qualification & CRM Sync",
-      "Instant Inquiry Routing via SMS / WhatsApp / Email",
-      "Automated Proposal & Invoice Pipelines",
-      "Workflow Integration via Make / Zapier / Custom APIs",
-    ],
-    features: [
-      {
-        title: "24/7 Intelligent Lead Triage",
-        description:
-          "AI assistants that answer prospect questions, qualify project budget, and schedule appointments instantly.",
-      },
-      {
-        title: "Zero-Data-Entry Workflows",
-        description:
-          "Automatic creation of CRM contacts, notification alerts in Slack, and client onboarding kickoff.",
-      },
-      {
-        title: "Private & Secure Architecture",
-        description:
-          "Enterprise-grade security ensuring customer data is never leaked or used for model training.",
-      },
-    ],
-    outcomes: [
-      "Rapid, automated responses to inbound customer enquiries",
-      "Significant reduction in time spent on manual administrative tasks",
-      "Zero missed opportunities from after-hours traffic",
-    ],
-    faqs: [
-      {
-        question: "Do we need technical expertise to manage the AI workflows?",
-        answer:
-          "Not at all. We build foolproof, automated pipelines that run silently in the background and connect cleanly to your existing tools.",
-      },
-      {
-        question: "Can the AI automate booking directly on our calendar?",
-        answer:
-          "Yes. Qualified leads are directed straight into your Calendly or Cal.com scheduler with their project details already pre-populated.",
-      },
-    ],
-  },
-  {
-    slug: "digital-systems",
-    number: "09",
-    title: "Digital Systems",
-    shortTag: "Infrastructure",
-    tagline: "Cloud Architecture & Custom Operational Software",
-    description:
-      "Centralized client portals, bespoke internal dashboards, scalable database architecture, and custom integrations engineered for reliable enterprise scale.",
-    longDescription:
-      "When off-the-shelf software restricts your ambition, we architect tailored digital systems. From private client portals to analytics dashboards and inventory platforms, we build secure, maintainable web systems that power your organization.",
-    deliverables: [
-      "Custom Client & Partner Portals",
-      "Executive Analytics & Metric Dashboards",
-      "Relational Database Architecture (Postgres / Supabase)",
-      "Role-Based Authentication & Access Control",
-      "Custom API Bridges & Third-Party Sync",
-    ],
-    features: [
-      {
-        title: "Role-Based Security",
-        description:
-          "Granular permission matrices ensuring clients and team members see only what they are authorized to access.",
-      },
-      {
-        title: "Enterprise Database Scalability",
-        description:
-          "Reliable, ACID-compliant database designs engineered to handle millions of transactions with ease.",
-      },
-      {
-        title: "Real-Time Telemetry & Backups",
-        description:
-          "Automated cloud backups, uptime monitoring, and error alerts keeping your mission-critical operations online 24/7.",
-      },
-    ],
-    outcomes: [
-      "A single source of truth for business operations",
-      "Superior client retention through streamlined portal experiences",
-      "Elimination of disjointed SaaS subscription sprawl",
-    ],
-    faqs: [
-      {
-        question: "Can you connect our custom portal to our existing accounting or ERP software?",
-        answer:
-          "Yes, we build custom API bridges to integrate with platforms like QuickBooks, Stripe, Xero, and legacy ERPs.",
-      },
-      {
-        question: "How do you handle hosting and maintenance for digital systems?",
-        answer:
-          "We deploy on modern serverless or dedicated cloud infrastructures (such as Vercel and AWS) and offer ongoing maintenance and SLA monitoring.",
+          "No. We write short, warm messages in English or Hinglish so replies feel natural and helpful.",
       },
     ],
   },

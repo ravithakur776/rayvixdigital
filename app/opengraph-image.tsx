@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { SITE_CONFIG } from "@/lib/constants";
 
 export const alt =
   "Rayvix Digital — Websites, Google Profiles & Content for Mathura, Agra & Noida";
@@ -121,7 +122,7 @@ export default function Image() {
           }}
         >
           <span style={{ color: "#C8AD8D", fontWeight: 600 }}>
-            rayvixdigital.com
+            {SITE_CONFIG.domain}
           </span>
           <span>WhatsApp: +91 9528395833</span>
         </div>

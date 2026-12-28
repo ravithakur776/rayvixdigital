@@ -3,210 +3,126 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { INSIGHT_ARTICLES } from "@/lib/insights-data";
 import { InsightsFeed } from "@/components/sections/InsightsFeed";
-import { DispatchForm } from "@/components/ui/DispatchForm";
+import { STUDIO_TOUCHPOINTS } from "@/lib/contact-data";
+import { Button } from "@/components/ui/Button";
+import { SITE_CONFIG } from "@/lib/constants";
 import styles from "./insights.module.css";
 
 export const metadata: Metadata = {
-  title: "Guides & Insights — Websites, Local SEO & Growth Notes",
+  title: "Guides for Local Business Owners — Google Maps, Websites & WhatsApp",
   description:
-    "Plain, practical guides on websites, fast mobile loading, local search visibility and design — written by the Rayvix Digital team in Mathura.",
+    "Five plain-English guides for clinics, coaching institutes and shops in Mathura, Agra and Noida covering Google Maps, reviews, website pricing and WhatsApp orders.",
   openGraph: {
-    title: "Guides & Insights | Rayvix Digital",
+    title: "Guides for Local Business Owners | Rayvix Digital",
     description:
-      "Practical guides on websites, fast mobile loading, local search visibility and design from Rayvix Digital in Mathura.",
-    url: "https://rayvixdigital.com/insights",
-    siteName: "Rayvix Digital",
-    locale: "en_IN",
+      "Plain-English guides on Google Maps, reviews, website pricing in Mathura and WhatsApp catalogues from Rayvix Digital.",
+    url: `${SITE_CONFIG.url}/insights`,
+    siteName: SITE_CONFIG.name,
+    locale: SITE_CONFIG.locale,
     type: "website",
-    images: [{ url: "https://rayvixdigital.com/opengraph-image", width: 1200, height: 630, alt: "Rayvix Digital" }],
+    images: [{ url: `${SITE_CONFIG.url}/opengraph-image`, width: 1200, height: 630, alt: SITE_CONFIG.name }],
   },
   alternates: {
-    canonical: "https://rayvixdigital.com/insights",
+    canonical: `${SITE_CONFIG.url}/insights`,
   },
 };
 
 export default function InsightsPage() {
   const featuredArticle = INSIGHT_ARTICLES[0];
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "CollectionPage",
-    name: "Rayvix Digital Insights & Architecture Journal",
-    description:
-      "Rigorous investigations into high-performance software engineering, timeless typography, entity search architecture, and operational artificial intelligence.",
-    url: "https://rayvixdigital.com/insights",
-    publisher: {
-      "@type": "Organization",
-      name: "Rayvix Digital",
-      url: "https://rayvixdigital.com"
-    }
-  };
-
   return (
     <div className={styles.pageWrapper}>
-      {/* Schema.org structured data */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
-
-      {/* ────────────────────────────────────────────────────────────
-          1. HERO SECTION
-          ──────────────────────────────────────────────────────────── */}
-      <section className={styles.heroSection} aria-label="Journal Introduction">
-        <div className={styles.heroGlow} aria-hidden="true" />
+      {/* Hero */}
+      <section className={styles.heroSection} aria-label="Guides introduction">
         <div className={styles.container}>
-          {/* Breadcrumbs */}
           <nav className={styles.breadcrumbs} aria-label="Breadcrumb navigation">
-            <Link href="/" className={styles.breadcrumbLink}>
-              Home
-            </Link>
-            <span className={styles.breadcrumbSeparator} aria-hidden="true">
-              /
-            </span>
-            <span className={styles.breadcrumbCurrent} aria-current="page">
-              Insights & Journal
-            </span>
+            <Link href="/" className={styles.breadcrumbLink}>Home</Link>
+            <span className={styles.breadcrumbSeparator} aria-hidden="true">/</span>
+            <span className={styles.breadcrumbCurrent} aria-current="page">Guides</span>
           </nav>
 
           <div className={styles.heroContent}>
             <div className={styles.badge}>
               <span className={styles.badgeDot} aria-hidden="true" />
-              <span>The Rayvix Journal</span>
+              <span>Plain-English Guides</span>
             </div>
 
             <h1 className={styles.heroTitle}>
-              Architectural Essays On{" "}
-              <span className={styles.heroHighlight}>Digital Leverage.</span>
+              Helpful guides for{" "}
+              <span className={styles.heroHighlight}>local business owners.</span>
             </h1>
 
             <p className={styles.heroLead}>
-              Rigorous investigations into high-performance software engineering,
-              timeless typography, entity search architecture, and operational
-              artificial intelligence.
+              Short, practical notes on Google Maps, reviews, website pricing in
+              Mathura and WhatsApp orders — written without confusing tech words.
             </p>
+          </div>
+        </div>
+      </section>
 
-            <div className={styles.ethosStrip}>
-              <div className={styles.ethosItem}>
-                <span className={styles.ethosDot} aria-hidden="true" />
-                <span>Peer-Reviewed In-House</span>
+      {/* Featured Guide */}
+      <section className={styles.featuredSection} aria-label="Featured guide">
+        <div className={styles.container}>
+          <div className={styles.featuredCard}>
+            <div className={styles.featuredBody}>
+              <div className={styles.featuredMeta}>
+                <span className={styles.featuredBadge}>Start Here</span>
+                <span className={styles.featuredCategory}>{featuredArticle.category}</span>
+                <span>•</span>
+                <span>{featuredArticle.readTime}</span>
               </div>
-              <div className={styles.ethosItem}>
-                <span className={styles.ethosDot} aria-hidden="true" />
-                <span>Zero Sponsored Content</span>
-              </div>
-              <div className={styles.ethosItem}>
-                <span className={styles.ethosDot} aria-hidden="true" />
-                <span>Grounded In Production Code</span>
-              </div>
+
+              <h2 className={styles.featuredTitle}>
+                <Link href={`/insights/${featuredArticle.slug}`} style={{ color: "inherit", textDecoration: "none" }}>
+                  {featuredArticle.title}
+                </Link>
+              </h2>
+
+              <p className={styles.featuredExcerpt}>{featuredArticle.excerpt}</p>
+
+              <Link href={`/insights/${featuredArticle.slug}`} className={styles.readMoreLink}>
+                Read guide →
+              </Link>
             </div>
           </div>
         </div>
       </section>
 
-      {/* ────────────────────────────────────────────────────────────
-          2. FEATURED ESSAY SHOWCASE
-          ──────────────────────────────────────────────────────────── */}
-      <section className={styles.featuredSection} aria-label="Featured Lead Essay">
-        <div className={styles.container}>
-          <article className={styles.featuredCard}>
-            <div>
-              <div className={styles.featuredMeta}>
-                <span className={styles.featuredBadge}>
-                  Featured Architectural Essay
-                </span>
-                <span className={styles.featuredReadTime}>
-                  {featuredArticle.readTime}
-                </span>
-                <span style={{ color: "var(--color-warm-gray)" }}>•</span>
-                <span style={{ color: "var(--color-warm-gray)" }}>
-                  {featuredArticle.publishedDate}
-                </span>
-              </div>
-
-              <h2 className={styles.featuredTitle}>{featuredArticle.title}</h2>
-              <p className={styles.featuredExcerpt}>{featuredArticle.excerpt}</p>
-
-              <div className={styles.featuredActions}>
-                <Link
-                  href={`/insights/${featuredArticle.slug}`}
-                  className={styles.readEssayBtn}
-                >
-                  <span>Read Complete Essay</span>
-                  <svg
-                    width="14"
-                    height="14"
-                    viewBox="0 0 14 14"
-                    fill="none"
-                    aria-hidden="true"
-                  >
-                    <path
-                      d="M2.5 7H11.5M11.5 7L7.5 3M11.5 7L7.5 11"
-                      stroke="currentColor"
-                      strokeWidth="1.5"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
-                </Link>
-              </div>
-            </div>
-
-            {/* Key Takeaways Box */}
-            <aside className={styles.takeawaysBox} aria-label="Executive Takeaways">
-              <h3 className={styles.takeawaysTitle}>Core Insights</h3>
-              <ul className={styles.takeawaysList}>
-                {featuredArticle.keyTakeaways.map((takeaway, idx) => (
-                  <li key={idx} className={styles.takeawayItem}>
-                    <span className={styles.takeawayCheck} aria-hidden="true">
-                      ✓
-                    </span>
-                    <span>{takeaway}</span>
-                  </li>
-                ))}
-              </ul>
-            </aside>
-          </article>
-        </div>
-      </section>
-
-      {/* ────────────────────────────────────────────────────────────
-          3. PUBLICATIONS FEED & DISCIPLINE FILTER
-          ──────────────────────────────────────────────────────────── */}
-      <section className={styles.feedSection} aria-label="Publications Archive">
+      {/* All Guides with Filter */}
+      <section className={styles.feedSection} aria-label="All guides">
         <div className={styles.container}>
           <div className={styles.sectionHeader}>
-            <span className={styles.sectionEyebrow}>Editorial Index</span>
-            <h2 className={styles.sectionTitle}>
-              Explore By Studio Discipline
-            </h2>
+            <span className={styles.sectionEyebrow}>Browse By Topic</span>
+            <h2 className={styles.sectionTitle}>All five guides</h2>
           </div>
 
           <InsightsFeed />
         </div>
       </section>
 
-      {/* ────────────────────────────────────────────────────────────
-          4. THE RAYVIX DISPATCH (NEWSLETTER)
-          ──────────────────────────────────────────────────────────── */}
-      <section className={styles.dispatchSection} aria-label="The Rayvix Dispatch">
+      {/* Honest WhatsApp CTA (replaces unconnected newsletter form) */}
+      <section className={styles.newsletterSection} aria-label="Free presence check">
         <div className={styles.container}>
-          <div className={styles.dispatchCard}>
-            <div>
-              <div className={styles.dispatchBadge}>
-                <span>Executive Briefing</span>
-              </div>
-
-              <h2 className={styles.dispatchTitle}>The Rayvix Dispatch</h2>
-
-              <p className={styles.dispatchLead}>
-                Quarterly architectural essays on software craftsmanship, luxury
-                digital systems, and compounding enterprise leverage. Delivered
-                strictly without marketing noise.
+          <div className={styles.newsletterCard}>
+            <div className={styles.newsletterContent}>
+              <span className={styles.sectionEyebrow}>Need Help Doing This?</span>
+              <h2 className={styles.newsletterTitle}>
+                Ask us on WhatsApp — we will check your listing for free.
+              </h2>
+              <p className={styles.newsletterLead}>
+                Send your business name or Google Maps link. You will get three
+                clear things you can fix right away, in Hindi or English.
               </p>
+              <Button
+                href={`${STUDIO_TOUCHPOINTS.whatsappUrl}?text=${encodeURIComponent(
+                  "Namaste, mujhe apne business ke liye free online presence check chahiye."
+                )}`}
+                variant="primary"
+                size="lg"
+              >
+                Get My Free Check
+              </Button>
             </div>
-
-            <DispatchForm />
           </div>
         </div>
       </section>

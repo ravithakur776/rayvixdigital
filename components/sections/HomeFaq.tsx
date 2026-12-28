@@ -6,7 +6,7 @@ const HOME_FAQS: AccordionEntry[] = [
   {
     question: "How much does a website cost?",
     answer:
-      "Simple business websites start from ₹[PRICE], and monthly care plans start from ₹[PRICE]/month. The final price depends on how many pages, photos and features you need, and you always get a fixed written quote before we begin.",
+      "Websites start from ₹15,000. Care plans start from ₹2,999/month, and Growth plans start from ₹7,999/month. The final price depends on how many pages, photos and features you need, and you always get a fixed written quote before we begin.",
   },
   {
     question: "How long does it take to go live?",

@@ -10,9 +10,9 @@
   height: 52px;
   min-width: 52px;
   padding: 0 var(--space-4);
-  background-color: var(--color-burgundy);
-  color: var(--color-ivory);
-  border: 1px solid var(--color-champagne);
+  background-color: var(--dm-gold);
+  color: var(--dm-bg);
+  border: 1px solid var(--dm-gold);
   border-radius: var(--radius-sm);
   font-family: var(--font-body);
   font-size: var(--text-xs);
@@ -20,21 +20,19 @@
   letter-spacing: 0.08em;
   text-transform: uppercase;
   text-decoration: none;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
   transition:
     background-color var(--duration-fast) var(--ease-out),
-    color var(--duration-fast) var(--ease-out),
     border-color var(--duration-fast) var(--ease-out);
 }
 
 .floatButton:hover {
-  background-color: var(--color-champagne);
-  color: var(--color-burgundy-dark);
-  border-color: var(--color-champagne);
+  background-color: var(--dm-gold-hover);
+  border-color: var(--dm-gold-hover);
+  color: var(--dm-bg);
 }
 
 .floatButton:focus-visible {
-  outline: 2px solid var(--color-champagne);
+  outline: 2px solid var(--dm-gold);
   outline-offset: 3px;
 }
 
@@ -56,18 +54,4 @@
   .label {
     display: inline;
   }
-}
-
-/* Dark-minimal homepage polish: flat muted gold, zero heavy shadow */
-:global(html:has([data-theme="dark-minimal"])) .floatButton {
-  background-color: var(--dm-gold);
-  color: var(--dm-bg);
-  border-color: var(--dm-gold);
-  box-shadow: none;
-}
-
-:global(html:has([data-theme="dark-minimal"])) .floatButton:hover {
-  background-color: var(--dm-gold-hover);
-  border-color: var(--dm-gold-hover);
-  color: var(--dm-bg);
 }

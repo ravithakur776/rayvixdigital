@@ -1,22 +1,28 @@
 "use client";
 
 import React, { useState } from "react";
+import { SERVICE_CATEGORIES } from "@/lib/constants";
 import { STUDIO_TOUCHPOINTS } from "@/lib/contact-data";
 import styles from "./QuickEnquiryForm.module.css";
 
+const BUSINESS_TYPES = [
+  "Clinic / Doctor",
+  "Coaching Institute",
+  "Local Shop / Retail",
+  "Restaurant / Cafe",
+  "Real Estate",
+  "Salon / Fitness",
+  "Other Local Business",
+];
+
 const NEED_OPTIONS = [
-  "Website",
-  "Google Business Profile",
-  "Branding & Design",
-  "Content & Reels",
-  "Google & Instagram Ads",
-  "WhatsApp Follow-Up",
-  "Complete Setup / Not Sure Yet",
+  ...SERVICE_CATEGORIES.map((s) => s.label),
+  "Not Sure Yet",
 ];
 
 export function QuickEnquiryForm() {
   const [name, setName] = useState("");
-  const [whatsapp, setWhatsapp] = useState("");
+  const [businessType, setBusinessType] = useState(BUSINESS_TYPES[0]);
   const [need, setNeed] = useState(NEED_OPTIONS[0]);
   const [error, setError] = useState("");
   const [whatsappUrl, setWhatsappUrl] = useState("");
@@ -25,25 +31,18 @@ export function QuickEnquiryForm() {
     e.preventDefault();
 
     const trimmedName = name.trim();
-    const digits = whatsapp.replace(/\D/g, "");
-
     if (!trimmedName) {
       setError("Please enter your name.");
-      return;
-    }
-
-    if (digits.length < 10) {
-      setError("Please enter a valid WhatsApp number (at least 10 digits).");
       return;
     }
 
     setError("");
 
     const message = [
-      `Hi Ravi, I'd like a free online presence check.`,
+      "Namaste, mujhe apne business ke liye free online presence check chahiye.",
       `Name: ${trimmedName}`,
-      `WhatsApp: ${whatsapp.trim()}`,
-      `Need: ${need}`,
+      `Business type: ${businessType}`,
+      `What I need: ${need}`,
     ].join("\n");
 
     const url = `${STUDIO_TOUCHPOINTS.whatsappUrl}?text=${encodeURIComponent(message)}`;
@@ -55,9 +54,9 @@ export function QuickEnquiryForm() {
     <div className={styles.card}>
       <div className={styles.header}>
         <span className={styles.eyebrow}>Fastest Reply — WhatsApp</span>
-        <h2 className={styles.title}>Quick Enquiry</h2>
+        <h2 className={styles.title}>Quick WhatsApp Form</h2>
         <p className={styles.subtitle}>
-          Fill 3 details below. It opens WhatsApp directly with your message ready to send.
+          Fill these 3 details. It opens WhatsApp directly with your message ready to send.
         </p>
       </div>
 
@@ -80,20 +79,22 @@ export function QuickEnquiryForm() {
         </div>
 
         <div className={styles.field}>
-          <label htmlFor="quick-whatsapp" className={styles.label}>
-            WhatsApp number
+          <label htmlFor="quick-business-type" className={styles.label}>
+            Business type
           </label>
-          <input
-            id="quick-whatsapp"
-            name="whatsapp"
-            type="tel"
-            autoComplete="tel"
-            placeholder="Your 10-digit WhatsApp number"
-            value={whatsapp}
-            onChange={(e) => setWhatsapp(e.target.value)}
-            className={styles.input}
-            required
-          />
+          <select
+            id="quick-business-type"
+            name="businessType"
+            value={businessType}
+            onChange={(e) => setBusinessType(e.target.value)}
+            className={styles.select}
+          >
+            {BUSINESS_TYPES.map((option) => (
+              <option key={option} value={option}>
+                {option}
+              </option>
+            ))}
+          </select>
         </div>
 
         <div className={styles.field}>

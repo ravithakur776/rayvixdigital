@@ -70,12 +70,11 @@
 
 .initials {
   font-family: var(--dm-font-display);
-  font-size: clamp(3.5rem, 7vw, 5rem);
+  font-size: clamp(3.75rem, 7vw, 5.5rem);
   font-weight: 800;
   line-height: 0.9;
   letter-spacing: -0.05em;
-  color: transparent;
-  -webkit-text-stroke: 1px rgba(200, 173, 141, 0.4);
+  color: var(--dm-gold);
   margin-bottom: var(--space-2);
 }
 

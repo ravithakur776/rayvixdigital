@@ -1,6 +1,6 @@
 /* ============================================================
-   RAYVIX DIGITAL — Header Styles
-   Sticky header with luxury glassmorphism and responsive navigation.
+   RAYVIX DIGITAL — Global Header (Dark-Minimal)
+   Matte near-black, 1px hairline border, zero blur or shadows.
    ============================================================ */
 
 .header {
@@ -9,33 +9,27 @@
   left: 0;
   width: 100%;
   z-index: var(--z-header);
-  background-color: rgba(250, 247, 242, 0.85);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border-bottom: 1px solid rgba(200, 173, 141, 0.2);
-  transition: all var(--duration-normal) var(--ease-out);
+  background-color: var(--dm-bg);
+  border-bottom: 1px solid var(--dm-border);
+  transition: border-color var(--duration-normal) var(--ease-out);
 }
 
-/* Scrolled elevation */
 .headerScrolled {
-  background-color: var(--color-ivory);
-  border-bottom-color: rgba(200, 173, 141, 0.35);
-  box-shadow: 0 4px 20px rgba(74, 14, 23, 0.05);
+  border-bottom-color: var(--dm-border-strong);
 }
 
 .inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: var(--header-height, 80px);
+  height: var(--header-height);
   transition: height var(--duration-normal) var(--ease-out);
 }
 
 .headerScrolled .inner {
-  height: var(--header-height-scrolled, 68px);
+  height: var(--header-height-scrolled);
 }
 
-/* Desktop Nav */
 .desktopNav {
   display: none;
   align-items: center;
@@ -45,10 +39,11 @@
 .navLink {
   position: relative;
   font-family: var(--font-body);
-  font-size: var(--text-sm);
+  font-size: var(--text-xs);
   font-weight: var(--font-medium);
-  letter-spacing: var(--tracking-wide);
-  color: var(--color-charcoal);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--dm-text-body);
   text-decoration: none;
   padding: var(--space-2) 0;
   transition: color var(--duration-fast) var(--ease-out);
@@ -60,33 +55,24 @@
   bottom: 0;
   left: 0;
   width: 100%;
-  height: 2px;
-  background-color: var(--color-champagne);
+  height: 1px;
+  background-color: var(--dm-gold);
   transform: scaleX(0);
   transform-origin: right;
   transition: transform var(--duration-normal) var(--ease-out);
 }
 
-.navLink:hover {
-  color: var(--color-burgundy);
+.navLink:hover,
+.navLinkActive {
+  color: var(--dm-text-primary);
 }
 
-.navLink:hover::after {
+.navLink:hover::after,
+.navLinkActive::after {
   transform: scaleX(1);
   transform-origin: left;
 }
 
-.navLinkActive {
-  color: var(--color-burgundy);
-  font-weight: var(--font-semibold);
-}
-
-.navLinkActive::after {
-  transform: scaleX(1);
-  background-color: var(--color-burgundy);
-}
-
-/* Actions Right */
 .actions {
   display: flex;
   align-items: center;
@@ -97,7 +83,6 @@
   display: none;
 }
 
-/* Mobile Hamburger Button */
 .hamburger {
   display: inline-flex;
   flex-direction: column;
@@ -108,28 +93,23 @@
   padding: 0;
   border-radius: var(--radius-sm);
   background: transparent;
-  border: 1px solid rgba(74, 14, 23, 0.1);
+  border: 1px solid var(--dm-border-strong);
   cursor: pointer;
-  transition: all var(--duration-fast) var(--ease-out);
+  transition: border-color var(--duration-fast) var(--ease-out);
 }
 
 .hamburger:hover {
-  background: rgba(74, 14, 23, 0.04);
-  border-color: var(--color-burgundy);
-}
-
-.hamburger:focus-visible {
-  outline: 2px solid var(--color-champagne);
-  outline-offset: 2px;
+  background: var(--dm-surface);
+  border-color: var(--dm-gold);
 }
 
 .hamburgerLine {
   display: block;
   width: 20px;
-  height: 2px;
-  background-color: var(--color-burgundy);
-  border-radius: var(--radius-full);
-  transition: all var(--duration-fast) var(--ease-out);
+  height: 1.5px;
+  background-color: var(--dm-text-primary);
+  transition: transform var(--duration-fast) var(--ease-out),
+    opacity var(--duration-fast) var(--ease-out);
 }
 
 .hamburgerLine + .hamburgerLine {
@@ -137,86 +117,19 @@
 }
 
 .hamburgerOpen .hamburgerLine:nth-child(1) {
-  transform: translateY(7px) rotate(45deg);
+  transform: translateY(6.5px) rotate(45deg);
 }
 
 .hamburgerOpen .hamburgerLine:nth-child(2) {
   opacity: 0;
-  transform: translateX(-4px);
 }
 
 .hamburgerOpen .hamburgerLine:nth-child(3) {
-  transform: translateY(-7px) rotate(-45deg);
+  transform: translateY(-6.5px) rotate(-45deg);
 }
-
-/* ──────────────────────────────────────────────────
-   RESPONSIVE
-   ────────────────────────────────────────────────── */
 
 @media (min-width: 1024px) {
-  .desktopNav {
-    display: flex;
-  }
-
-  .desktopCta {
-    display: inline-flex;
-  }
-
-  .hamburger {
-    display: none;
-  }
-}
-
-/* ──────────────────────────────────────────────────
-   DARK-MINIMAL HOMEPAGE OVERRIDES
-   Matte near-black, hairline divider, no glassmorphism.
-   ────────────────────────────────────────────────── */
-
-:global(html:has([data-theme="dark-minimal"])) .header {
-  background-color: var(--dm-bg);
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-  border-bottom: 1px solid var(--dm-border);
-}
-
-:global(html:has([data-theme="dark-minimal"])) .headerScrolled {
-  background-color: var(--dm-bg);
-  border-bottom-color: var(--dm-border-strong);
-  box-shadow: none;
-}
-
-:global(html:has([data-theme="dark-minimal"])) .navLink {
-  font-size: var(--text-xs);
-  font-weight: var(--font-medium);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--dm-text-body);
-}
-
-:global(html:has([data-theme="dark-minimal"])) .navLink::after {
-  height: 1px;
-  background-color: var(--dm-gold);
-}
-
-:global(html:has([data-theme="dark-minimal"])) .navLink:hover,
-:global(html:has([data-theme="dark-minimal"])) .navLinkActive {
-  color: var(--dm-text-primary);
-}
-
-:global(html:has([data-theme="dark-minimal"])) .navLinkActive::after {
-  background-color: var(--dm-gold);
-}
-
-:global(html:has([data-theme="dark-minimal"])) .hamburger {
-  border-color: var(--dm-border-strong);
-}
-
-:global(html:has([data-theme="dark-minimal"])) .hamburger:hover {
-  background: var(--dm-surface);
-  border-color: var(--dm-gold);
-}
-
-:global(html:has([data-theme="dark-minimal"])) .hamburgerLine {
-  background-color: var(--dm-text-primary);
-  height: 1.5px;
+  .desktopNav { display: flex; }
+  .desktopCta { display: inline-flex; }
+  .hamburger { display: none; }
 }

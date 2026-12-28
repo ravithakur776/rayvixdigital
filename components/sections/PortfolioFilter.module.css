@@ -18,7 +18,7 @@
   border-radius: var(--radius-full);
   max-width: max-content;
   margin-inline: auto;
-  box-shadow: 0 4px 16px rgba(74, 14, 23, 0.04);
+  box-shadow: none;
 }
 
 .tabButton {
@@ -38,19 +38,19 @@
 }
 
 .tabButton:hover {
-  color: var(--color-burgundy);
+  color: var(--dm-text-primary);
   background-color: rgba(200, 173, 141, 0.12);
 }
 
 .tabButtonActive {
-  background-color: var(--color-burgundy);
-  color: var(--color-ivory);
-  box-shadow: 0 2px 8px rgba(74, 14, 23, 0.2);
+  background-color: var(--dm-gold);
+  color: var(--dm-bg);
+  box-shadow: none;
 }
 
 .tabButtonActive:hover {
-  background-color: var(--color-burgundy-light);
-  color: var(--color-white);
+  background-color: var(--dm-gold);
+  color: var(--dm-bg);
 }
 
 .tabButton:focus-visible {
@@ -77,19 +77,19 @@
   display: flex;
   flex-direction: column;
   transition: all var(--duration-normal) var(--ease-out);
-  box-shadow: 0 8px 24px rgba(74, 14, 23, 0.04);
+  box-shadow: none;
 }
 
 .card:hover {
   transform: translateY(-6px);
   border-color: var(--color-champagne);
-  box-shadow: 0 20px 48px rgba(74, 14, 23, 0.1);
+  box-shadow: none;
 }
 
 .imageWrap {
   position: relative;
   overflow: hidden;
-  background-color: var(--color-ivory-warm);
+  background-color: var(--dm-surface);
   aspect-ratio: 16 / 10;
 }
 
@@ -108,7 +108,7 @@
   position: absolute;
   top: var(--space-4);
   right: var(--space-4);
-  background: rgba(74, 14, 23, 0.9);
+  background-color: var(--dm-surface);
   color: var(--color-ivory);
   padding: 6px 14px;
   border-radius: var(--radius-full);
@@ -116,7 +116,6 @@
   font-weight: var(--font-semibold);
   letter-spacing: var(--tracking-wide);
   border: 1px solid rgba(200, 173, 141, 0.4);
-  backdrop-filter: blur(8px);
 }
 
 .cardBody {
@@ -138,7 +137,7 @@
   font-weight: var(--font-semibold);
   letter-spacing: var(--tracking-widest);
   text-transform: uppercase;
-  color: var(--color-champagne-dark);
+  color: var(--dm-gold);
 }
 
 .year {
@@ -150,7 +149,7 @@
   font-family: var(--font-heading);
   font-size: var(--text-2xl);
   font-weight: var(--font-semibold);
-  color: var(--color-burgundy);
+  color: var(--dm-text-primary);
   line-height: var(--leading-snug);
   margin-bottom: var(--space-2);
 }
@@ -158,8 +157,8 @@
 .tagline {
   font-family: var(--font-heading);
   font-size: var(--text-sm);
-  color: var(--color-champagne-dark);
-  font-style: italic;
+  color: var(--dm-gold);
+  font-style: normal;
   margin-bottom: var(--space-4);
 }
 
@@ -183,7 +182,7 @@
   font-family: var(--font-heading);
   font-size: var(--text-xl);
   font-weight: var(--font-bold);
-  color: var(--color-burgundy);
+  color: var(--dm-text-primary);
   line-height: 1;
 }
 
@@ -201,7 +200,7 @@
   gap: var(--space-2);
   font-size: var(--text-sm);
   font-weight: var(--font-semibold);
-  color: var(--color-burgundy);
+  color: var(--dm-text-primary);
 }
 
 .arrow {
@@ -210,7 +209,7 @@
 
 .card:hover .arrow {
   transform: translateX(4px);
-  color: var(--color-burgundy-light);
+  color: var(--dm-gold);
 }
 
 @media (min-width: 768px) {
@@ -227,8 +226,8 @@
   position: absolute;
   top: var(--space-4);
   left: var(--space-4);
-  background: rgba(250, 247, 242, 0.95);
-  color: var(--color-burgundy);
+  background-color: var(--dm-surface);
+  color: var(--dm-text-primary);
   padding: 4px 12px;
   border-radius: var(--radius-full);
   font-size: 11px;
@@ -236,15 +235,14 @@
   letter-spacing: var(--tracking-wider);
   text-transform: uppercase;
   border: 1px solid var(--color-champagne);
-  box-shadow: 0 2px 8px rgba(74, 14, 23, 0.08);
-  backdrop-filter: blur(8px);
+  box-shadow: none;
 }
 
 .conceptBadge {
   display: inline-block;
   background-color: rgba(200, 173, 141, 0.18);
   border: 1px solid var(--color-champagne);
-  color: var(--color-burgundy);
+  color: var(--dm-text-primary);
   padding: 2px 8px;
   border-radius: var(--radius-full);
   font-size: 10px;
@@ -262,7 +260,7 @@
   margin-bottom: var(--space-16);
   max-width: 680px;
   margin-inline: auto;
-  box-shadow: 0 4px 16px rgba(74, 14, 23, 0.03);
+  box-shadow: none;
 }
 
 .emptyIcon {
@@ -274,7 +272,7 @@
 .emptyTitle {
   font-family: var(--font-heading);
   font-size: var(--text-2xl);
-  color: var(--color-burgundy);
+  color: var(--dm-text-primary);
   margin-bottom: var(--space-3);
 }
 
@@ -288,8 +286,8 @@
 }
 
 .resetFilterButton {
-  background-color: var(--color-burgundy);
-  color: var(--color-ivory);
+  background-color: var(--dm-gold);
+  color: var(--dm-bg);
   border: 1px solid var(--color-burgundy);
   border-radius: var(--radius-full);
   padding: 10px 24px;
@@ -302,6 +300,6 @@
 }
 
 .resetFilterButton:hover {
-  background-color: var(--color-burgundy-light);
+  background-color: var(--dm-gold);
   transform: translateY(-1px);
 }

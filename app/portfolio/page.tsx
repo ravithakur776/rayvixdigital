@@ -3,24 +3,25 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { LIVE_PROJECTS, PORTFOLIO_DATA } from "@/lib/portfolio-data";
 import { Button } from "@/components/ui/Button";
+import { SITE_CONFIG } from "@/lib/constants";
 import styles from "./portfolio.module.css";
 
 export const metadata: Metadata = {
   title: "Work & Live Demos — Websites Built for Local Businesses",
   description:
-    "Inspect live website builds including our pharmacy website demo, client project slots across Mathura, Agra and Noida, and clearly labelled studio concepts.",
+    "Inspect our live pharmacy website demo and clearly labelled studio concepts built by Rayvix Digital for businesses in Mathura, Agra and Noida.",
   openGraph: {
     title: "Work & Live Demos | Rayvix Digital",
     description:
-      "Live website builds, client project slots across Mathura, Agra and Noida, and clearly labelled studio concepts by Rayvix Digital.",
-    url: "https://rayvixdigital.com/portfolio",
-    siteName: "Rayvix Digital",
-    locale: "en_IN",
+      "Live pharmacy website demo and clearly labelled studio concepts by Rayvix Digital in Mathura, Agra and Noida.",
+    url: `${SITE_CONFIG.url}/portfolio`,
+    siteName: SITE_CONFIG.name,
+    locale: SITE_CONFIG.locale,
     type: "website",
-    images: [{ url: "https://rayvixdigital.com/opengraph-image", width: 1200, height: 630, alt: "Rayvix Digital" }],
+    images: [{ url: `${SITE_CONFIG.url}/opengraph-image`, width: 1200, height: 630, alt: SITE_CONFIG.name }],
   },
   alternates: {
-    canonical: "https://rayvixdigital.com/portfolio",
+    canonical: `${SITE_CONFIG.url}/portfolio`,
   },
 };
 
@@ -38,87 +39,55 @@ export default function PortfolioPage() {
               Proof first. Concepts labelled honestly.
             </h1>
             <p className={styles.pageLead}>
-              See real live work below, with space reserved strictly for
-              verified client projects. Internal demo builds sit separately so
-              you always know what is real and what is a concept.
+              Explore our live pharmacy demo right below. Internal demo builds
+              sit in a separate section so you always know what is live and what
+              is a studio concept.
             </p>
           </div>
         </div>
       </section>
 
       {/* ──────────────────────────────────────────────────
-          2. RESULTS STRIP (PLACEHOLDERS ONLY)
-          ────────────────────────────────────────────────── */}
-      <section
-        className={styles.resultsSection}
-        aria-label="Studio results placeholders"
-      >
-        <div className="container">
-          <div className={styles.resultsGrid}>
-            <div className={styles.resultItem}>
-              <span className={styles.resultValue}>[X]</span>
-              <span className={styles.resultLabel}>projects</span>
-            </div>
-            <div className={styles.resultItem}>
-              <span className={styles.resultValue}>[X]</span>
-              <span className={styles.resultLabel}>cities</span>
-            </div>
-            <div className={styles.resultItem}>
-              <span className={styles.resultValue}>[X]</span>
-              <span className={styles.resultLabel}>average rating</span>
-            </div>
-          </div>
-          <p className={styles.resultsNote}>
-            Placeholder strip — only real, verified numbers will be filled in here.
-          </p>
-        </div>
-      </section>
-
-      {/* ──────────────────────────────────────────────────
-          3. LIVE PROJECTS & CLIENT PROOF
+          2. LIVE PROJECTS
           ────────────────────────────────────────────────── */}
       <section
         className={styles.projectsSection}
-        aria-label="Live projects and client work"
+        aria-label="Live projects"
       >
         <div className="container">
           <div className={styles.sectionHeader}>
-            <span className={styles.sectionEyebrow}>Live Work &amp; Client Proof</span>
+            <span className={styles.sectionEyebrow}>Live Demo</span>
             <h2 className={styles.sectionHeading}>
-              Real projects you can inspect right now.
+              A real build you can inspect right now.
             </h2>
           </div>
 
-          <div className={styles.projectGrid}>
+          <div className={styles.liveList}>
             {LIVE_PROJECTS.map((project, idx) => (
-              <article
-                key={project.id}
-                className={`${styles.projectCard} ${
-                  project.isPlaceholder ? styles.projectCardPlaceholder : ""
-                }`}
-              >
-                {/* Screenshot Slot (No AI-generated poster image) */}
+              <article key={project.id} className={styles.liveCard}>
+                {/* Clean Dark Typographic Panel */}
                 <div
-                  className={styles.screenshotSlot}
+                  className={styles.typePanel}
                   role="img"
-                  aria-label={`Screenshot slot for ${project.businessName}`}
+                  aria-label={`${project.businessName} — ${project.statusLabel}`}
                 >
-                  <div className={styles.slotTop}>
-                    <span>
-                      {String(idx + 1).padStart(2, "0")} /{" "}
-                      {project.liveUrl ? "LIVE SITE" : "SCREENSHOT SLOT"}
-                    </span>
-                    <span className={styles.slotBadge}>
+                  <div className={styles.panelTop}>
+                    <span>{String(idx + 1).padStart(2, "0")} / LIVE SITE</span>
+                    <span className={styles.panelBadge}>
                       {project.statusLabel}
                     </span>
                   </div>
 
-                  <div className={styles.slotCenter} aria-hidden="true">
-                    <span className={styles.slotRule} />
-                    <span className={styles.slotTitle}>Screenshot Placeholder</span>
-                    <span className={styles.slotHint}>
-                      {project.screenshotNote}
+                  <div className={styles.panelCenter} aria-hidden="true">
+                    <span className={styles.panelTitle}>
+                      {project.businessName}
                     </span>
+                    <span className={styles.panelRule} />
+                  </div>
+
+                  <div className={styles.panelBottom} aria-hidden="true">
+                    <span>{project.category}</span>
+                    <span>pharmacy-demo-lilac.vercel.app</span>
                   </div>
                 </div>
 
@@ -144,35 +113,29 @@ export default function PortfolioPage() {
                   </dl>
 
                   <div className={styles.cardFooter}>
-                    {project.liveUrl ? (
-                      <Button
-                        href={project.liveUrl}
-                        variant="primary"
-                        size="sm"
-                        icon={
-                          <svg
-                            width="14"
-                            height="14"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="2"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                          >
-                            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-                            <polyline points="15 3 21 3 21 9" />
-                            <line x1="10" y1="14" x2="21" y2="3" />
-                          </svg>
-                        }
-                      >
-                        View Live Demo
-                      </Button>
-                    ) : (
-                      <span className={styles.slotActionNote}>
-                        Reserved for verified client launch
-                      </span>
-                    )}
+                    <Button
+                      href={project.liveUrl}
+                      variant="primary"
+                      size="md"
+                      icon={
+                        <svg
+                          width="14"
+                          height="14"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        >
+                          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                          <polyline points="15 3 21 3 21 9" />
+                          <line x1="10" y1="14" x2="21" y2="3" />
+                        </svg>
+                      }
+                    >
+                      View Live Demo
+                    </Button>
                   </div>
                 </div>
               </article>
@@ -182,7 +145,7 @@ export default function PortfolioPage() {
       </section>
 
       {/* ──────────────────────────────────────────────────
-          4. STUDIO CONCEPTS (SEPARATE, CLEARLY LABELLED)
+          3. STUDIO CONCEPTS (SEPARATE, CLEARLY LABELLED)
           ────────────────────────────────────────────────── */}
       <section
         className={styles.conceptsSection}
@@ -203,17 +166,19 @@ export default function PortfolioPage() {
           <div className={styles.conceptGrid}>
             {PORTFOLIO_DATA.map((concept, idx) => (
               <article key={concept.slug} className={styles.conceptCard}>
-                {/* Screenshot Placeholder (Replaces AI poster images) */}
+                {/* Clean Dark Typographic Panel */}
                 <div
-                  className={styles.conceptSlot}
+                  className={styles.conceptPanel}
                   role="img"
-                  aria-label={`Screenshot placeholder for concept ${concept.title}`}
+                  aria-label={`${concept.title} — Studio Concept`}
                 >
-                  <span className={styles.conceptTag}>Concept — Not a client</span>
-                  <span className={styles.slotTitle}>Screenshot Placeholder</span>
-                  <span className={styles.slotHint}>
-                    {concept.slug} — replace with demo capture
+                  <span className={styles.panelBadge}>
+                    Concept — Not a client
                   </span>
+                  <span className={styles.conceptPanelTitle}>
+                    {concept.title}
+                  </span>
+                  <span className={styles.panelRule} />
                 </div>
 
                 <div className={styles.cardBody}>
@@ -265,7 +230,7 @@ export default function PortfolioPage() {
       </section>
 
       {/* ──────────────────────────────────────────────────
-          5. BOTTOM CTA
+          4. BOTTOM CTA
           ────────────────────────────────────────────────── */}
       <section className={styles.ctaSection} aria-label="Get a free check">
         <div className="container">

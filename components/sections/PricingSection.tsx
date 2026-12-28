@@ -23,7 +23,7 @@ export function PricingSection() {
             onClick={() => setBillingMode("onetime")}
           >
             <span>One-Time Platform Builds</span>
-            <span className={styles.toggleBadge}>3 Flagship Tiers</span>
+            <span className={styles.toggleBadge}>3 Build Plans</span>
           </button>
 
           <button

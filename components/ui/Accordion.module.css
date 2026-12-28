@@ -1,22 +1,20 @@
+/* ============================================================
+   ACCORDION — Global Dark-Minimal Hairline Rows
+   ============================================================ */
+
 .accordionRoot {
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
   width: 100%;
+  border-top: 1px solid var(--dm-border);
 }
 
 .item {
-  background-color: var(--color-white);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  transition: border-color var(--duration-normal) var(--ease-out),
-              box-shadow var(--duration-normal) var(--ease-out);
+  border-bottom: 1px solid var(--dm-border);
 }
 
 .itemOpen {
-  border-color: var(--color-champagne);
-  box-shadow: var(--shadow-md);
+  border-bottom-color: var(--dm-border-strong);
 }
 
 .trigger {
@@ -24,28 +22,27 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: var(--space-6) var(--space-8);
+  padding: var(--space-6) 0;
   background: transparent;
   border: none;
   cursor: pointer;
   text-align: left;
-  font-family: var(--font-heading);
-  font-size: var(--text-lg);
-  font-weight: var(--font-medium);
-  color: var(--color-burgundy);
-  line-height: var(--leading-snug);
-  transition: color var(--duration-fast) var(--ease-out),
-              background-color var(--duration-fast) var(--ease-out);
+  font-family: var(--dm-font-display);
+  font-size: clamp(1.05rem, 1.5vw, 1.25rem);
+  font-weight: var(--font-semibold);
+  color: var(--dm-text-primary);
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+  transition: color var(--duration-fast) var(--ease-out);
 }
 
 .trigger:hover {
-  background-color: rgba(200, 173, 141, 0.05);
-  color: var(--color-burgundy-light);
+  color: var(--dm-gold);
 }
 
 .trigger:focus-visible {
-  outline: 2px solid var(--color-champagne);
-  outline-offset: -2px;
+  outline: 2px solid var(--dm-gold);
+  outline-offset: 2px;
 }
 
 .triggerTitleWrap {
@@ -57,10 +54,10 @@
 
 .categoryTag {
   font-family: var(--font-body);
-  font-size: var(--text-xs);
-  letter-spacing: var(--tracking-wider);
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--color-champagne-dark);
+  color: var(--dm-gold);
   font-weight: var(--font-semibold);
 }
 
@@ -70,53 +67,23 @@
   justify-content: center;
   width: 32px;
   height: 32px;
-  border-radius: 50%;
-  background-color: var(--color-ivory);
-  border: 1px solid var(--color-border);
-  color: var(--color-burgundy);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--dm-border-strong);
+  color: var(--dm-gold);
   flex-shrink: 0;
-  transition: transform var(--duration-normal) var(--ease-out),
-              background-color var(--duration-normal) var(--ease-out),
-              border-color var(--duration-normal) var(--ease-out),
-              color var(--duration-normal) var(--ease-out);
+  transition: transform var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out);
 }
 
 .itemOpen .iconWrap {
   transform: rotate(45deg);
-  background-color: var(--color-burgundy);
-  border-color: var(--color-burgundy);
-  color: var(--color-champagne);
-}
-
-.contentWrapper {
-  overflow: hidden;
-  transition: max-height var(--duration-slow) var(--ease-out),
-              opacity var(--duration-slow) var(--ease-out);
+  border-color: var(--dm-gold);
 }
 
 .contentInner {
-  padding: 0 var(--space-8) var(--space-6);
-  font-size: var(--text-base);
-  line-height: var(--leading-relaxed);
-  color: var(--color-charcoal);
-  opacity: 0.9;
-  border-top: 1px solid rgba(200, 173, 141, 0.15);
-  padding-top: var(--space-4);
-}
-
-@media (max-width: 768px) {
-  .trigger {
-    padding: var(--space-4) var(--space-5);
-    font-size: var(--text-base);
-  }
-
-  .contentInner {
-    padding: 0 var(--space-5) var(--space-4);
-    font-size: var(--text-sm);
-  }
-
-  .iconWrap {
-    width: 28px;
-    height: 28px;
-  }
+  padding: 0 0 var(--space-6) 0;
+  font-size: var(--text-sm);
+  line-height: 1.72;
+  color: var(--dm-text-body);
+  max-width: 65ch;
 }

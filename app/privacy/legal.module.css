@@ -1,0 +1,111 @@
+.page {
+  background-color: var(--dm-bg);
+  background-image: var(--dm-maroon-glow-top);
+  color: var(--dm-text-body);
+  min-height: 75vh;
+  padding: clamp(4rem, 8vw, 6.5rem) 0;
+}
+
+.inner {
+  max-width: var(--container-md);
+  margin: 0 auto;
+  padding: 0 var(--content-padding);
+}
+
+.breadcrumbs {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 0.72rem;
+  font-weight: var(--font-semibold);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--dm-text-muted);
+  margin-bottom: var(--space-8);
+}
+
+.breadcrumbLink {
+  color: var(--dm-gold);
+  text-decoration: none;
+}
+
+.breadcrumbLink:hover {
+  color: var(--dm-text-primary);
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: 0.72rem;
+  font-weight: var(--font-semibold);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--dm-gold);
+  margin: 0 0 var(--space-5) 0;
+}
+
+.eyebrowLine {
+  width: 24px;
+  height: 1px;
+  background-color: var(--dm-gold);
+}
+
+.title {
+  font-family: var(--dm-font-display);
+  font-size: clamp(2.25rem, 5vw, 3.75rem);
+  font-weight: var(--font-bold);
+  color: var(--dm-text-primary);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  margin-bottom: var(--space-3);
+}
+
+.updated {
+  color: var(--dm-text-muted);
+  font-size: var(--text-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding-bottom: var(--space-8);
+  border-bottom: 1px solid var(--dm-border);
+  margin-bottom: var(--space-10);
+}
+
+.sections {
+  display: flex;
+  flex-direction: column;
+}
+
+.section {
+  padding-block: var(--space-8);
+  border-bottom: 1px solid var(--dm-border);
+}
+
+.sectionHeading {
+  font-family: var(--dm-font-display);
+  font-size: var(--text-xl);
+  font-weight: var(--font-semibold);
+  color: var(--dm-text-primary);
+  letter-spacing: -0.02em;
+  margin-bottom: var(--space-3);
+}
+
+.body {
+  font-size: var(--text-base);
+  line-height: 1.72;
+  color: var(--dm-text-body);
+  max-width: 65ch;
+  margin: 0;
+}
+
+.inlineLink {
+  color: var(--dm-gold);
+  font-weight: var(--font-medium);
+  border-bottom: 1px solid var(--dm-border-gold);
+  padding-bottom: 1px;
+  text-decoration: none;
+}
+
+.inlineLink:hover {
+  color: var(--dm-text-primary);
+}

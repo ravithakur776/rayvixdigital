@@ -13,7 +13,7 @@ const PILLARS = [
       "Custom Code",
       "Fast Page Speeds",
       "Mobile Fluidity",
-      "Clean Architecture",
+      "Clean Code",
     ],
   },
   {
@@ -61,7 +61,7 @@ export function StudioPillars() {
           </div>
           <p className={styles.sectionLead}>
             In a digital landscape crowded with generic templates, we create
-            bespoke platforms that elevate your brand, simplify your workflows,
+            custom platforms that improve your brand, simplify your workflows,
             and help you attract the right clients.
           </p>
         </div>
@@ -91,12 +91,12 @@ export function StudioPillars() {
           ))}
         </div>
 
-        {/* Device Showcase Feature Block — Real Screenshot Placeholder */}
+        {/* Device Showcase Feature Block */}
         <div className={styles.showcaseFeature} data-reveal="">
           <div
             className={styles.devicePlaceholder}
             role="img"
-            aria-label="Multi-device screenshot placeholder — replace with real desktop and mobile screenshots"
+            aria-label="Desktop and mobile layout preview"
           >
             <div className={styles.desktopFrame} aria-hidden="true">
               <div className={styles.frameChrome}>
@@ -116,7 +116,7 @@ export function StudioPillars() {
                   <span />
                 </div>
                 <span className={styles.placeholderTag}>
-                  Screenshot Placeholder — Desktop View
+                  Rayvix Digital — Desktop View
                 </span>
               </div>
             </div>

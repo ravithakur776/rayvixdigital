@@ -15,11 +15,11 @@ export default function NotFound() {
 
         <div className={styles.errorNumber}>404</div>
 
-        <h1 className={styles.title}>The Requested Architecture Does Not Exist.</h1>
+        <h1 className={styles.title}>This page does not exist.</h1>
 
         <p className={styles.lead}>
-          The pathway you navigated to may have been re-architected, migrated, or
-          retired. Use the primary architectural corridors below to navigate back into
+          The pathway you navigated to may have been re-built, migrated, or
+          retired. Use the main links below to navigate back into
           the studio.
         </p>
 
@@ -37,7 +37,7 @@ export default function NotFound() {
             <span className={styles.pathwayNumber}>02</span>
             <span className={styles.pathwayTitle}>Capabilities</span>
             <span className={styles.pathwayDesc}>
-              Explore our 9 full-stack studio disciplines.
+              Explore our 6 practical services.
             </span>
           </Link>
 
@@ -45,7 +45,7 @@ export default function NotFound() {
             <span className={styles.pathwayNumber}>03</span>
             <span className={styles.pathwayTitle}>Studio Projects</span>
             <span className={styles.pathwayDesc}>
-              Explore our flagship studio concept prototypes.
+              Explore our live demo and studio concepts.
             </span>
           </Link>
 

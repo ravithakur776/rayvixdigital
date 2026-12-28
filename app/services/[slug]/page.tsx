@@ -3,7 +3,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SERVICES_DATA, getServiceBySlug } from "@/lib/services-data";
+import { STUDIO_TOUCHPOINTS } from "@/lib/contact-data";
 import { Button } from "@/components/ui/Button";
+import { SITE_CONFIG } from "@/lib/constants";
 import styles from "./service-detail.module.css";
 
 interface PageProps {
@@ -23,24 +25,23 @@ export async function generateMetadata({
   const service = getServiceBySlug(slug);
 
   if (!service) {
-    return {
-      title: "Service Not Found",
-    };
+    return { title: "Service Not Found" };
   }
 
   return {
-    title: `${service.title} — ${service.tagline}`,
-    description: service.description,
+    title: `${service.title} — Mathura, Agra & Noida`,
+    description: `${service.shortLine} ${service.startingPrice}. Timeline: ${service.timeline}.`,
     openGraph: {
       title: `${service.title} | Rayvix Digital`,
-      description: service.description,
-      url: `https://rayvixdigital.com/services/${service.slug}`,
-      siteName: "Rayvix Digital",
-      locale: "en_US",
+      description: service.shortLine,
+      url: `${SITE_CONFIG.url}/services/${service.slug}`,
+      siteName: SITE_CONFIG.name,
+      locale: SITE_CONFIG.locale,
       type: "website",
+      images: [{ url: `${SITE_CONFIG.url}/opengraph-image`, width: 1200, height: 630, alt: SITE_CONFIG.name }],
     },
     alternates: {
-      canonical: `/services/${service.slug}`,
+      canonical: `${SITE_CONFIG.url}/services/${service.slug}`,
     },
   };
 }
@@ -53,197 +54,133 @@ export default async function ServiceDetailPage({ params }: PageProps) {
     notFound();
   }
 
+  const whatsappHref = `${STUDIO_TOUCHPOINTS.whatsappUrl}?text=${encodeURIComponent(
+    service.whatsappMessage
+  )}`;
+
   return (
-    <>
-      {/* ──────────────────────────────────────────────────
-          SERVICE DETAIL HERO
-          ────────────────────────────────────────────────── */}
-      <section className={styles.detailHero} aria-label={`${service.title} Overview`}>
+    <div className={styles.page}>
+      {/* Hero */}
+      <section className={styles.hero} aria-label={`${service.title} Overview`}>
         <div className="container">
           <Link href="/services" className={styles.backLink}>
-            <svg
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <line x1="19" y1="12" x2="5" y2="12" />
-              <polyline points="12 19 5 12 12 5" />
-            </svg>
-            <span>Back to All Capabilities</span>
+            ← Back to all six services
           </Link>
 
-          <div className={styles.heroContent}>
-            <div className={styles.badgeRow}>
-              <span className={styles.serviceIndex}>{service.number}</span>
-              <span className={styles.serviceTag}>{service.shortTag}</span>
+          <p className={styles.eyebrow}>
+            <span>{service.number}</span>
+            <span className={styles.eyebrowLine} aria-hidden="true" />
+            <span>Service</span>
+          </p>
+
+          <h1 className={styles.title}>{service.title}</h1>
+          <p className={styles.intro}>{service.intro}</p>
+
+          {/* Key Facts Strip: Timeline + Starting Price */}
+          <div className={styles.factsStrip}>
+            <div className={styles.factItem}>
+              <span className={styles.factLabel}>Timeline</span>
+              <span className={styles.factValue}>{service.timeline}</span>
             </div>
-
-            <h1 className={styles.title}>{service.title}</h1>
-            <p className={styles.tagline}>{service.tagline}</p>
-            <p className={styles.leadText}>{service.longDescription}</p>
-
-            <div className={styles.heroActions}>
-              <Button
-                href={`/contact?service=${service.slug}`}
-                variant="primary"
-                size="lg"
-                icon={
-                  <svg
-                    width="18"
-                    height="18"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <line x1="5" y1="12" x2="19" y2="12" />
-                    <polyline points="12 5 19 12 12 19" />
-                  </svg>
-                }
-              >
-                Inquire About {service.title}
-              </Button>
-
-              <Button href="#scope" variant="outline" size="lg">
-                View Full Scope
-              </Button>
+            <div className={styles.factItem}>
+              <span className={styles.factLabel}>Starting Price</span>
+              <span className={styles.factValue}>{service.startingPrice}</span>
+              <span className={styles.factNote}>{service.priceNote}</span>
             </div>
+          </div>
+
+          <div className={styles.heroActions}>
+            <Button href={whatsappHref} variant="primary" size="lg">
+              Get My Free Check on WhatsApp
+            </Button>
+            <Button href={`/contact?service=${service.slug}`} variant="outline" size="lg">
+              Use Contact Form
+            </Button>
           </div>
         </div>
       </section>
 
-      {/* ──────────────────────────────────────────────────
-          ARCHITECTURAL FEATURES
-          ────────────────────────────────────────────────── */}
-      <section className={styles.section} aria-label="Key Features and Architecture">
+      {/* Who It Is For */}
+      <section className={styles.section} aria-label="Who it is for">
         <div className="container">
-          <div className={styles.sectionHeader}>
-            <span className={styles.sectionLabel}>Engineering & Execution</span>
-            <h2 className={styles.sectionHeading}>
-              Engineered for Enduring Commercial Advantage
-            </h2>
-          </div>
+          <p className={styles.eyebrow}>
+            <span className={styles.eyebrowLine} aria-hidden="true" />
+            <span>Who It Is For</span>
+          </p>
+          <h2 className={styles.sectionHeading}>
+            Built for local businesses in Mathura, Agra and Noida.
+          </h2>
 
-          <div className={styles.featuresGrid}>
-            {service.features.map((feature) => (
-              <div key={feature.title} className={styles.featureCard}>
-                <h3 className={styles.featureTitle}>{feature.title}</h3>
-                <p className={styles.featureDesc}>{feature.description}</p>
-              </div>
+          <div className={styles.audienceGrid}>
+            {service.whoItIsFor.map((item) => (
+              <article key={item.audience} className={styles.audienceCard}>
+                <h3 className={styles.audienceTitle}>{item.audience}</h3>
+                <p className={styles.audienceText}>{item.need}</p>
+              </article>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ──────────────────────────────────────────────────
-          DELIVERABLES & OUTCOMES SPLIT
-          ────────────────────────────────────────────────── */}
-      <section id="scope" className={styles.section} aria-label="Scope of Deliverables and Projected Impact">
+      {/* What Is Included */}
+      <section id="scope" className={styles.sectionAlt} aria-label="What is included">
         <div className="container">
-          <div className={styles.splitGrid}>
-            {/* Scope / Deliverables */}
-            <div className={styles.scopeBox}>
-              <h3 className={styles.boxTitle}>Included Deliverables</h3>
-              <div className={styles.itemList}>
-                {service.deliverables.map((item) => (
-                  <div key={item} className={styles.itemRow}>
-                    <span className={styles.icon}>✦</span>
-                    <span>{item}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
+          <p className={styles.eyebrow}>
+            <span className={styles.eyebrowLine} aria-hidden="true" />
+            <span>What Is Included</span>
+          </p>
+          <h2 className={styles.sectionHeading}>Everything covered clearly.</h2>
 
-            {/* Projected Business Impact */}
-            <div className={styles.scopeBox}>
-              <h3 className={styles.boxTitle}>Projected Business Impact</h3>
-              <div className={styles.itemList}>
-                {service.outcomes.map((outcome) => (
-                  <div key={outcome} className={styles.itemRow}>
-                    <span className={styles.icon}>✓</span>
-                    <span>{outcome}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
+          <ul className={styles.includedList}>
+            {service.included.map((item) => (
+              <li key={item} className={styles.includedRow}>
+                <span className={styles.dash} aria-hidden="true">—</span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
-      {/* ──────────────────────────────────────────────────
-          CLIENT FAQS
-          ────────────────────────────────────────────────── */}
-      <section className={styles.section} aria-label="Frequently Asked Questions">
+      {/* Quick FAQs */}
+      <section className={styles.section} aria-label="Common questions">
         <div className="container">
-          <div className={styles.sectionHeader}>
-            <span className={styles.sectionLabel}>Clarifications</span>
-            <h2 className={styles.sectionHeading}>Frequently Asked Questions</h2>
-          </div>
+          <p className={styles.eyebrow}>
+            <span className={styles.eyebrowLine} aria-hidden="true" />
+            <span>Questions</span>
+          </p>
+          <h2 className={styles.sectionHeading}>Good to know first.</h2>
 
           <div className={styles.faqGrid}>
             {service.faqs.map((faq) => (
-              <div key={faq.question} className={styles.faqCard}>
+              <article key={faq.question} className={styles.faqCard}>
                 <h3 className={styles.faqQuestion}>{faq.question}</h3>
                 <p className={styles.faqAnswer}>{faq.answer}</p>
-              </div>
+              </article>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ──────────────────────────────────────────────────
-          BOTTOM CONVERSION SECTION
-          ────────────────────────────────────────────────── */}
-      <section className={styles.bottomCtaSection} aria-label="Service Consultation">
+      {/* WhatsApp CTA */}
+      <section className={styles.ctaSection} aria-label="WhatsApp call to action">
         <div className="container">
-          <div className={styles.bottomCtaCard}>
-            <div className={styles.bottomCtaContent}>
-              <span className={styles.bottomCtaEyebrow}>Start a Conversation</span>
-              <h2 className={styles.bottomCtaHeading}>
-                Ready to elevate your {service.title.toLowerCase()}?
+          <div className={styles.ctaRow}>
+            <div>
+              <h2 className={styles.ctaHeading}>
+                Ask about {service.title} on WhatsApp.
               </h2>
-              <p className={styles.bottomCtaText}>
-                Discuss your goals directly with our principal team. We evaluate your requirements, explain your options clearly, and outline a realistic roadmap.
+              <p className={styles.ctaText}>
+                {service.startingPrice} · Timeline: {service.timeline}. Message
+                us directly for a plain answer and a written quote.
               </p>
             </div>
-            <div className={styles.bottomCtaActions}>
-              <Button
-                href={`/contact?service=${service.slug}`}
-                variant="primary"
-                size="lg"
-                icon={
-                  <svg
-                    width="18"
-                    height="18"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <line x1="5" y1="12" x2="19" y2="12" />
-                    <polyline points="12 5 19 12 12 19" />
-                  </svg>
-                }
-              >
-                Get My Free Check
-              </Button>
-              <Button href="/services" variant="outline" size="lg">
-                View All Capabilities
-              </Button>
-            </div>
+            <Button href={whatsappHref} variant="primary" size="lg">
+              Get My Free Check
+            </Button>
           </div>
         </div>
       </section>
-    </>
+    </div>
   );
 }

@@ -18,7 +18,7 @@ export interface TimelineOption {
 export interface FAQItem {
   question: string;
   answer: string;
-  category: "Engagement" | "Engineering" | "Pricing & IP" | "Process";
+  category: "Engagement" | "Websites" | "Pricing & IP" | "Process";
 }
 
 export interface StudioLocation {
@@ -30,44 +30,49 @@ export interface StudioLocation {
 
 export const INQUIRY_SERVICES: ServiceOption[] = [
   {
-    id: "web-systems",
-    label: "Web Platforms & Software Systems",
-    description: "Bespoke Next.js 16 platforms, headless web apps, and digital infrastructure."
+    id: "websites",
+    label: "Websites",
+    description: "Fast, mobile-friendly websites with direct Call and WhatsApp links.",
   },
   {
-    id: "brand-identity",
-    label: "Brand Architecture & Creative Direction",
-    description: "Editorial identity systems, typographic hierarchies, and luxury digital design."
+    id: "branding",
+    label: "Branding",
+    description: "Clean logos, colours and graphics for online and print.",
   },
   {
-    id: "search-growth",
-    label: "Search Authority & Organic Growth",
-    description: "Technical SEO, semantic schema architecture, and high-intent inbound acquisition."
+    id: "google-profile-local-seo",
+    label: "Google Profile & Local SEO",
+    description: "Google Maps setup, updates, reviews and local search pages.",
   },
   {
-    id: "ai-automation",
-    label: "AI Automation & Operational Workflows",
-    description: "Custom AI agent pipelines, CRM automation, and internal tool orchestration."
+    id: "reels-content",
+    label: "Reels & Content",
+    description: "Short videos, reels and simple posts in English, Hindi or Hinglish.",
   },
   {
-    id: "full-partnership",
-    label: "Full Studio Partnership (End-to-End)",
-    description: "Comprehensive brand identity, full-stack platform build, and ongoing growth advisory."
-  }
+    id: "ads",
+    label: "Ads",
+    description: "Focused Google and Instagram ads targeting customers in your city.",
+  },
+  {
+    id: "whatsapp-automation",
+    label: "WhatsApp Automation",
+    description: "Instant replies, quick buttons and enquiry alerts so leads do not wait.",
+  },
 ];
 
 export const BUDGET_TIERS: BudgetTier[] = [
-  { id: "tier-1", range: "Bespoke Scope", label: "Foundational Studio Build" },
-  { id: "tier-2", range: "Custom Platform", label: "Flagship Architecture" },
-  { id: "tier-3", range: "Enterprise System", label: "Comprehensive Architecture" },
-  { id: "tier-4", range: "Tailored Retainer", label: "Ongoing Growth Partnership" }
+  { id: "tier-1", range: "From ₹15,000", label: "Website Build" },
+  { id: "tier-2", range: "From ₹2,999/mo", label: "Care Plan" },
+  { id: "tier-3", range: "From ₹7,999/mo", label: "Growth Plan" },
+  { id: "tier-4", range: "Custom", label: "Larger Project" },
 ];
 
 export const TIMELINE_OPTIONS: TimelineOption[] = [
-  { id: "urgent", label: "Within 30 Days (Fast Track)" },
-  { id: "standard", label: "1 to 3 Months (Standard Studio Cycle)" },
-  { id: "planned", label: "3 to 6 Months (Strategic Roadmap)" },
-  { id: "exploratory", label: "Exploratory / Advisory Phase" }
+  { id: "urgent", label: "Within 2 to 4 Weeks" },
+  { id: "standard", label: "1 to 2 Months" },
+  { id: "planned", label: "3 to 6 Months" },
+  { id: "exploratory", label: "Just Checking Options" },
 ];
 
 export const STUDIO_TOUCHPOINTS = {
@@ -76,60 +81,54 @@ export const STUDIO_TOUCHPOINTS = {
   phoneRaw: "+919528395833",
   whatsappUrl: "https://wa.me/919528395833",
   hours: "Monday – Friday: 9:00 AM – 7:00 PM IST",
-  weekendHours: "Saturday: By Senior Appointment Only",
-  responseTime: "Within 24 business hours (Standard Policy)"
+  weekendHours: "Saturday: By Appointment",
+  responseTime: "Within 24 business hours",
 };
 
 export const STUDIO_LOCATIONS: StudioLocation[] = [
   {
-    city: "Mathura–Vrindavan",
-    role: "Regional Studio Base",
-    address: "Mathura–Vrindavan, Uttar Pradesh, India",
-    note: "Regional base for brand strategy, software systems engineering, and core studio operations."
+    city: "Mathura",
+    role: "Home Base",
+    address: "Mathura, Uttar Pradesh, India",
+    note: "Based locally in Mathura — easy WhatsApp and phone support in Hindi or English.",
   },
   {
-    city: "National & Global Markets",
-    role: "Remote Worldwide Delivery",
-    address: "Serving Ambitious Brands Remotely Worldwide",
-    note: "Seamless digital delivery across time zones through structured asynchronous sprints and senior principal reviews."
-  }
+    city: "Agra & Noida",
+    role: "Service Areas",
+    address: "Serving clinics, coaching institutes and local businesses",
+    note: "Remote reviews, preview links and quick updates across Agra and Noida.",
+  },
 ];
 
 export const CONTACT_FAQS: FAQItem[] = [
   {
-    question: "What is your typical client engagement timeline?",
+    question: "How much does a website cost?",
     answer:
-      "A flagship custom platform engagement typically runs between 4 to 10 weeks from architectural discovery to final deployment. Brand identity architecture runs 3 to 6 weeks, while rapid search audits and AI automation sprints can deploy in as few as 14 business days. We operate in focused, sprint-based milestones with weekly client demonstrations.",
-    category: "Process"
+      "Websites start from ₹15,000. Care plans start from ₹2,999/month and Growth plans start from ₹7,999/month. You get a written quote upfront before any work begins.",
+    category: "Pricing & IP",
   },
   {
-    question: "Why do you limit active client engagements?",
+    question: "How long does a typical project take?",
     answer:
-      "Unlike high-volume digital agencies that juggle dozens of accounts using junior freelancers, Rayvix Digital limits active projects at any one time. This ensures that your project is personally architected, coded, and directed by senior studio principals, ensuring focused execution, transparent communication, and dedicated craftsmanship.",
-    category: "Engagement"
+      "Most websites go live in 2 to 4 weeks. Branding and Google Business Profile setups take 1 to 2 weeks, and WhatsApp Automation takes 3 to 7 days.",
+    category: "Process",
   },
   {
-    question: "Do we retain 100% intellectual property and source code ownership?",
+    question: "Do we own our website and Google account?",
     answer:
-      "Yes, absolutely and irrevocably. Upon completion of each milestone, all source code, design systems, Figma libraries, production repositories, and creative assets are transferred directly to your organization. You are never locked into proprietary CMS ecosystems or recurring platform license fees.",
-    category: "Pricing & IP"
+      "Yes. Your domain, website code, Google Business Profile and ad accounts stay in your name from day one. You are never locked in.",
+    category: "Pricing & IP",
   },
   {
-    question: "Do you work with early-stage startups or only established enterprises?",
+    question: "Can we talk in Hindi?",
     answer:
-      "We partner with ambitious organizations across both spectrums. For funded startups, we build the initial defensible digital asset and brand identity needed to command premium market positioning and investor confidence. For established enterprises, we re-architect legacy platforms to eliminate technical debt, enhance conversion velocity, and dominate high-intent organic search.",
-    category: "Engagement"
+      "Yes. WhatsApp chats, phone calls and preview walkthroughs are available in both Hindi and English.",
+    category: "Engagement",
   },
   {
-    question: "How do you architect for sub-second performance and Core Web Vitals?",
+    question: "What happens after the website goes live?",
     answer:
-      "We engineer exclusively on modern Next.js 16 with static compilation, server components, and pure Vanilla CSS tokenization. By eliminating heavy third-party plugins, jQuery, and bloated CSS utility frameworks, our pages achieve rapid paint times and high layout stability scores on Google PageSpeed tests.",
-    category: "Engineering"
+      "You can keep updates simple through our monthly Care Plan (from ₹2,999/month), or ask us to show your team how to edit basic details.",
+    category: "Websites",
   },
-  {
-    question: "What post-launch support and ongoing evolution do you provide?",
-    answer:
-      "We offer dedicated Senior Engineering Retainers following every platform launch. This includes 24/7 uptime and security monitoring, edge performance tuning, quarterly SEO audits, conversion rate optimization tests, and continuous feature sprints. We treat every client platform as an appreciating commercial asset.",
-    category: "Process"
-  }
 ];

@@ -1,6 +1,6 @@
 /* ============================================================
-   RAYVIX DIGITAL — Portfolio Case Studies & Concept Architecture
-   Single source of truth for architectural systems demonstrations.
+   RAYVIX DIGITAL — Portfolio Case Studies & Concept Structure
+   Single source of truth for technical systems demonstrations.
    ============================================================ */
 
 export interface CaseStudyMetric {
@@ -10,7 +10,7 @@ export interface CaseStudyMetric {
 
 export interface StudioConceptNote {
   summary: string;
-  discipline: string;
+  category: string;
 }
 
 export interface CaseStudyDetail {
@@ -48,9 +48,7 @@ export interface LiveProject {
   whatWeDid: string;
   resultLine: string;
   statusLabel: string;
-  screenshotNote: string;
-  liveUrl?: string;
-  isPlaceholder?: boolean;
+  liveUrl: string;
 }
 
 export const LIVE_PROJECTS: LiveProject[] = [
@@ -63,30 +61,7 @@ export const LIVE_PROJECTS: LiveProject[] = [
       "Fast, mobile-friendly pharmacy website with medicine enquiries, store info and direct contact links.",
     resultLine: "Live working build — open it below to test every screen yourself.",
     statusLabel: "Live Demo",
-    screenshotNote: "Drop in a real screenshot of pharmacy-demo-lilac.vercel.app",
     liveUrl: "https://pharmacy-demo-lilac.vercel.app/",
-  },
-  {
-    id: "client-slot-01",
-    businessName: "[Business Name]",
-    city: "[City — e.g. Mathura / Agra / Noida]",
-    category: "[Website / Google Profile / Ads]",
-    whatWeDid: "[One line on what we built or fixed for this business.]",
-    resultLine: "[One real, verified result — no estimates or projections.]",
-    statusLabel: "Client Slot — To Fill",
-    screenshotNote: "Replace with a real client website or Maps screenshot",
-    isPlaceholder: true,
-  },
-  {
-    id: "client-slot-02",
-    businessName: "[Business Name]",
-    city: "[City — e.g. Mathura / Agra / Noida]",
-    category: "[Website / Google Profile / Ads]",
-    whatWeDid: "[One line on what we built or fixed for this business.]",
-    resultLine: "[One real, verified result — no estimates or projections.]",
-    statusLabel: "Client Slot — To Fill",
-    screenshotNote: "Replace with a real client website or Maps screenshot",
-    isPlaceholder: true,
   },
 ];
 
@@ -94,7 +69,7 @@ export const PORTFOLIO_DATA: CaseStudyDetail[] = [
   {
     slug: "lumina-luxury-living",
     title: "Lumina Luxury Living",
-    client: "Studio Concept Architecture",
+    client: "Studio Concept",
     isConcept: true,
     category: "Web Development",
     tags: ["Next.js 16", "Brand Identity", "High-Ticket Funnel", "Headless CMS"],
@@ -108,16 +83,16 @@ export const PORTFOLIO_DATA: CaseStudyDetail[] = [
       { value: "Sanity CMS", label: "Editable Content Setup" },
       { value: "Full IP", label: "Client Code Ownership" },
     ],
-    tagline: "High-Performance Web Architecture for Premium Real Estate",
+    tagline: "High-Performance Web Structure for Premium Real Estate",
     overview:
-      "Lumina Luxury Living is a studio architectural prototype demonstrating how an ultra-luxury residential property platform can be engineered with Next.js App Router and an editorial visual identity to provide frictionless property exploration.",
+      "Lumina Luxury Living is a studio technical prototype demonstrating how an ultra-luxury residential property platform can be engineered with Next.js App Router and an editorial visual identity to provide frictionless property exploration.",
     challenge:
       "Conventional real estate websites frequently suffer from slow load times (>4 seconds), fragile plugin dependencies, and bloated template themes that fail to convey prestige or convert high-net-worth mobile visitors.",
     solution:
-      "Rayvix Digital architected a bespoke Next.js system using handcrafted CSS modules, high-resolution floorplan viewers, responsive virtual walk-through components, and an automated lead qualification triage directly connected to CRM endpoints.",
+      "Rayvix Digital built a custom Next.js system using handcrafted CSS modules, high-resolution floorplan viewers, responsive virtual walk-through components, and an automated lead qualification triage directly connected to CRM endpoints.",
     technologies: ["Next.js 16", "React 19", "TypeScript", "Pure CSS Modules", "Sanity CMS", "Edge Compilation"],
     deliverables: [
-      "Bespoke Web Application Architecture",
+      "Custom Web Application Structure",
       "Living Design System & Token Suite",
       "Interactive Property Floorplan Engine",
       "Automated High-Ticket Lead Triage",
@@ -126,27 +101,27 @@ export const PORTFOLIO_DATA: CaseStudyDetail[] = [
     studioNote: {
       summary:
         "Engineered as an ultra-luxury real estate concept demonstrating how Next.js 16 and Sanity CMS deliver sub-second floorplan exploration for high-intent buyers without bloated template frameworks.",
-      discipline: "Web Systems Architecture",
+      category: "Website Build",
     },
   },
   {
     slug: "aurora-health-clinic",
     title: "Aurora Integrative Health",
-    client: "Studio Concept Architecture",
+    client: "Studio Concept",
     isConcept: true,
     category: "SEO & Marketing",
     tags: ["Google Maps SEO", "Digital Systems", "Local Pack Dominance", "Patient Portal"],
     year: "2026",
     duration: "Concept Prototype",
     heroImage: "/images/case-study-bloom.webp",
-    metricHighlight: "Local Search Architecture",
+    metricHighlight: "Local SEO Setup",
     metrics: [
-      { value: "Local SEO", label: "Multi-Location Architecture" },
+      { value: "Local SEO", label: "Multi-Location Structure" },
       { value: "Schema.org", label: "Entity Knowledge Graph" },
       { value: "Automated", label: "Triage & Booking Pipeline" },
       { value: "Zero Bloat", label: "Handcrafted CSS Modules" },
     ],
-    tagline: "Local Search Architecture & Automated Patient Acquisition",
+    tagline: "Local SEO Setup & Automated Patient Acquisition",
     overview:
       "Aurora Integrative Health is a specialized healthcare concept engineered to demonstrate how local entity SEO, structured JSON-LD schemas, and streamlined appointment scheduling establish definitive search visibility across regional hubs.",
     challenge:
@@ -155,7 +130,7 @@ export const PORTFOLIO_DATA: CaseStudyDetail[] = [
       "We modeled an aggressive technical and local SEO structure: schema markup for medical entities, regional landing pages, citation network synchronization, and an automated online booking pipeline with automated notifications.",
     technologies: ["Next.js App Router", "Structured Schema JSON-LD", "Google Cloud APIs", "Twilio / WhatsApp API", "Supabase"],
     deliverables: [
-      "Multi-Location Search Architecture",
+      "Multi-Location Local SEO",
       "Automated Patient Booking Engine",
       "Google Business Profile Optimization",
       "Automated SMS & WhatsApp Reminders",
@@ -163,14 +138,14 @@ export const PORTFOLIO_DATA: CaseStudyDetail[] = [
     ],
     studioNote: {
       summary:
-        "Architected as a specialized clinic concept showing how nested Schema.org medical entities and automated booking pipelines establish regional search authority and eliminate appointment friction.",
-      discipline: "Search & Systems Engineering",
+        "Built as a specialized clinic concept showing how nested Schema.org medical entities and automated booking pipelines establish regional search authority and eliminate appointment friction.",
+      category: "Search & Systems Engineering",
     },
   },
   {
     slug: "veloce-creative-studio",
     title: "Véloce Atelier",
-    client: "Studio Concept Architecture",
+    client: "Studio Concept",
     isConcept: true,
     category: "Creative Direction",
     tags: ["Headless E-Commerce", "Art Direction", "Editorial Motion", "Visual Identity"],
@@ -179,36 +154,36 @@ export const PORTFOLIO_DATA: CaseStudyDetail[] = [
     heroImage: "/images/case-study-impact.webp",
     metricHighlight: "Headless Storefront API",
     metrics: [
-      { value: "Headless", label: "E-Commerce Architecture" },
+      { value: "Headless", label: "Online Store Setup" },
       { value: "Fluid Motion", label: "Kinetic View Transitions" },
       { value: "Responsive", label: "Fluid Multi-Viewport" },
       { value: "Custom UI", label: "Tokenized Component System" },
     ],
-    tagline: "Bespoke Digital Flagship & Visual Identity for Luxury Goods",
+    tagline: "Custom Online Store & Visual Identity for Luxury Goods",
     overview:
       "Véloce Atelier is an artisanal luxury goods concept demonstrating how custom Next.js storefronts paired with Shopify Storefront APIs deliver cinematic, sub-second shopping experiences without the constraints of generic e-commerce templates.",
     challenge:
       "Off-the-shelf e-commerce themes dilute brand prestige with cookie-cutter layouts, slow JavaScript checkout transitions, and generic typography that fails to justify premium pricing.",
     solution:
-      "We engineered an editorial sensory experience combining warm champagne textures, fluid view transitions, and custom product customizers, pairing headless checkout security with a bespoke Next.js frontend.",
+      "We engineered an editorial sensory experience combining warm champagne textures, fluid view transitions, and custom product customizers, pairing headless checkout security with a custom Next.js frontend.",
     technologies: ["Next.js 16", "Shopify Storefront API", "Pure CSS Modules", "View Transitions API", "Stripe"],
     deliverables: [
       "Complete Brand Identity & Typography Guidelines",
-      "Headless E-Commerce Digital Flagship",
-      "Bespoke Product Customizer Module",
+      "Headless E-Commerce Online Store",
+      "Custom Product Customizer Module",
       "High-Fidelity Campaign Art Direction",
       "One-Click Checkout Optimization",
     ],
     studioNote: {
       summary:
-        "Conceived as an editorial digital flagship demonstrating how headless Shopify integrations and custom CSS view transitions outperform mass-market e-commerce themes in luxury market positioning.",
-      discipline: "Creative Direction & Headless Commerce",
+        "Conceived as an editorial digital featured demonstrating how headless Shopify integrations and custom CSS view transitions outperform mass-market e-commerce themes in luxury market positioning.",
+      category: "Creative Direction & Headless Commerce",
     },
   },
   {
     slug: "vanguard-capital-advisors",
     title: "Vanguard Capital Advisors",
-    client: "Studio Concept Architecture",
+    client: "Studio Concept",
     isConcept: true,
     category: "Digital Systems",
     tags: ["Client Portal", "AI Automation", "Role-Based Auth", "Encrypted Systems"],
@@ -217,7 +192,7 @@ export const PORTFOLIO_DATA: CaseStudyDetail[] = [
     heroImage: "/images/case-study-partner.webp",
     metricHighlight: "Role-Based Client Portal",
     metrics: [
-      { value: "Encrypted", label: "Client Vault Architecture" },
+      { value: "Encrypted", label: "Private Client Portal" },
       { value: "Role-Based", label: "Strict Permission Controls" },
       { value: "AI Pipeline", label: "Document Verification Agent" },
       { value: "Static Edge", label: "Global Edge Prerender" },
@@ -228,19 +203,19 @@ export const PORTFOLIO_DATA: CaseStudyDetail[] = [
     challenge:
       "Wealth advisors often spend hours manual handling PDF summaries, chasing document verification across disparate channels, and managing uncoordinated communications.",
     solution:
-      "We architected a private portal prototype with role-based authentication, interactive portfolio performance visualizations, and an AI-driven document verification assistant that handles compliance checks autonomously.",
+      "We built a private portal prototype with role-based authentication, interactive portfolio performance visualizations, and an AI-driven document verification assistant that handles compliance checks autonomously.",
     technologies: ["Next.js App Router", "TypeScript", "PostgreSQL", "Supabase Auth", "OpenAI Embeddings", "Cloud Storage"],
     deliverables: [
       "Secure Role-Based Client Portal",
       "Automated Investor Onboarding Workflow",
       "Interactive Telemetry & Wealth Dashboards",
       "AI-Powered Document Verification Assistant",
-      "Enterprise Cloud Security Architecture",
+      "Custom Cloud Security Structure",
     ],
     studioNote: {
       summary:
-        "Designed as an enterprise private wealth management prototype demonstrating secure role-based portals and AI-assisted client document triage to streamline high-compliance workflows.",
-      discipline: "Secure Systems & Operational AI",
+        "Designed as an larger private wealth management prototype demonstrating secure role-based portals and AI-assisted client document triage to streamline high-compliance workflows.",
+      category: "Secure Systems & Operational AI",
     },
   },
 ];

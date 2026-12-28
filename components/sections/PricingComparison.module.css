@@ -10,7 +10,7 @@
   border: 1px solid var(--color-border);
   border-radius: var(--radius-2xl);
   background-color: var(--color-white);
-  box-shadow: var(--shadow-md);
+  box-shadow: none;
   margin-top: var(--space-8);
 }
 
@@ -23,7 +23,7 @@
 
 /* Table Header */
 .tableHead {
-  background-color: var(--color-ivory);
+  background-color: var(--dm-bg);
   border-bottom: 2px solid var(--color-border);
 }
 
@@ -31,7 +31,7 @@
   padding: var(--space-6) var(--space-8);
   font-family: var(--font-heading);
   font-size: var(--text-lg);
-  color: var(--color-burgundy);
+  color: var(--dm-text-primary);
   width: 38%;
 }
 
@@ -40,15 +40,15 @@
   text-align: center;
   font-family: var(--font-heading);
   font-size: var(--text-base);
-  color: var(--color-burgundy);
+  color: var(--dm-text-primary);
   width: 20%;
   border-left: 1px solid var(--color-border);
 }
 
 .thTierPopular {
   background-color: rgba(200, 173, 141, 0.12);
-  border-left: 2px solid var(--color-burgundy);
-  border-right: 2px solid var(--color-burgundy);
+  border-left: 1px solid var(--dm-border-gold);
+  border-right: 1px solid var(--dm-border-gold);
   position: relative;
 }
 
@@ -72,8 +72,8 @@
   font-size: var(--text-xs);
   letter-spacing: var(--tracking-wider);
   text-transform: uppercase;
-  background-color: var(--color-burgundy);
-  color: var(--color-champagne);
+  background-color: var(--dm-gold);
+  color: var(--dm-bg);
   padding: 2px var(--space-2);
   border-radius: var(--radius-full);
   margin-bottom: var(--space-1);
@@ -81,7 +81,7 @@
 
 /* Category Section Rows */
 .categoryRow {
-  background-color: var(--color-ivory-warm);
+  background-color: var(--dm-surface);
   border-top: 2px solid var(--color-border);
   border-bottom: 1px solid var(--color-border);
 }
@@ -91,7 +91,7 @@
   font-family: var(--font-heading);
   font-size: var(--text-base);
   font-weight: var(--font-semibold);
-  color: var(--color-burgundy);
+  color: var(--dm-text-primary);
   letter-spacing: var(--tracking-wide);
 }
 
@@ -102,7 +102,7 @@
 }
 
 .featureRow:hover {
-  background-color: rgba(250, 247, 242, 0.7);
+  background-color: var(--dm-surface-hover);
 }
 
 .featureCell {
@@ -137,8 +137,8 @@
 
 .valueCellPopular {
   background-color: rgba(200, 173, 141, 0.05);
-  border-left: 2px solid var(--color-burgundy);
-  border-right: 2px solid var(--color-burgundy);
+  border-left: 1px solid var(--dm-border-gold);
+  border-right: 1px solid var(--dm-border-gold);
 }
 
 .checkIcon {

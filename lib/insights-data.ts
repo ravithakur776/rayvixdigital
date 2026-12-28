@@ -14,7 +14,7 @@ export interface InsightArticle {
   title: string;
   subtitle: string;
   excerpt: string;
-  category: "Software Engineering" | "Brand Architecture" | "Search Authority" | "AI Systems";
+  category: "Google Maps" | "Websites & Pricing" | "WhatsApp";
   readTime: string;
   publishedDate: string;
   author: {
@@ -28,253 +28,275 @@ export interface InsightArticle {
 }
 
 export const INSIGHT_CATEGORIES = [
-  "All Publications",
-  "Software Engineering",
-  "Brand Architecture",
-  "Search Authority",
-  "AI Systems"
+  "All Guides",
+  "Google Maps",
+  "Websites & Pricing",
+  "WhatsApp",
 ] as const;
 
 export const INSIGHT_ARTICLES: InsightArticle[] = [
   {
-    slug: "death-of-the-heavy-agency-stack",
-    title: "The Death of the Heavy Agency Stack: Why Headless Next.js 16 Outclasses Monolithic CMS Platforms",
-    subtitle: "How legacy agencies created an epidemic of plugin bloat—and why high-growth enterprises are migrating to statically compiled software architectures.",
+    slug: "how-to-add-shop-to-google-maps",
+    title: "How to add your shop to Google Maps (5 steps)",
+    subtitle:
+      "A simple checklist so nearby customers can find your address, timings and phone number in seconds.",
     excerpt:
-      "Monolithic WordPress builds and bloated page builders have burdened modern enterprises with sluggish paint times, constant vulnerability patches, and fragile plugins. Here is how modern headless architecture delivers compounding commercial leverage.",
-    category: "Software Engineering",
-    readTime: "6 min read",
-    publishedDate: "October 12, 2026",
+      "When someone searches for a shop, clinic or coaching class nearby, Google Maps shows up before almost everything else. Here is how to add your listing properly in 5 straightforward steps.",
+    category: "Google Maps",
+    readTime: "4 min read",
+    publishedDate: "December 28, 2026",
     author: {
       name: "Ravi Thakur",
-      role: "Lead Software Architect",
-      avatarInitials: "RT"
+      role: "Founder & Creative Director",
+      avatarInitials: "RT",
     },
-    tags: ["Next.js 16", "Headless CMS", "Performance Engineering", "Core Web Vitals", "Architecture"],
+    tags: ["Google Maps", "Local Business", "Mathura", "Google Profile"],
     keyTakeaways: [
-      "Monolithic platforms interleave database queries, render logic, and plugin execution on every page request, inflating TTFB.",
-      "Statically prerendered Next.js 16 serves pre-built HTML from edge nodes in under 50ms, eliminating server vulnerability surfaces.",
-      "Pure CSS tokenization eliminates megabytes of bloated utility CSS runtime overhead without sacrificing design expressiveness.",
-      "A fast website is not a technical luxury; it directly determines Google crawler budget allocation and high-intent conversion velocity."
+      "Always create your Google Business Profile using a Gmail account you personally own and control.",
+      "Use your real signboard name — avoid stuffing extra keywords into the name field.",
+      "Add real daytime photos of your front board, inside space and key products or services.",
+      "Verify your listing carefully and keep your opening hours accurate on holidays too.",
     ],
     sections: [
       {
-        heading: "1. The Fragility of the Plugin-Dependent Agency",
+        heading: "1. Go to Google Business Profile using your own Gmail",
         paragraphs: [
-          "For nearly two decades, the standard agency business model relied on monolithic site builders and WordPress themes. On day one, the website appeared complete. By month six, after twenty plugin updates and creeping database bloat, Time to First Byte (TTFB) climbed toward 1,200ms.",
-          "When a business scales, this architectural fragility metastasizes. A security patch breaks the checkout funnel; a page-builder update conflicts with analytics tags; server memory spikes cause random 502 gateway timeouts during major marketing campaigns.",
-          "This is not bad luck—it is the inevitable outcome of a system that executes database queries, PHP runtime interpreters, and dozens of unvetted third-party scripts on every single inbound HTTP request."
+          "Search for 'Google Business Profile' on your phone or laptop and tap 'Manage now'. Always sign in with a Gmail account that you own — not a staff member's or freelancer's email.",
+          "Click 'Add your business to Google' and enter the exact name printed on your shop board.",
         ],
-        pullQuote: "Every plugin an agency installs is technical debt masquerading as a quick solution."
       },
       {
-        heading: "2. The Headless Paradigm: Pre-Rendering at the Global Edge",
+        heading: "2. Pick the right main category",
         paragraphs: [
-          "Modern high-conviction web development decouples the content repository from the presentation layer. With Next.js 16, every route is compiled ahead of time into static HTML, optimized WebP imagery, and zero-runtime CSS tokens.",
-          "When a prospective client in London or Mumbai clicks your URL, they receive an immutable edge response in under 50 milliseconds. There is no SQL database to query, no PHP interpreter to boot, and no plugin vulnerability to exploit.",
-          "Furthermore, Partial Prerendering (PPR) allows dynamic personalization without sacrificing instantaneous static delivery."
+          "Choose the category that best describes what you do first — for example 'Dental clinic', 'Coaching center', 'Pharmacy' or 'Clothing store'.",
+          "Google uses this category to decide which searches should show your shop.",
         ],
-        codeSnippet: {
-          language: "tsx",
-          code: `// Next.js 16 Edge Route Configuration
-export const runtime = 'edge';
-export const dynamic = 'force-static';
-export const revalidate = 86400; // 24-hour edge cache
-
-export async function generateStaticParams() {
-  const articles = await getPublicationSlugs();
-  return articles.map((article) => ({ slug: article.slug }));
-}`,
-          caption: "Deterministic static compilation enables sub-50ms edge delivery with zero database latency."
-        }
       },
       {
-        heading: "3. Commercial Leverage Over Recurring Technical Debt",
+        heading: "3. Add your exact address, pin and phone number",
         paragraphs: [
-          "The ultimate differentiator between a commodity agency and an engineering studio is the financial lifecycle of the platform.",
-          "A fragile WordPress build is a liability that demands continuous patching and inevitable rebuilding every two years. A bespoke Next.js platform is a balance-sheet asset that compounds in search authority, runs for fractions of a cent per visit on edge compute, and provides an unshakeable foundation for the next decade of enterprise growth."
-        ]
-      }
-    ]
+          "Type your complete street address, landmark and pincode, then zoom in on the map and drag the pin right onto your entrance.",
+          "Add your working phone number so customers can tap once to call you directly from Maps.",
+        ],
+      },
+      {
+        heading: "4. Complete Google's verification",
+        paragraphs: [
+          "Most new listings in India ask for a short video verification showing your signboard, street surroundings and proof that you manage the place.",
+          "Keep your shop open during the video, record clearly in daylight and do not pause halfway.",
+        ],
+      },
+      {
+        heading: "5. Upload real photos and set accurate hours",
+        paragraphs: [
+          "Add at least 5 to 8 clear photos: your front signboard, interior, team at work and products or services. Real phone photos work much better than stock graphics.",
+          "Double-check your opening and closing hours so customers do not arrive to a locked shutter.",
+        ],
+        pullQuote:
+          "A complete Google Maps profile with clear photos and accurate hours brings more calls than a half-finished listing.",
+      },
+    ],
   },
   {
-    slug: "editorial-typography-pricing-power",
-    title: "Editorial Typography & High-Stakes Pricing Power: How Luxury Digital Aesthetics Command Market Authority",
-    subtitle: "Aesthetics are not decorative styling—they are the visceral signal of market positioning. Why typographic rhythm dictates conversion pricing.",
+    slug: "how-to-get-more-google-reviews",
+    title: "How to get more Google reviews for your shop",
+    subtitle:
+      "Honest ways to collect real feedback from happy customers without begging or buying fake reviews.",
     excerpt:
-      "Design is not decorative styling—it is the visceral signal of market positioning. An exploration into modular typographic scales, generous white space, and psychological pricing authority in luxury digital experiences.",
-    category: "Brand Architecture",
+      "Most people read reviews before calling a new clinic, coaching class or local store. Here is how to make it effortless for happy customers to leave a genuine review.",
+    category: "Google Maps",
+    readTime: "4 min read",
+    publishedDate: "December 28, 2026",
+    author: {
+      name: "Ravi Thakur",
+      role: "Founder & Creative Director",
+      avatarInitials: "RT",
+    },
+    tags: ["Google Reviews", "Google Maps", "Customer Trust", "Local SEO"],
+    keyTakeaways: [
+      "Never buy fake reviews or trade discounts for 5-star ratings — Google can remove them or suspend your listing.",
+      "Share a direct one-tap review link right after a good experience, while the customer remembers you.",
+      "Reply politely to every review — both positive and negative — in plain, calm words.",
+    ],
+    sections: [
+      {
+        heading: "1. Save your direct review link",
+        paragraphs: [
+          "Open your Google Business Profile, tap 'Ask for reviews' and copy the short link Google gives you.",
+          "Turn that same link into a clean QR code and place it on your counter, reception desk or bill receipt.",
+        ],
+      },
+      {
+        heading: "2. Ask at the right moment",
+        paragraphs: [
+          "The best time to ask is right after a customer says 'thank you' or finishes a smooth visit — not a week later.",
+          "Send a short WhatsApp message: 'Thank you for visiting today. If you had a good experience, a quick review on Google really helps our shop.'",
+        ],
+      },
+      {
+        heading: "3. Make it easy with a QR stand",
+        paragraphs: [
+          "Customers rarely search your name manually just to leave feedback. Scanning a counter QR code takes 10 seconds.",
+          "Keep it clean and clear — one short line like 'Happy with our service? Scan to review us on Google.'",
+        ],
+      },
+      {
+        heading: "4. Reply to every review calmly",
+        paragraphs: [
+          "A short thank-you reply shows future visitors that the owner actually cares and stays active.",
+          "If someone leaves a complaint, stay polite, apologize for their inconvenience and invite them to call you so you can solve it.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "website-cost-in-mathura",
+    title: "How much does a website cost in Mathura?",
+    subtitle:
+      "Honest price ranges, what affects the final cost, and what to watch out for before paying anyone.",
+    excerpt:
+      "If you ask five developers in Mathura for a website quote, you might hear ₹3,000 from one and ₹50,000 from another. Here is what you actually pay for and how to compare quotes fairly.",
+    category: "Websites & Pricing",
     readTime: "5 min read",
-    publishedDate: "October 5, 2026",
+    publishedDate: "December 28, 2026",
     author: {
       name: "Ravi Thakur",
-      role: "Creative Director",
-      avatarInitials: "RT"
+      role: "Founder & Creative Director",
+      avatarInitials: "RT",
     },
-    tags: ["Typography", "Luxury Design", "Brand Authority", "Design Systems", "Pricing Power"],
+    tags: ["Website Cost", "Mathura", "Local Business", "Pricing"],
     keyTakeaways: [
-      "Visual hierarchy directly informs the prospective buyer's assessment of institutional prestige and commercial reliability.",
-      "Serif display typography (such as Playfair Display) paired with rigorous sans-serif body fonts establishes timeless gravity.",
-      "Generous, deliberate white space conveys confidence; crowded interfaces subconsciously broadcast desperation and low pricing.",
-      "A bespoke design token system ensures cohesive mathematical rhythm across all screen sizes and interactive states."
+      "Cheap template sites often turn out slow, hard to edit and stuck under someone else's account.",
+      "At Rayvix Digital, business websites start from ₹15,000, Care Plans from ₹2,999/month and Growth Plans from ₹7,999/month.",
+      "Always check who owns the domain name and hosting before paying an advance.",
     ],
     sections: [
       {
-        heading: "1. The Psychology of Perceived Value",
+        heading: "1. What our starting prices look like",
         paragraphs: [
-          "When an executive or high-net-worth client arrives on a digital property, their subconscious evaluates institutional authority in less than 200 milliseconds.",
-          "Commodity services look frantic: bright primary buttons screaming for clicks, dense banners fighting for attention, and generic sans-serif fonts arranged without proportional harmony. This visual noise signals desperation.",
-          "Luxury, by contrast, speaks in quiet certitude. It commands attention through deliberate restraint, generous whitespace, and typographic proportion that echoes historical monumentality."
+          "At Rayvix Digital, simple mobile-friendly business websites start from ₹15,000 (one-time build). That covers clear pages, fast mobile loading, Google Maps embed, WhatsApp buttons and basic search setup.",
+          "If you want us to handle ongoing edits, photo changes and Google profile updates, our Care Plan starts from ₹2,999/month. For active local content, updates and growth work, our Growth Plan starts from ₹7,999/month.",
         ],
-        pullQuote: "If your digital presence looks cheap, no amount of salesmanship can restore your pricing power."
       },
       {
-        heading: "2. The Mathematical Rhythm of Editorial Scales",
+        heading: "2. Why some quotes look suspiciously cheap",
         paragraphs: [
-          "At Rayvix Digital, our typography is governed by a modular major-third scale (1.25 ratio). Headings rendered in Playfair Display evoke the artisanal heritage of editorial monographs, while body copy in Inter provides uncompromising optical legibility across high-density retina displays.",
-          "Every font size, line height, and letter-spacing token is mathematically derived to create natural ocular scanning paths that guide prospective clients toward high-intent engagement without cognitive friction."
+          "A ₹3,000–₹5,000 website is usually a copied template filled with placeholder text, slow on mobile phones and hard to update later.",
+          "Worse, some providers register the domain under their own name so you lose control if you ever want to switch.",
         ],
-        codeSnippet: {
-          language: "css",
-          code: `/* Rayvix Digital Editorial Typographic Hierarchy */
-:root {
-  --font-heading: "Playfair Display", Georgia, serif;
-  --font-body: "Inter", -apple-system, sans-serif;
-  --text-5xl: 3.75rem; /* Major third headline */
-  --leading-tight: 1.15;
-  --tracking-tight: -0.02em;
-}`,
-          caption: "Precision typographic tokens establish immediate institutional distinction."
-        }
       },
       {
-        heading: "3. Converting Prestige into Commercial Retainers",
+        heading: "3. What actually increases the price",
         paragraphs: [
-          "When your digital presence commands undeniable authority, prospective clients do not negotiate over minor line items. They recognize that they are engaging with market leaders.",
-          "Aesthetic distinction is the most direct lever to dissolve price resistance and shorten enterprise sales cycles."
-        ]
-      }
-    ]
+          "The number of pages, custom booking or enquiry flows, online payments, Hindi + English versions and professional photo/video shoots are the main things that change cost.",
+          "Ask for a written list of what is included, when it goes live and what happens after launch.",
+        ],
+      },
+      {
+        heading: "4. Three questions to ask before saying yes",
+        paragraphs: [
+          "First: Will the domain and website code stay in my own name? Second: Can I see a real live site you built on my phone? Third: Who will help if I need to change a price, timing or photo next month?",
+        ],
+        pullQuote:
+          "A good local business website does not need fancy tricks — it needs to load fast on mobile and make calling you effortless.",
+      },
+    ],
   },
   {
-    slug: "entity-seo-generative-ai",
-    title: "Entity SEO in the Age of Generative AI: Structuring Semantic JSON-LD for Google Knowledge Graph Dominance",
-    subtitle: "Traditional keyword stuffing has officially died. Winning organic search today requires entity graphs, structured schema, and verifiable authority.",
+    slug: "whatsapp-catalogue-guide",
+    title: "WhatsApp catalogue: take orders without replying all day",
+    subtitle:
+      "How to list your products or services on WhatsApp Business so customers can browse before they message.",
     excerpt:
-      "As AI search answers displace standard blue links, traditional keyword stuffing has officially died. Winning organic search today requires entity graphs, semantic schema markup, and verifiable programmatic authority.",
-    category: "Search Authority",
-    readTime: "8 min read",
-    publishedDate: "September 28, 2026",
+      "Typing the same prices and sending the same 15 photos every evening wastes hours. A clean WhatsApp Business catalogue lets customers browse, pick items and message you ready to order.",
+    category: "WhatsApp",
+    readTime: "4 min read",
+    publishedDate: "December 28, 2026",
     author: {
       name: "Ravi Thakur",
-      role: "Lead Search Strategist",
-      avatarInitials: "RT"
+      role: "Founder & Creative Director",
+      avatarInitials: "RT",
     },
-    tags: ["Technical SEO", "Semantic Schema", "Entity SEO", "AI Search", "Knowledge Graph"],
+    tags: ["WhatsApp Business", "Catalogue", "Orders", "Automation"],
     keyTakeaways: [
-      "Large Language Models and Google AI Overviews do not index strings; they map semantic entities and relationships.",
-      "Comprehensive JSON-LD schema (Organization, Service, Article, FAQPage) provides unambiguous machine-readable proof of authority.",
-      "Fast Core Web Vitals directly increase search crawler budgets, allowing complete multi-tier indexing in minutes rather than months.",
-      "Programmatic entity architecture captures high-intent long-tail search volume before competitors even recognize the opportunity."
+      "Switch to the free WhatsApp Business app using your existing number to unlock catalogues and quick replies.",
+      "Add clear product photos, exact starting price and a short one-line description for each item.",
+      "Pair your catalogue with Greeting and Away messages so late-night enquiries still get an answer.",
     ],
     sections: [
       {
-        heading: "1. The Semantic Shift: From Keywords to Entities",
+        heading: "1. Set up WhatsApp Business properly",
         paragraphs: [
-          "For years, agencies convinced clients that repeating a keyword ten times on a page would secure top search rankings. Today, Google's algorithms powered by MUM and Gemini view pages as collections of real-world entities connected by relationship graphs.",
-          "An entity is not a word; it is a discrete concept—a Person, Organization, Location, Service, or Architectural Methodology. When search engines can unambiguously connect your firm to specific high-value client outcomes, your ranking resilience becomes impregnable."
+          "Download WhatsApp Business (it is free) and complete your business profile: real shop name, category, timings, Google Maps location and website link if you have one.",
         ],
-        pullQuote: "Google does not rank websites; it ranks entities it trusts."
       },
       {
-        heading: "2. Architecting Machine-Readable JSON-LD Graphs",
+        heading: "2. Add your top 10 to 20 items first",
         paragraphs: [
-          "Every page engineered by Rayvix Digital includes explicit, nested Schema.org JSON-LD definitions. We don't just state what we do; we feed the search crawler a structured ontological map.",
-          "By declaring explicit `provider`, `areaServed`, `knowsAbout`, and `sameAs` entity nodes, we eliminate algorithmic ambiguity and earn prominent placement in AI Overviews and Google Knowledge Graph cards."
+          "Open Tools → Catalogue → Add new item. You do not need to upload every single product on day one — start with the items people ask about most often.",
+          "Include a clear photo in good light, a simple title, the price and one short line covering size, timing or availability.",
         ],
-        codeSnippet: {
-          language: "json",
-          code: `{
-  "@context": "https://schema.org",
-  "@type": "ProfessionalService",
-  "name": "Rayvix Digital",
-  "knowsAbout": [
-    "Next.js Software Architecture",
-    "Luxury Brand Identity",
-    "Entity SEO Engineering",
-    "AI Workflow Automation"
-  ],
-  "areaServed": ["Global", "India", "United Arab Emirates", "United Kingdom"]
-}`,
-          caption: "Semantic entity graphs establish algorithmic trust and AI Overview citation eligibility."
-        }
       },
       {
-        heading: "3. The Compounding Moat of Entity Authority",
+        heading: "3. Group items into collections",
         paragraphs: [
-          "While competitors waste capital on fleeting social ads that vanish the moment spend pauses, entity search equity compounds month after month. It is the highest-leverage customer acquisition pipeline a modern enterprise can possess."
-        ]
-      }
-    ]
+          "Collections work like menu sections — for example 'Best Sellers', 'New Arrivals', 'Packages' or 'Clinic Services'. Customers can tap straight to what they want without scrolling forever.",
+        ],
+      },
+      {
+        heading: "4. Turn on greeting, away and quick replies",
+        paragraphs: [
+          "Set a friendly greeting message that includes your catalogue link, and save quick replies like '/address' or '/timings' so your staff can answer common questions in one tap.",
+        ],
+      },
+    ],
   },
   {
-    slug: "bespoke-ai-workflows-vs-generic-chatbots",
-    title: "Bespoke AI Workflows vs. Generic Chatbots: Engineering Operational Leverage for High-Growth Enterprises",
-    subtitle: "Why off-the-shelf chatbot widgets damage brand equity—and how proprietary agent pipelines multiply team operational velocity.",
+    slug: "why-competitor-shows-first-on-google",
+    title: "Why your competitor shows first on Google",
+    subtitle:
+      "The four everyday reasons another business ranks ahead of you — even when your service is better.",
     excerpt:
-      "Off-the-shelf chatbot widgets create customer friction and leak brand trust. How customized internal agent pipelines, automated lead triage, and secure LLM orchestrations multiply human operational velocity.",
-    category: "AI Systems",
-    readTime: "7 min read",
-    publishedDate: "September 18, 2026",
+      "Being better offline does not automatically put you higher on Google. Here are the four real factors that usually decide who gets the top call in your city.",
+    category: "Google Maps",
+    readTime: "4 min read",
+    publishedDate: "December 28, 2026",
     author: {
       name: "Ravi Thakur",
-      role: "AI Systems Engineer",
-      avatarInitials: "RT"
+      role: "Founder & Creative Director",
+      avatarInitials: "RT",
     },
-    tags: ["AI Automation", "LLM Pipelines", "Enterprise Workflows", "Operational Leverage", "API Integrations"],
+    tags: ["Local SEO", "Google Maps", "Mathura", "Agra", "Noida"],
     keyTakeaways: [
-      "Floating generic chatbot widgets frustrate high-value clients and present severe hallucination liabilities.",
-      "High-impact AI integration operates behind the scenes, automating intake qualification, CRM enrichment, and operational routing.",
-      "Custom deterministic agent pipelines ensure consistent adherence to brand governance and confidential enterprise data boundaries.",
-      "Operational leverage occurs when routine cognitive bottlenecks are solved automatically, freeing principals for strategic execution."
+      "Google compares completeness, distance, recent reviews and your website — not how famous your shop is offline.",
+      "Fresh photos, regular posts and answered reviews signal that a business is active and trustworthy.",
+      "Connecting a fast website with clear service and city pages strengthens your local visibility over time.",
     ],
     sections: [
       {
-        heading: "1. The Fallacy of the Front-End Chat Widget",
+        heading: "1. Their Google profile is complete and active",
         paragraphs: [
-          "When generative AI exploded into mainstream awareness, countless agencies slapped generic third-party chat widgets onto client websites. The result? Frustrated luxury buyers receiving robotic, hallucinatory responses that damaged years of curated brand trust.",
-          "High-net-worth clients and enterprise buyers do not want to converse with a generic bot. They want immediate, bespoke answers and direct connection to qualified decision-makers."
+          "If your competitor filled in every category, service, hour, description and posts updates every week while your profile was untouched for a year, Google trusts theirs more.",
         ],
-        pullQuote: "The most powerful AI in an enterprise is completely invisible to the end user."
       },
       {
-        heading: "2. Invisible Intelligence: Automating Backend Friction",
+        heading: "2. They have more recent, genuine reviews",
         paragraphs: [
-          "At Rayvix Digital, our AI systems guild builds intelligent backend orchestration pipelines. When an enterprise inquiry enters our intake system, our custom agent pipeline instantly validates the domain, assesses company capitalization, summarizes project objectives, and drafts a tailored architectural roadmap for senior principal review.",
-          "What once required four hours of manual research and data entry occurs in 1.4 seconds with zero human error."
+          "A business with 40 recent reviews and owner replies looks much safer to Google and to customers than a listing with 3 old reviews from years ago.",
         ],
-        codeSnippet: {
-          language: "ts",
-          code: `// Rayvix Automated Intake Orchestration Pipeline
-export async function processExecutiveInquiry(inquiry: ClientInquiry) {
-  const enrichedLead = await enrichDomainContext(inquiry.website);
-  const synthesizedBrief = await synthesizeArchitecturalScope(inquiry, enrichedLead);
-  await dispatchToPrincipalVIPQueue({
-    ...inquiry,
-    synthesizedBrief,
-    slaDeadline: calculateSLATimestamp(24)
-  });
-}`,
-          caption: "Custom backend agent pipelines multiply team operational velocity without customer friction."
-        }
       },
       {
-        heading: "3. Transforming Human Talent from Operators into Architects",
+        heading: "3. Their website clearly names their services and city",
         paragraphs: [
-          "By automating routine data synthesis and workflow routing, leadership teams can focus entirely on high-stakes strategy, creative innovation, and direct client partnerships.",
-          "That is true operational leverage—the ultimate competitive advantage in modern digital enterprise."
-        ]
-      }
-    ]
-  }
+          "Google reads website pages to understand what you offer and where you work. A clean site clearly explaining your treatments, courses or products in Mathura, Agra or Noida helps Google match you to real searches.",
+        ],
+      },
+      {
+        heading: "4. Their name, address and phone match everywhere",
+        paragraphs: [
+          "When your phone number or address looks different across Google, Instagram, Justdial and your website, search engines get confused. Keeping those details identical builds steady local trust.",
+        ],
+      },
+    ],
+  },
 ];

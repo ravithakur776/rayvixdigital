@@ -13,7 +13,8 @@
    ──────────────────────────────────────────────────────────── */
 .heroSection {
   position: relative;
-  background-color: var(--color-burgundy);
+  background-color: var(--dm-bg);
+  background-image: var(--dm-maroon-glow-top);
   color: var(--color-ivory);
   padding: var(--space-24) 0 var(--space-20);
   overflow: hidden;
@@ -47,22 +48,22 @@
   font-size: var(--text-xs);
   letter-spacing: var(--tracking-wider);
   text-transform: uppercase;
-  color: rgba(250, 247, 242, 0.65);
+  color: var(--dm-text-muted);
   margin-bottom: var(--space-8);
 }
 
 .breadcrumbLink {
-  color: rgba(250, 247, 242, 0.65);
+  color: var(--dm-text-muted);
   text-decoration: none;
   transition: color var(--duration-fast) var(--ease-out);
 }
 
 .breadcrumbLink:hover {
-  color: var(--color-champagne);
+  color: var(--dm-gold);
 }
 
 .breadcrumbSeparator {
-  color: rgba(200, 173, 141, 0.4);
+  color: var(--dm-border-gold);
 }
 
 .breadcrumbCurrent {
@@ -94,7 +95,7 @@
   height: 6px;
   border-radius: 50%;
   background-color: var(--color-champagne);
-  box-shadow: 0 0 8px var(--color-champagne);
+  box-shadow: none;
 }
 
 .heroTitle {
@@ -109,7 +110,7 @@
 
 .heroHighlight {
   color: var(--color-champagne);
-  font-style: italic;
+  font-style: normal;
 }
 
 .heroLead {
@@ -126,7 +127,7 @@
   align-items: center;
   gap: var(--space-6);
   padding: var(--space-3) var(--space-6);
-  background-color: rgba(54, 10, 17, 0.8);
+  background-color: var(--dm-surface);
   border: 1px solid rgba(200, 173, 141, 0.3);
   border-radius: var(--radius-md);
   font-size: var(--text-xs);
@@ -161,7 +162,7 @@
    ──────────────────────────────────────────────────────────── */
 .comparisonSection {
   padding: var(--space-24) 0;
-  background-color: var(--color-ivory-warm);
+  background-color: var(--dm-surface);
   border-top: 1px solid var(--color-border);
   border-bottom: 1px solid var(--color-border);
 }
@@ -176,7 +177,7 @@
   font-size: var(--text-xs);
   letter-spacing: var(--tracking-wider);
   text-transform: uppercase;
-  color: var(--color-champagne-dark);
+  color: var(--dm-gold);
   font-weight: var(--font-semibold);
   margin-bottom: var(--space-3);
   display: block;
@@ -186,7 +187,7 @@
   font-family: var(--font-heading);
   font-size: var(--text-4xl);
   line-height: var(--leading-tight);
-  color: var(--color-burgundy);
+  color: var(--dm-text-primary);
   letter-spacing: var(--tracking-tight);
   margin-bottom: var(--space-4);
 }
@@ -216,7 +217,7 @@
   border: 1px solid var(--color-border);
   border-radius: var(--radius-xl);
   padding: var(--space-8);
-  box-shadow: var(--shadow-sm);
+  box-shadow: none;
   display: flex;
   flex-direction: column;
 }
@@ -224,7 +225,7 @@
 .philosophyNumber {
   font-family: var(--font-heading);
   font-size: var(--text-2xl);
-  color: var(--color-champagne-dark);
+  color: var(--dm-gold);
   font-weight: var(--font-bold);
   margin-bottom: var(--space-3);
 }
@@ -232,7 +233,7 @@
 .philosophyTitle {
   font-family: var(--font-heading);
   font-size: var(--text-xl);
-  color: var(--color-burgundy);
+  color: var(--dm-text-primary);
   margin-bottom: var(--space-3);
 }
 
@@ -248,7 +249,7 @@
    ──────────────────────────────────────────────────────────── */
 .faqSection {
   padding: var(--space-24) 0;
-  background-color: var(--color-ivory-warm);
+  background-color: var(--dm-surface);
   border-top: 1px solid var(--color-border);
 }
 
@@ -266,7 +267,8 @@
 }
 
 .ctaCard {
-  background-color: var(--color-burgundy);
+  background-color: var(--dm-bg-deep);
+  background-image: var(--dm-maroon-glow-top);
   color: var(--color-ivory);
   border-radius: var(--radius-2xl);
   padding: var(--space-16) var(--space-12);
@@ -274,7 +276,7 @@
   position: relative;
   overflow: hidden;
   border: 1px solid rgba(200, 173, 141, 0.3);
-  box-shadow: var(--shadow-xl);
+  box-shadow: none;
 }
 
 .ctaCard::before {
@@ -342,12 +344,12 @@
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
-  background-color: var(--color-champagne);
-  color: var(--color-burgundy);
+  background-color: var(--dm-gold);
+  color: var(--dm-bg);
   padding: var(--space-4) var(--space-8);
   border-radius: var(--radius-sm);
   font-size: var(--text-sm);
-  font-weight: var(--font-medium);
+  font-weight: var(--font-semibold);
   letter-spacing: var(--tracking-wider);
   text-transform: uppercase;
   text-decoration: none;
@@ -355,9 +357,10 @@
 }
 
 .ctaPrimaryLink:hover {
-  background-color: var(--color-champagne-light);
+  background-color: var(--dm-gold-hover);
+  color: var(--dm-bg);
   transform: translateY(-2px);
-  box-shadow: 0 4px 16px rgba(200, 173, 141, 0.3);
+  box-shadow: none;
 }
 
 .ctaSecondaryLink {

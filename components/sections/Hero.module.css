@@ -178,7 +178,7 @@
   padding: var(--space-5);
 }
 
-/* Subtle architectural hairline grid */
+/* Subtle technical hairline grid */
 .frameGrid {
   position: absolute;
   inset: 0;
@@ -202,7 +202,7 @@
   pointer-events: none;
 }
 
-/* Oversized architectural monogram outline */
+/* Oversized technical monogram outline */
 .frameMonogram {
   position: absolute;
   right: -0.06em;

@@ -1,16 +1,20 @@
 import React from "react";
 import styles from "./WhatsAppFloat.module.css";
 
-const WHATSAPP_GROWTH_URL = "https://wa.me/919528395833?text=GROWTH";
+const WHATSAPP_MESSAGE =
+  "Namaste, mujhe apne business ke liye free online presence check chahiye.";
+const WHATSAPP_URL = `https://wa.me/919528395833?text=${encodeURIComponent(
+  WHATSAPP_MESSAGE
+)}`;
 
 export function WhatsAppFloat() {
   return (
     <a
-      href={WHATSAPP_GROWTH_URL}
+      href={WHATSAPP_URL}
       target="_blank"
       rel="noopener noreferrer"
       className={styles.floatButton}
-      aria-label="Chat on WhatsApp for a free presence check"
+      aria-label="Chat on WhatsApp for a free online presence check"
     >
       <svg
         className={styles.icon}

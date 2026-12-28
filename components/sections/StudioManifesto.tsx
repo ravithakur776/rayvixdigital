@@ -22,16 +22,16 @@ export function StudioManifesto() {
 
           <p className={styles.leadText}>
             Growing businesses do not fail from a lack of digital effort—they
-            struggle with generic execution. We craft bespoke digital platforms
+            struggle with generic execution. We craft custom digital platforms
             where refined aesthetics meet clean, dependable software
-            architecture.
+            structure.
           </p>
         </div>
 
         <div className={styles.pillarsGrid} data-reveal="">
           <div className={styles.pillarCol}>
             <div className={styles.pillarNumber}>01</div>
-            <h3 className={styles.pillarTitle}>Clean Architecture</h3>
+            <h3 className={styles.pillarTitle}>Clean Code</h3>
             <p className={styles.pillarDescription}>
               Hand-crafted code built with Next.js and modern CSS. No bloated
               site builders or fragile third-party themes—just clean, reliable,

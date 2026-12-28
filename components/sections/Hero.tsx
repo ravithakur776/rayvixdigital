@@ -78,12 +78,12 @@ export function Hero() {
             </div>
           </div>
 
-          {/* Right Typographic & Placeholder Frame (No AI poster image) */}
+          {/* Right Typographic Brand Panel */}
           <div className={styles.visualCol}>
             <div
               className={styles.placeholderFrame}
               role="img"
-              aria-label="Website screenshot placeholder — replace with real client website preview"
+              aria-label="Rayvix Digital — Mathura, Agra and Noida"
             >
               <div className={styles.frameGrid} aria-hidden="true" />
               <div className={styles.frameMonogram} aria-hidden="true">
@@ -91,7 +91,7 @@ export function Hero() {
               </div>
 
               <div className={styles.frameTopBar} aria-hidden="true">
-                <span className={styles.frameIndex}>00 / HERO PREVIEW</span>
+                <span className={styles.frameIndex}>RAYVIX DIGITAL</span>
                 <span className={styles.frameDots}>
                   <span />
                   <span />
@@ -102,10 +102,10 @@ export function Hero() {
               <div className={styles.frameCenter} aria-hidden="true">
                 <span className={styles.frameRule} />
                 <span className={styles.framePlaceholderLabel}>
-                  Screenshot Placeholder
+                  Mathura · Agra · Noida
                 </span>
                 <span className={styles.framePlaceholderHint}>
-                  Replace with a real client website or Google Maps preview
+                  Websites, Google profiles &amp; local growth built directly by our in-house team.
                 </span>
                 <span className={styles.frameRule} />
               </div>

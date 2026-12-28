@@ -1,73 +1,81 @@
 import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { SITE_CONFIG } from "@/lib/constants";
+import styles from "../privacy/legal.module.css";
 
 export const metadata: Metadata = {
   title: "Terms of Service",
-  description: "Terms of service, milestone engagement framework, and intellectual property transfer principles at Rayvix Digital.",
-  robots: {
-    index: true,
-    follow: true,
+  description:
+    "Clear project terms, ownership rules and scope guidelines for working with Rayvix Digital.",
+  openGraph: {
+    title: `Terms of Service | ${SITE_CONFIG.name}`,
+    description:
+      "Clear project terms, ownership rules and scope guidelines for working with Rayvix Digital.",
+    url: `${SITE_CONFIG.url}/terms`,
+    siteName: SITE_CONFIG.name,
+    locale: SITE_CONFIG.locale,
+    type: "website",
+    images: [{ url: `${SITE_CONFIG.url}/opengraph-image`, width: 1200, height: 630, alt: SITE_CONFIG.name }],
   },
-  alternates: {
-    canonical: "/terms",
-  },
+  robots: { index: true, follow: true },
+  alternates: { canonical: `${SITE_CONFIG.url}/terms` },
 };
 
 export default function TermsOfServicePage() {
   return (
-    <div style={{ backgroundColor: "var(--color-bg-primary)", minHeight: "80vh", padding: "var(--space-24) 0" }}>
-      <div style={{ maxWidth: "var(--container-md)", margin: "0 auto", padding: "0 var(--content-padding)" }}>
-        <nav style={{ marginBottom: "var(--space-8)", fontSize: "var(--text-xs)", textTransform: "uppercase", letterSpacing: "var(--tracking-wider)", color: "var(--color-warm-gray)" }}>
-          <Link href="/" style={{ color: "var(--color-burgundy)", textDecoration: "none" }}>Home</Link>
-          <span style={{ margin: "0 var(--space-2)" }}>/</span>
+    <div className={styles.page}>
+      <div className={styles.inner}>
+        <nav className={styles.breadcrumbs} aria-label="Breadcrumb">
+          <Link href="/" className={styles.breadcrumbLink}>Home</Link>
+          <span aria-hidden="true">/</span>
           <span>Terms of Service</span>
         </nav>
 
-        <h1 style={{ fontFamily: "var(--font-heading)", fontSize: "var(--text-4xl)", color: "var(--color-burgundy)", marginBottom: "var(--space-4)", lineHeight: "var(--leading-tight)" }}>
-          Terms of Service
-        </h1>
-        <p style={{ color: "var(--color-warm-gray)", fontSize: "var(--text-sm)", marginBottom: "var(--space-8)" }}>
-          Last updated: October 18, 2026
+        <p className={styles.eyebrow}>
+          <span className={styles.eyebrowLine} aria-hidden="true" />
+          <span>Legal</span>
         </p>
+        <h1 className={styles.title}>Terms of Service</h1>
+        <p className={styles.updated}>Last updated: December 28, 2026</p>
 
-        <div style={{ display: "flex", flexDirection: "column", gap: "var(--space-6)", fontSize: "var(--text-base)", lineHeight: "var(--leading-relaxed)", color: "var(--color-charcoal)" }}>
-          <section>
-            <h2 style={{ fontFamily: "var(--font-heading)", fontSize: "var(--text-2xl)", color: "var(--color-burgundy)", marginBottom: "var(--space-2)" }}>
-              1. Engagement Framework
-            </h2>
-            <p>
-              Rayvix Digital provides bespoke creative direction, full-stack software development, search optimization, and digital systems architecture. All client engagements are executed under formal, fixed-scope milestone agreements detailing specifications, timelines, and deliverables before development commences.
+        <div className={styles.sections}>
+          <section className={styles.section}>
+            <h2 className={styles.sectionHeading}>1. Written scope before we start</h2>
+            <p className={styles.body}>
+              Every website, Google Business setup, design or monthly plan is
+              agreed in writing first — listing exactly what is included, the
+              timeline and the fixed price before work begins.
             </p>
           </section>
 
-          <section>
-            <h2 style={{ fontFamily: "var(--font-heading)", fontSize: "var(--text-2xl)", color: "var(--color-burgundy)", marginBottom: "var(--space-2)" }}>
-              2. 100% Intellectual Property Ownership
-            </h2>
-            <p>
-              Upon final project delivery and fulfillment of agreed milestone payments, all custom source code, design libraries, component kits, and creative assets produced for the client are irrevocably transferred to the client. Rayvix Digital imposes zero recurring proprietary licensing fees or vendor lock-in.
+          <section className={styles.section}>
+            <h2 className={styles.sectionHeading}>2. You own your website and accounts</h2>
+            <p className={styles.body}>
+              Your domain name, website code, Google Business Profile and ad
+              accounts remain yours. Once agreed project payments are complete,
+              all custom code and design files we created for you are handed over
+              with no lock-in fees.
             </p>
           </section>
 
-          <section>
-            <h2 style={{ fontFamily: "var(--font-heading)", fontSize: "var(--text-2xl)", color: "var(--color-burgundy)", marginBottom: "var(--space-2)" }}>
-              3. Scope & Modifications
-            </h2>
-            <p>
-              Any adjustments to project scope outside the initial milestone agreement are discussed and estimated transparently prior to implementation. We do not bill unexpected hourly charges.
+          <section className={styles.section}>
+            <h2 className={styles.sectionHeading}>3. Changes and extra requests</h2>
+            <p className={styles.body}>
+              If you ask for extra pages or features outside the agreed scope, we
+              quote the cost and time upfront before doing the work. There are no
+              surprise bills.
             </p>
           </section>
 
-          <section>
-            <h2 style={{ fontFamily: "var(--font-heading)", fontSize: "var(--text-2xl)", color: "var(--color-burgundy)", marginBottom: "var(--space-2)" }}>
-              4. Inquiries & Legal Notices
-            </h2>
-            <p>
-              For legal inquiries or questions regarding our terms of service, please reach out to our studio principals via our{" "}
-              <Link href="/contact" style={{ color: "var(--color-burgundy)", fontWeight: 500 }}>
-                Strategic Consultation intake
-              </Link>.
+          <section className={styles.section}>
+            <h2 className={styles.sectionHeading}>4. Contact regarding these terms</h2>
+            <p className={styles.body}>
+              For any questions about these terms, reach out directly through the{" "}
+              <Link href="/contact" className={styles.inlineLink}>
+                contact page
+              </Link>
+              .
             </p>
           </section>
         </div>

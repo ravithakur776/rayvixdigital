@@ -12,9 +12,9 @@ interface WorkItem {
   title: string;
   city: string;
   result: string;
-  screenshotNote: string;
+  category: string;
   summary: string;
-  href?: string;
+  href: string;
 }
 
 const WORK_ITEMS: WorkItem[] = [
@@ -25,42 +25,31 @@ const WORK_ITEMS: WorkItem[] = [
     title: "Pharmacy Website Demo",
     city: "Live Build",
     result: "Working mobile-first pharmacy site you can open right now",
-    screenshotNote: "Drop in real screenshot of pharmacy-demo-lilac.vercel.app",
+    category: "Website · Enquiries",
     summary:
       "A live sample pharmacy website with medicine enquiries, store hours and direct contact links.",
     href: "https://pharmacy-demo-lilac.vercel.app/",
   },
   {
     index: "02",
-    label: "Client Project Placeholder",
-    isConcept: false,
-    title: "[Client Name]",
-    city: "[Mathura / Agra / Noida]",
-    result: "[One verified result line — e.g. enquiries, calls, or bookings]",
-    screenshotNote: "Drop in real desktop or mobile screenshot",
-    summary:
-      "Replace this slot with a live client website or Google Business Profile project once approved for display.",
-  },
-  {
-    index: "03",
     label: "Concept — Not a client",
     isConcept: true,
     title: "Aurora Integrative Health",
-    city: "Demo build",
+    city: "Studio Concept",
     result: "Concept showing clinic Google Maps setup and appointment requests",
-    screenshotNote: "Replace with live demo screenshot",
+    category: "Clinic · Local Search",
     summary:
       "A sample clinic website built internally to show how local search listings, service pages and booking links fit together.",
     href: "/portfolio/aurora-health-clinic",
   },
   {
-    index: "04",
+    index: "03",
     label: "Concept — Not a client",
     isConcept: true,
     title: "Lumina Luxury Living",
-    city: "Demo build",
+    city: "Studio Concept",
     result: "Concept showing mobile property browsing and enquiry forms",
-    screenshotNote: "Replace with live demo screenshot",
+    category: "Real Estate · Website",
     summary:
       "A sample real estate website built internally to show clean page structure, fast loading and direct enquiries.",
     href: "/portfolio/lumina-luxury-living",
@@ -117,14 +106,14 @@ export function FeaturedWork() {
               <span>Work &amp; Concepts</span>
             </p>
             <h2 className={styles.sectionHeading}>
-              Real project slots. Honest labels.
+              Live work and studio concepts.
             </h2>
           </div>
 
           <div className={styles.headerRight}>
             <p className={styles.sectionLead}>
               No fake logos, invented reviews or made-up numbers. Scroll
-              sideways to inspect our live demo, client slots and concept builds.
+              sideways to inspect our live pharmacy demo and studio concepts.
             </p>
 
             <div className={styles.galleryControls}>
@@ -156,20 +145,20 @@ export function FeaturedWork() {
         tabIndex={0}
         aria-label="Horizontal project gallery"
       >
-        {WORK_ITEMS.map((item, idx) => {
+        {WORK_ITEMS.map((item) => {
           const isExternal = item.href?.startsWith("http");
 
           return (
             <article key={item.index} className={styles.slideCard}>
-              {/* Large 16:9 Screenshot Placeholder Visual */}
+              {/* Clean Dark Typographic Project Panel */}
               <div
                 className={styles.visualSlot}
                 role="img"
-                aria-label={`Screenshot placeholder for ${item.title}`}
+                aria-label={`${item.title} — ${item.label}`}
               >
                 <div className={styles.placeholderChrome} aria-hidden="true">
                   <span className={styles.chromeSlug}>
-                    {item.index} / {item.isConcept ? "CONCEPT DEMO" : item.label}
+                    {item.index} / {item.isConcept ? "STUDIO CONCEPT" : "LIVE DEMO"}
                   </span>
                   <span className={styles.chromeDots}>
                     <span />
@@ -178,27 +167,15 @@ export function FeaturedWork() {
                   </span>
                 </div>
 
-                <div
-                  className={`${styles.wireLayout} ${
-                    styles[`wireVariant${idx % 4}`] || ""
-                  }`}
-                  aria-hidden="true"
-                >
-                  <span className={styles.wireAccent} />
-                  <span className={styles.wireHeading} />
-                  <span className={styles.wireSub} />
-                  <div className={styles.wireGrid}>
-                    <span />
-                    <span />
-                  </div>
+                <div className={styles.typePanelCenter} aria-hidden="true">
+                  <span className={styles.typePanelIndex}>{item.index}</span>
+                  <span className={styles.typePanelTitle}>{item.title}</span>
+                  <span className={styles.typePanelRule} />
                 </div>
 
                 <div className={styles.placeholderFooter} aria-hidden="true">
                   <span className={styles.placeholderLabel}>
-                    Screenshot Placeholder
-                  </span>
-                  <span className={styles.placeholderMeta}>
-                    {item.screenshotNote}
+                    {item.category}
                   </span>
                 </div>
               </div>

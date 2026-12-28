@@ -1,45 +1,7 @@
 import React from "react";
 import Link from "next/link";
+import { SERVICES_DATA } from "@/lib/services-data";
 import styles from "./HomeServices.module.css";
-
-const SERVICES = [
-  {
-    number: "01",
-    title: "Websites",
-    line: "Fast, mobile-friendly websites built to turn visitors into phone calls and WhatsApp enquiries.",
-    href: "/services/web-development",
-  },
-  {
-    number: "02",
-    title: "Google Business Profile",
-    line: "Complete setup, photos, hours and updates so nearby customers find you first on Google Maps.",
-    href: "/services/seo",
-  },
-  {
-    number: "03",
-    title: "Branding & Design",
-    line: "Clean logos, colours and graphics that make your business look reliable online and offline.",
-    href: "/services/brand-identity",
-  },
-  {
-    number: "04",
-    title: "Content & Reels",
-    line: "Simple posts and short videos that explain what you offer and help people remember your name.",
-    href: "/services/content-strategy",
-  },
-  {
-    number: "05",
-    title: "Google & Instagram Ads",
-    line: "Local ad campaigns aimed at people in your city who are actively looking to buy or book.",
-    href: "/services/digital-marketing",
-  },
-  {
-    number: "06",
-    title: "WhatsApp Follow-Up",
-    line: "Instant enquiry alerts and auto-replies so you never lose a lead while busy with customers.",
-    href: "/services/ai-automation",
-  },
-];
 
 export function HomeServices() {
   return (
@@ -64,8 +26,12 @@ export function HomeServices() {
         </div>
 
         <div className={styles.grid} data-reveal="">
-          {SERVICES.map((service) => (
-            <Link key={service.number} href={service.href} className={styles.cell}>
+          {SERVICES_DATA.map((service) => (
+            <Link
+              key={service.slug}
+              href={`/services/${service.slug}`}
+              className={styles.cell}
+            >
               <div className={styles.cellTop}>
                 <span className={styles.number}>{service.number}</span>
                 <span className={styles.arrow} aria-hidden="true">
@@ -73,7 +39,7 @@ export function HomeServices() {
                 </span>
               </div>
               <h3 className={styles.cellTitle}>{service.title}</h3>
-              <p className={styles.cellLine}>{service.line}</p>
+              <p className={styles.cellLine}>{service.shortLine}</p>
             </Link>
           ))}
         </div>

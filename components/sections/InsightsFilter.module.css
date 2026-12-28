@@ -32,20 +32,21 @@
 
 .filterPill:hover {
   border-color: var(--color-champagne);
-  color: var(--color-burgundy);
-  background-color: var(--color-ivory);
+  color: var(--dm-text-primary);
+  background-color: var(--dm-bg);
 }
 
 .filterPillActive {
-  background-color: var(--color-burgundy);
-  border-color: var(--color-burgundy);
-  color: var(--color-ivory);
-  box-shadow: 0 2px 8px rgba(74, 14, 23, 0.15);
+  background-color: var(--dm-gold);
+  color: var(--dm-bg);
+  border-color: var(--dm-text-primary);
+  color: var(--dm-bg);
+  box-shadow: none;
 }
 
 .filterPillActive:hover {
-  background-color: var(--color-burgundy-light);
-  color: var(--color-ivory);
+  background-color: var(--dm-gold);
+  color: var(--dm-bg);
 }
 
 @media (max-width: 768px) {

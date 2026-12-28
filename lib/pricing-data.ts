@@ -46,38 +46,38 @@ export const PRICING_TIERS: PricingTier[] = [
   {
     id: "foundational",
     name: "Foundational Platform & Brand",
-    price: "From ₹[PRICE]",
+    price: "From ₹15,000",
     period: "One-Time",
     currency: "INR",
-    subtitle: "Essential digital authority and bespoke software for high-conviction brands.",
+    subtitle: "Essential digital authority and custom software for high-conviction brands.",
     idealFor: "Boutique practices, luxury clinics, and emerging ventures establishing a benchmark presence.",
     duration: "3 to 4 Weeks",
     deliverables: [
       "Up to 6 custom-designed & engineered Next.js pages",
-      "Bespoke brand design system & typographic hierarchy",
+      "Custom brand design system & typographic hierarchy",
       "100% Vanilla CSS Modules (zero bloated CSS frameworks)",
       "Sub-second static paint (<300ms Core Web Vitals)",
-      "Technical SEO entity architecture & XML sitemaps",
+      "Technical SEO entity structure & XML sitemaps",
       "Responsive fluid layouts tested across 12+ viewports",
       "100% intellectual property & source code transfer",
-      "14 days post-deployment architectural warranty"
+      "14 days post-deployment launch support"
     ],
     ctaLabel: "Get My Free Check",
     ctaHref: "/contact?tier=foundational"
   },
   {
-    id: "flagship",
-    name: "Flagship Custom Platform",
+    id: "featured",
+    name: "Growth Website Build",
     badge: "Most Selected by Leaders",
     isPopular: true,
-    price: "From ₹[PRICE]",
-    period: "One-Time",
+    price: "From ₹15,000",
+    period: "Scoped by Features",
     currency: "INR",
     subtitle: "Complete digital dominance with advanced headless integrations and conversion engineering.",
-    idealFor: "Scaling enterprises, established multi-location practices, and category-leading brands.",
+    idealFor: "Scaling largers, established multi-location practices, and category-leading brands.",
     duration: "6 to 8 Weeks",
     deliverables: [
-      "Up to 15 bespoke pages, dynamic templates & case studies",
+      "Up to 15 custom pages, dynamic templates & case studies",
       "Comprehensive editorial luxury design system in Figma",
       "Headless CMS integration for effortless client publishing",
       "Custom subtle micro-animations & view transitions",
@@ -89,39 +89,39 @@ export const PRICING_TIERS: PricingTier[] = [
       "30 days dedicated post-launch senior support & warranty"
     ],
     ctaLabel: "Get My Free Check",
-    ctaHref: "/contact?tier=flagship"
+    ctaHref: "/contact?tier=featured"
   },
   {
-    id: "enterprise",
-    name: "Enterprise Systems & AI Transformation",
+    id: "larger",
+    name: "Custom Multi-Page & Automation",
     price: "Custom",
     period: "Tailored Scope",
     currency: "INR",
-    subtitle: "Bespoke full-stack software, custom AI automation workflows, and global infrastructure.",
+    subtitle: "Custom full-stack software, custom AI automation workflows, and global infrastructure.",
     idealFor: "Market leaders, venture-backed organizations, and high-volume commercial operations.",
     duration: "10 to 14 Weeks",
     deliverables: [
-      "Custom full-stack web application & portal architecture",
+      "Custom full-stack web application & portal structure",
       "Proprietary AI agent pipelines & automated customer triage",
       "Headless e-commerce or custom member dashboard integration",
       "Multi-region edge deployment for instant global loading",
-      "Comprehensive 80+ page Brand Identity & Architectural Manual",
-      "Enterprise security hardening & automated CI/CD pipeline",
+      "Comprehensive 80+ page Brand Identity & Technical Manual",
+      "Custom security hardening & automated CI/CD pipeline",
       "Dedicated senior engineering team led by studio principals",
       "Bi-weekly executive steering reviews & milestone demonstrations",
       "100% intellectual property transfer with full repository rights",
-      "60 days post-launch priority architectural warranty"
+      "60 days post-launch priority launch support"
     ],
     ctaLabel: "Get My Free Check",
-    ctaHref: "/contact?tier=enterprise"
+    ctaHref: "/contact?tier=larger"
   }
 ];
 
 export const RETAINER_TIERS: RetainerTier[] = [
   {
     id: "retainer-guardian",
-    name: "Platform Performance & Security Guardian",
-    price: "From ₹[PRICE]",
+    name: "Care Plan",
+    price: "₹2,999",
     period: "Per Month",
     subtitle: "Continuous speed optimization, edge security, and search engine compliance.",
     idealFor: "Platforms requiring 24/7 uptime vigilance and rigorous Core Web Vitals health.",
@@ -130,15 +130,15 @@ export const RETAINER_TIERS: RetainerTier[] = [
       "Monthly security patching & Next.js ecosystem dependency updates",
       "Quarterly technical SEO audit & broken link resolution",
       "Automated cloud backup verification & disaster recovery standby",
-      "Priority SLA for emergency architectural support"
+      "Priority SLA for emergency technical support"
     ],
     ctaLabel: "Get My Free Check",
     ctaHref: "/contact?retainer=guardian"
   },
   {
     id: "retainer-sprint",
-    name: "Continuous Growth & Feature Sprints",
-    price: "From ₹[PRICE]",
+    name: "Growth Plan",
+    price: "₹7,999",
     period: "Per Month",
     subtitle: "Dedicated monthly senior engineering and conversion optimization sprints.",
     idealFor: "Ambitious businesses treating their platform as a continuously evolving commercial asset.",
@@ -157,11 +157,11 @@ export const RETAINER_TIERS: RetainerTier[] = [
 
 export const PRICING_COMPARISON: ComparisonCategory[] = [
   {
-    category: "Design & Brand Architecture",
+    category: "Design & Brand Structure",
     features: [
       {
-        name: "Bespoke Design System & Typography",
-        description: "Custom CSS tokenization, modular scales, and Playfair Display editorial hierarchies.",
+        name: "Custom Design System & Typography",
+        description: "Custom CSS tokens, clear type scales and bold modern sans-serif headings.",
         tier1: "Up to 6 Views",
         tier2: "Up to 15 Views",
         tier3: "Comprehensive (80+ pg manual)"
@@ -171,23 +171,23 @@ export const PRICING_COMPARISON: ComparisonCategory[] = [
         description: "Shared master UI kit delivered with complete auto-layout components.",
         tier1: "Standard Kit",
         tier2: "Full Master System",
-        tier3: "Enterprise Multi-Brand Library"
+        tier3: "Custom Multi-Brand Library"
       },
       {
         name: "Interactive Micro-Animations",
         description: "GPU-accelerated CSS and physics-based transitions calibrated for luxury tactile feel.",
         tier1: "Essential Transitions",
         tier2: "Advanced Interactive Motion",
-        tier3: "Bespoke Kinetic Experience"
+        tier3: "Custom Kinetic Experience"
       }
     ]
   },
   {
-    category: "Software Architecture & Performance",
+    category: "Software Structure & Performance",
     features: [
       {
-        name: "Framework & Architecture",
-        description: "Modern App Router architecture statically compiled for maximum resilience.",
+        name: "Framework & Structure",
+        description: "Modern App Router structure statically compiled for maximum resilience.",
         tier1: "Next.js 16 Static",
         tier2: "Next.js 16 + Headless CMS",
         tier3: "Next.js 16 Full-Stack + Edge"
@@ -197,7 +197,7 @@ export const PRICING_COMPARISON: ComparisonCategory[] = [
         description: "Engineered for optimal First Contentful Paint and strict Cumulative Layout Shift stability.",
         tier1: "High Performance Tier",
         tier2: "Optimized Core Web Vitals",
-        tier3: "Global Edge Architecture"
+        tier3: "Global Edge Structure"
       },
       {
         name: "Zero Plugin Bloat & Pure CSS",
@@ -223,7 +223,7 @@ export const PRICING_COMPARISON: ComparisonCategory[] = [
         description: "Entity-based JSON-LD schema markup for Google Knowledge Graph recognition.",
         tier1: "Essential Entity Schema",
         tier2: "Advanced Multi-Entity Graph",
-        tier3: "Comprehensive Enterprise SEO"
+        tier3: "Comprehensive Custom SEO"
       },
       {
         name: "CRM & Inbound Lead Routing",
@@ -237,7 +237,7 @@ export const PRICING_COMPARISON: ComparisonCategory[] = [
         description: "Calibrated intake forms, frictionless paths to inquiry, and conversion tracking.",
         tier1: "Standard Funnel",
         tier2: "Multi-Step Calibrated Funnel",
-        tier3: "Bespoke Behavioral Optimization"
+        tier3: "Custom Behavioral Optimization"
       }
     ]
   },
@@ -273,26 +273,26 @@ export const PRICING_FAQS: PricingFAQ[] = [
   {
     question: "Why does Rayvix Digital quote fixed-scope milestone investments instead of billing by the hour?",
     answer:
-      "Hourly billing misaligns incentives: slow agencies make more money when projects drag on. At Rayvix Digital, we operate on clear, fixed-scope milestone agreements. You know exactly what investment is required, exactly what will be built, and exactly when it will deploy. We are incentivized by architectural speed, precision, and demonstrable commercial impact."
+      "Hourly billing misaligns incentives: slow agencies make more money when projects drag on. At Rayvix Digital, we operate on clear, fixed-scope milestone agreements. You know exactly what investment is required, exactly what will be built, and exactly when it will deploy. We are incentivized by build speed, precision, and demonstrable commercial impact."
   },
   {
     question: "Are there any hidden recurring platform fees or proprietary software lock-ins?",
     answer:
-      "None. Unlike proprietary website builders or custom agency platforms that charge hostage fees, our code is built on open enterprise standards: Next.js 16, React 19, TypeScript, and pure CSS Modules. Your platform can be hosted on Vercel, AWS, Cloudflare, or your private enterprise infrastructure for nominal cloud compute costs."
+      "None. Unlike proprietary website builders or custom agency platforms that charge hostage fees, our code is built on open web standards: Next.js 16, React 19, TypeScript, and pure CSS Modules. Your platform can be hosted on Vercel, AWS, Cloudflare, or your your own hosting for nominal cloud compute costs."
   },
   {
     question: "What is your standard payment milestone structure?",
     answer:
-      "Our standard engagement structure is divided into transparent milestones: 40% initial commitment upon contract signing to reserve studio capacity, 30% upon approval of the interactive Figma design system and architecture prototype, and 30% upon final acceptance, quality assurance, and production DNS deployment."
+      "Our standard engagement structure is divided into transparent milestones: 40% initial commitment upon contract signing to reserve studio capacity, 30% upon approval of the interactive Figma design system and site layout, and 30% upon final acceptance, quality assurance, and production DNS deployment."
   },
   {
     question: "Can these packages be tailored to our unique organizational requirements?",
     answer:
-      "Yes. While our three flagship tiers cover 90% of business objectives, we frequently configure bespoke scopes for organizations with complex legacy migrations, multi-lingual international architectures, or proprietary internal systems. We review your exact specifications during our initial Strategic Consultation."
+      "Yes. While our three featured tiers cover 90% of business objectives, we frequently configure custom scopes for organizations with complex legacy migrations, multi-lingual international setups, or proprietary internal systems. We review your exact specifications during our initial Strategic Consultation."
   },
   {
     question: "What happens after our platform is launched?",
     answer:
-      "Upon launch, we provide a complete code walkthrough, technical documentation, and administrative guidance for your team. Every project includes an architectural warranty (14 to 60 days). For organizations requiring ongoing optimization, we offer our monthly Guardian and Growth Sprint retainers."
+      "Upon launch, we provide a complete code walkthrough, technical documentation, and administrative guidance for your team. Every project includes an launch support (14 to 60 days). For organizations requiring ongoing optimization, we offer our monthly Guardian and Growth Sprint retainers."
   }
 ];

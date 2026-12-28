@@ -5,6 +5,7 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { PORTFOLIO_DATA, getCaseStudyBySlug } from "@/lib/portfolio-data";
 import { Button } from "@/components/ui/Button";
+import { SITE_CONFIG } from "@/lib/constants";
 import styles from "./case-study.module.css";
 
 interface PageProps {
@@ -30,18 +31,19 @@ export async function generateMetadata({
   }
 
   return {
-    title: `${project.title} — Studio Concept Architecture`,
+    title: `${project.title} — Studio Concept`,
     description: project.overview,
     openGraph: {
-      title: `${project.title} | Studio Concept Architecture`,
+      title: `${project.title} | Studio Concept`,
       description: project.overview,
-      url: `https://rayvixdigital.com/portfolio/${project.slug}`,
-      siteName: "Rayvix Digital",
-      locale: "en_US",
+      url: `${SITE_CONFIG.url}/portfolio/${project.slug}`,
+      siteName: SITE_CONFIG.name,
+      locale: SITE_CONFIG.locale,
       type: "website",
+      images: [{ url: `${SITE_CONFIG.url}/opengraph-image`, width: 1200, height: 630, alt: SITE_CONFIG.name }],
     },
     alternates: {
-      canonical: `/portfolio/${project.slug}`,
+      canonical: `${SITE_CONFIG.url}/portfolio/${project.slug}`,
     },
   };
 }
@@ -136,8 +138,8 @@ export default async function CaseStudyPage({ params }: PageProps) {
             </div>
 
             <div className={styles.narrativeBlock}>
-              <span className={styles.blockLabel}>The Architectural Execution</span>
-              <h2 className={styles.blockHeading}>The Bespoke Solution</h2>
+              <span className={styles.blockLabel}>How We Built It</span>
+              <h2 className={styles.blockHeading}>What We Built</h2>
               <p className={styles.blockText}>{project.solution}</p>
             </div>
           </div>
@@ -176,7 +178,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
       </section>
 
       {/* ──────────────────────────────────────────────────
-          STUDIO CONCEPT & ARCHITECTURAL SPECIFICATION
+          STUDIO CONCEPT & TECHNICAL NOTE
           ────────────────────────────────────────────────── */}
       {project.studioNote && (
         <section className={styles.testimonialSection} aria-label="Studio Concept Rationale">
@@ -186,9 +188,9 @@ export default async function CaseStudyPage({ params }: PageProps) {
               <blockquote className={styles.quoteText}>
                 {project.studioNote.summary}
               </blockquote>
-              <div className={styles.quoteAuthor}>Rayvix Digital Architectural Guild</div>
+              <div className={styles.quoteAuthor}>Rayvix Digital Team</div>
               <div className={styles.quoteRole}>
-                {project.studioNote.discipline} • Studio Systems Prototype
+                {project.studioNote.category} • Studio Concept
               </div>
             </div>
           </div>
@@ -201,11 +203,11 @@ export default async function CaseStudyPage({ params }: PageProps) {
       <div className={styles.inquiryBar}>
         <div className={`container ${styles.inquiryInner}`}>
           <div>
-            <h3 style={{ fontFamily: "var(--font-heading)", fontSize: "1.5rem", color: "var(--color-burgundy)", marginBottom: "4px" }}>
-              Ready to engineer similar growth for your brand?
+            <h3 style={{ fontFamily: "var(--dm-font-display)", fontSize: "1.5rem", color: "var(--dm-text-primary)", marginBottom: "4px" }}>
+              Ready to build something similar for your business?
             </h3>
-            <p style={{ color: "var(--color-warm-gray)", fontSize: "var(--text-sm)" }}>
-              We partner with select businesses on a dedicated basis.
+            <p style={{ color: "var(--dm-text-body)", fontSize: "var(--text-sm)" }}>
+              Direct work with our Mathura-based team.
             </p>
           </div>
 

@@ -38,20 +38,20 @@
 
 .filterBtn:hover {
   border-color: var(--color-champagne);
-  color: var(--color-burgundy);
-  background-color: var(--color-ivory);
+  color: var(--dm-text-primary);
+  background-color: var(--dm-bg);
 }
 
 .filterBtnActive {
-  background-color: var(--color-burgundy);
-  border-color: var(--color-burgundy);
-  color: var(--color-ivory);
-  box-shadow: 0 2px 8px rgba(74, 14, 23, 0.15);
+  background-color: var(--dm-gold);
+  border-color: var(--dm-gold);
+  color: var(--dm-bg);
+  box-shadow: none;
 }
 
 .filterBtnActive:hover {
-  background-color: var(--color-burgundy-light);
-  color: var(--color-ivory);
+  background-color: var(--dm-gold);
+  color: var(--dm-bg);
 }
 
 /* Articles Grid */
@@ -66,7 +66,7 @@
   border: 1px solid var(--color-border);
   border-radius: var(--radius-xl);
   padding: var(--space-8);
-  box-shadow: var(--shadow-sm);
+  box-shadow: none;
   display: flex;
   flex-direction: column;
   transition: transform var(--duration-normal) var(--ease-out),
@@ -79,7 +79,7 @@
 
 .articleCard:hover {
   transform: translateY(-4px);
-  box-shadow: var(--shadow-lg);
+  box-shadow: none;
   border-color: var(--color-champagne);
 }
 
@@ -95,7 +95,7 @@
   font-size: var(--text-xs);
   letter-spacing: var(--tracking-wider);
   text-transform: uppercase;
-  color: var(--color-champagne-dark);
+  color: var(--dm-gold);
   font-weight: var(--font-semibold);
 }
 
@@ -107,13 +107,13 @@
   font-family: var(--font-heading);
   font-size: var(--text-2xl);
   line-height: var(--leading-snug);
-  color: var(--color-burgundy);
+  color: var(--dm-text-primary);
   margin-bottom: var(--space-3);
   transition: color var(--duration-fast) var(--ease-out);
 }
 
 .articleCard:hover .articleTitle {
-  color: var(--color-burgundy-light);
+  color: var(--dm-gold);
 }
 
 .articleExcerpt {
@@ -130,7 +130,7 @@
   align-items: center;
   justify-content: space-between;
   padding-top: var(--space-4);
-  border-top: 1px solid rgba(200, 173, 141, 0.15);
+  border-top: 1px solid var(--dm-border);
 }
 
 .authorBlock {
@@ -143,8 +143,8 @@
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  background-color: var(--color-burgundy);
-  color: var(--color-champagne);
+  background-color: var(--dm-gold);
+  color: var(--dm-bg);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -176,11 +176,11 @@
   font-weight: var(--font-medium);
   letter-spacing: var(--tracking-wider);
   text-transform: uppercase;
-  color: var(--color-burgundy);
+  color: var(--dm-text-primary);
 }
 
 .articleCard:hover .readLink {
-  color: var(--color-champagne-dark);
+  color: var(--dm-gold);
 }
 
 /* Empty State */

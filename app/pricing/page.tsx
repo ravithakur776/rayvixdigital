@@ -5,6 +5,7 @@ import { PricingSection } from "@/components/sections/PricingSection";
 import { PricingComparison } from "@/components/sections/PricingComparison";
 import { Accordion } from "@/components/ui/Accordion";
 import { PRICING_FAQS } from "@/lib/pricing-data";
+import { SITE_CONFIG } from "@/lib/constants";
 import styles from "./pricing.module.css";
 
 export const metadata: Metadata = {
@@ -15,14 +16,14 @@ export const metadata: Metadata = {
     title: "Website & Care Plan Pricing | Rayvix Digital",
     description:
       "Clear starting prices for local business websites and monthly care plans from Rayvix Digital. Written quotes upfront, no hidden charges.",
-    url: "https://rayvixdigital.com/pricing",
-    siteName: "Rayvix Digital",
-    locale: "en_IN",
+    url: `${SITE_CONFIG.url}/pricing`,
+    siteName: SITE_CONFIG.name,
+    locale: SITE_CONFIG.locale,
     type: "website",
-    images: [{ url: "https://rayvixdigital.com/opengraph-image", width: 1200, height: 630, alt: "Rayvix Digital" }],
+    images: [{ url: `${SITE_CONFIG.url}/opengraph-image`, width: 1200, height: 630, alt: SITE_CONFIG.name }],
   },
   alternates: {
-    canonical: "https://rayvixdigital.com/pricing",
+    canonical: `${SITE_CONFIG.url}/pricing`,
   },
 };
 
@@ -30,14 +31,14 @@ export default function PricingPage() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    name: "Rayvix Digital Studio Investment Architecture",
+    name: "Rayvix Digital Studio Pricing & Plans",
     description:
-      "Fixed-scope milestone investment tiers for bespoke Next.js web applications and digital systems.",
-    url: "https://rayvixdigital.com/pricing",
+      "Fixed-scope milestone investment tiers for custom Next.js web applications and digital systems.",
+    url: `${SITE_CONFIG.url}/pricing`,
     provider: {
       "@type": "Organization",
-      name: "Rayvix Digital",
-      url: "https://rayvixdigital.com"
+      name: SITE_CONFIG.name,
+      url: SITE_CONFIG.url
     }
   };
 
@@ -64,14 +65,14 @@ export default function PricingPage() {
               /
             </span>
             <span className={styles.breadcrumbCurrent} aria-current="page">
-              Investment Architecture
+              Pricing & Plans
             </span>
           </nav>
 
           <div className={styles.heroContent}>
             <div className={styles.badge}>
               <span className={styles.badgeDot} aria-hidden="true" />
-              <span>Transparent Investment Architecture</span>
+              <span>Transparent Pricing & Plans</span>
             </div>
 
             <h1 className={styles.heroTitle}>
@@ -150,7 +151,7 @@ export default function PricingPage() {
               <h3 className={styles.philosophyTitle}>Outcome Over Input</h3>
               <p className={styles.philosophyText}>
                 Billing by the hour incentivizes agencies to work slowly and drag
-                timelines. At Rayvix Digital, our value is measured in architectural
+                timelines. At Rayvix Digital, our value is measured in technical
                 speed, aesthetic distinction, and commercial conversion lift—not billable hours.
               </p>
             </div>
@@ -170,7 +171,7 @@ export default function PricingPage() {
               <h3 className={styles.philosophyTitle}>100% Asset Ownership</h3>
               <p className={styles.philosophyText}>
                 Many agencies build on locked proprietary systems requiring recurring
-                hostage fees. We build on open enterprise standards (Next.js 16).
+                hostage fees. We build on open web standards (Next.js 16).
                 Upon launch, 100% of repositories and design assets are yours forever.
               </p>
             </div>
@@ -222,7 +223,7 @@ export default function PricingPage() {
 
               <p className={styles.ctaLead}>
                 Schedule a direct consultation with our studio principals to discuss
-                your timeline, architecture requirements, and milestone scope.
+                your timeline, project requirements, and milestone scope.
               </p>
 
               <div className={styles.ctaActions}>

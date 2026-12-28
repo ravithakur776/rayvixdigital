@@ -1,73 +1,81 @@
 import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { SITE_CONFIG } from "@/lib/constants";
+import styles from "./legal.module.css";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
-  description: "Privacy practices, data protection principles, and client confidentiality standards at Rayvix Digital.",
-  robots: {
-    index: true,
-    follow: true,
+  description:
+    "How Rayvix Digital handles your contact details, WhatsApp messages and project information.",
+  openGraph: {
+    title: `Privacy Policy | ${SITE_CONFIG.name}`,
+    description:
+      "How Rayvix Digital handles your contact details, WhatsApp messages and project information.",
+    url: `${SITE_CONFIG.url}/privacy`,
+    siteName: SITE_CONFIG.name,
+    locale: SITE_CONFIG.locale,
+    type: "website",
+    images: [{ url: `${SITE_CONFIG.url}/opengraph-image`, width: 1200, height: 630, alt: SITE_CONFIG.name }],
   },
-  alternates: {
-    canonical: "/privacy",
-  },
+  robots: { index: true, follow: true },
+  alternates: { canonical: `${SITE_CONFIG.url}/privacy` },
 };
 
 export default function PrivacyPolicyPage() {
   return (
-    <div style={{ backgroundColor: "var(--color-bg-primary)", minHeight: "80vh", padding: "var(--space-24) 0" }}>
-      <div style={{ maxWidth: "var(--container-md)", margin: "0 auto", padding: "0 var(--content-padding)" }}>
-        <nav style={{ marginBottom: "var(--space-8)", fontSize: "var(--text-xs)", textTransform: "uppercase", letterSpacing: "var(--tracking-wider)", color: "var(--color-warm-gray)" }}>
-          <Link href="/" style={{ color: "var(--color-burgundy)", textDecoration: "none" }}>Home</Link>
-          <span style={{ margin: "0 var(--space-2)" }}>/</span>
+    <div className={styles.page}>
+      <div className={styles.inner}>
+        <nav className={styles.breadcrumbs} aria-label="Breadcrumb">
+          <Link href="/" className={styles.breadcrumbLink}>Home</Link>
+          <span aria-hidden="true">/</span>
           <span>Privacy Policy</span>
         </nav>
 
-        <h1 style={{ fontFamily: "var(--font-heading)", fontSize: "var(--text-4xl)", color: "var(--color-burgundy)", marginBottom: "var(--space-4)", lineHeight: "var(--leading-tight)" }}>
-          Privacy Policy
-        </h1>
-        <p style={{ color: "var(--color-warm-gray)", fontSize: "var(--text-sm)", marginBottom: "var(--space-8)" }}>
-          Last updated: October 18, 2026
+        <p className={styles.eyebrow}>
+          <span className={styles.eyebrowLine} aria-hidden="true" />
+          <span>Legal</span>
         </p>
+        <h1 className={styles.title}>Privacy Policy</h1>
+        <p className={styles.updated}>Last updated: December 28, 2026</p>
 
-        <div style={{ display: "flex", flexDirection: "column", gap: "var(--space-6)", fontSize: "var(--text-base)", lineHeight: "var(--leading-relaxed)", color: "var(--color-charcoal)" }}>
-          <section>
-            <h2 style={{ fontFamily: "var(--font-heading)", fontSize: "var(--text-2xl)", color: "var(--color-burgundy)", marginBottom: "var(--space-2)" }}>
-              1. Commitment to Client Confidentiality
-            </h2>
-            <p>
-              Rayvix Digital operates with strict discretion. We do not sell, rent, or trade prospective client data, strategic consultation briefs, or proprietary business details to third parties under any circumstances.
+        <div className={styles.sections}>
+          <section className={styles.section}>
+            <h2 className={styles.sectionHeading}>1. Your information stays private</h2>
+            <p className={styles.body}>
+              Rayvix Digital does not sell, rent or trade your name, phone number,
+              email address or business details to third parties.
             </p>
           </section>
 
-          <section>
-            <h2 style={{ fontFamily: "var(--font-heading)", fontSize: "var(--text-2xl)", color: "var(--color-burgundy)", marginBottom: "var(--space-2)" }}>
-              2. Information We Receive
-            </h2>
-            <p>
-              When you submit a consultation brief via our website or direct email, we collect only the details you provide (e.g., name, corporate email address, organization name, current website, and project scope requirements) strictly to evaluate your inquiry and prepare architectural proposals.
+          <section className={styles.section}>
+            <h2 className={styles.sectionHeading}>2. Information we receive</h2>
+            <p className={styles.body}>
+              When you send a WhatsApp message, call us or fill a form on this
+              website, we only receive the details you choose to share — such as
+              your name, WhatsApp number, email, business name and what you need —
+              solely to reply and prepare your quote.
             </p>
           </section>
 
-          <section>
-            <h2 style={{ fontFamily: "var(--font-heading)", fontSize: "var(--text-2xl)", color: "var(--color-burgundy)", marginBottom: "var(--space-2)" }}>
-              3. Mutual Non-Disclosure
-            </h2>
-            <p>
-              All proprietary materials, wireframes, business metrics, and code repositories shared during prospective or active engagements are treated under strict confidentiality and covered by formal mutual Non-Disclosure Agreements (NDA) upon request.
+          <section className={styles.section}>
+            <h2 className={styles.sectionHeading}>3. Project confidentiality</h2>
+            <p className={styles.body}>
+              Any photos, pricing lists, login details or business plans shared
+              with our team are treated confidentially. We are happy to sign a
+              simple mutual non-disclosure agreement if requested.
             </p>
           </section>
 
-          <section>
-            <h2 style={{ fontFamily: "var(--font-heading)", fontSize: "var(--text-2xl)", color: "var(--color-burgundy)", marginBottom: "var(--space-2)" }}>
-              4. Contact Regarding Privacy
-            </h2>
-            <p>
-              If you have any questions regarding our privacy practices or wish to request the deletion of your consultation brief, please contact our studio principals directly via our{" "}
-              <Link href="/contact" style={{ color: "var(--color-burgundy)", fontWeight: 500 }}>
-                Strategic Consultation intake
-              </Link>.
+          <section className={styles.section}>
+            <h2 className={styles.sectionHeading}>4. Questions or deletion requests</h2>
+            <p className={styles.body}>
+              If you want your enquiry details removed or have a privacy question,
+              message us on WhatsApp or reach out via the{" "}
+              <Link href="/contact" className={styles.inlineLink}>
+                contact page
+              </Link>
+              .
             </p>
           </section>
         </div>

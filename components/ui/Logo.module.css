@@ -1,5 +1,5 @@
 /* ============================================================
-   RAYVIX DIGITAL — Logo Styles
+   RAYVIX DIGITAL — Global Logo Lockup (Dark-Minimal)
    ============================================================ */
 
 .logoLink {
@@ -13,19 +13,12 @@
   opacity: 0.88;
 }
 
-.logoLink:focus-visible {
-  outline: 2px solid var(--color-champagne);
-  outline-offset: 4px;
-  border-radius: var(--radius-sm);
-}
-
 .logoWrapper {
   display: inline-flex;
   align-items: center;
   position: relative;
 }
 
-/* Horizontal lockup: monogram on left, typography on right */
 .horizontalLockup {
   display: inline-flex;
   align-items: center;
@@ -48,66 +41,34 @@
 }
 
 .brandName {
-  font-family: var(--font-heading);
+  font-family: var(--dm-font-display);
   font-weight: var(--font-bold);
-  letter-spacing: var(--tracking-wider);
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   line-height: 1.1;
-  transition: color var(--duration-normal) var(--ease-out);
+  color: var(--dm-text-primary);
 }
 
 .brandTag {
   font-family: var(--font-body);
   font-weight: var(--font-medium);
-  letter-spacing: var(--tracking-widest);
+  letter-spacing: 0.24em;
   text-transform: uppercase;
   font-size: 0.55em;
-  opacity: 0.85;
+  color: var(--dm-gold);
   margin-top: 3px;
-  transition: color var(--duration-normal) var(--ease-out);
 }
 
-/* Light variant */
-.variantLight .brandName {
-  color: var(--color-burgundy);
-}
-
-.variantLight .brandTag {
-  color: var(--color-burgundy-light);
-}
-
-/* Dark variant */
+.variantLight .brandName,
 .variantDark .brandName {
-  color: var(--color-ivory);
-}
-
-.variantDark .brandTag {
-  color: var(--color-champagne);
-}
-
-/* Sizing */
-.sizeSm .brandName {
-  font-size: 1.125rem;
-}
-
-.sizeMd .brandName {
-  font-size: 1.375rem;
-}
-
-.sizeLg .brandName {
-  font-size: 1.75rem;
-}
-
-/* Dark-minimal homepage typography lockup */
-:global(html:has([data-theme="dark-minimal"])) .brandName {
-  font-family: var(--dm-font-display);
-  font-weight: var(--font-bold);
-  letter-spacing: 0.08em;
   color: var(--dm-text-primary);
 }
 
-:global(html:has([data-theme="dark-minimal"])) .brandTag {
+.variantLight .brandTag,
+.variantDark .brandTag {
   color: var(--dm-gold);
-  letter-spacing: 0.24em;
-  opacity: 1;
 }
+
+.sizeSm .brandName { font-size: 1.125rem; }
+.sizeMd .brandName { font-size: 1.375rem; }
+.sizeLg .brandName { font-size: 1.75rem; }

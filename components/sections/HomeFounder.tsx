@@ -6,28 +6,25 @@ export function HomeFounder() {
     <section className={styles.section} aria-label="About the founder">
       <div className="container">
         <div className={styles.grid} data-reveal="">
-          {/* Founder Photo Placeholder */}
+          {/* Founder Initials Panel */}
           <div
             className={styles.photoPlaceholder}
             role="img"
-            aria-label="Founder photo placeholder — Ravi Thakur"
+            aria-label="Ravi Thakur — Founder, Rayvix Digital"
           >
             <div className={styles.photoTop} aria-hidden="true">
-              <span>PORTRAIT / 4:5</span>
+              <span>FOUNDER</span>
               <span>MATHURA</span>
             </div>
 
             <div className={styles.photoCenter} aria-hidden="true">
               <span className={styles.initials}>RT</span>
               <span className={styles.photoRule} />
-              <span className={styles.photoLabel}>Photo Placeholder</span>
-              <span className={styles.photoHint}>
-                Replace with a clear portrait of Ravi Thakur
-              </span>
+              <span className={styles.photoLabel}>Ravi Thakur</span>
             </div>
 
             <div className={styles.photoBottom} aria-hidden="true">
-              <span>Ravi Thakur · Founder</span>
+              <span>Rayvix Digital</span>
             </div>
           </div>
 

@@ -15,9 +15,8 @@ export function HomePricing() {
 
           <h2 className={styles.heading}>
             Websites from{" "}
-            <span className={styles.priceAccent}>₹[PRICE]</span>. Care plans
-            from{" "}
-            <span className={styles.priceAccent}>₹[PRICE]/month</span>.
+            <span className={styles.priceAccent}>₹15,000</span>. Care plans from{" "}
+            <span className={styles.priceAccent}>₹2,999/month</span>.
           </h2>
 
           <p className={styles.lead}>
@@ -28,8 +27,8 @@ export function HomePricing() {
 
         <div className={styles.rows} data-reveal="">
           <div className={styles.row}>
-            <span className={styles.rowLabel}>One-Time Build</span>
-            <span className={styles.rowValue}>From ₹[PRICE]</span>
+            <span className={styles.rowLabel}>Website Build</span>
+            <span className={styles.rowValue}>From ₹15,000</span>
             <p className={styles.rowDesc}>
               Mobile-first website, Google Business setup, WhatsApp contact
               buttons and basic search setup so customers can find and call you.
@@ -37,11 +36,20 @@ export function HomePricing() {
           </div>
 
           <div className={styles.row}>
-            <span className={styles.rowLabel}>Monthly Care Plan</span>
-            <span className={styles.rowValue}>From ₹[PRICE]/month</span>
+            <span className={styles.rowLabel}>Care Plan</span>
+            <span className={styles.rowValue}>From ₹2,999/month</span>
             <p className={styles.rowDesc}>
               Hosting checks, content and photo edits, Google profile updates
-              and priority WhatsApp support whenever something needs changing.
+              and WhatsApp support whenever something needs changing.
+            </p>
+          </div>
+
+          <div className={styles.row}>
+            <span className={styles.rowLabel}>Growth Plan</span>
+            <span className={styles.rowValue}>From ₹7,999/month</span>
+            <p className={styles.rowDesc}>
+              Everything in Care plus ongoing updates, local visibility work and
+              monthly enquiry-focused improvements.
             </p>
           </div>
         </div>

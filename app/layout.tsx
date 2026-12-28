@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
-import { playfairDisplay, plusJakartaSans, inter } from "@/lib/fonts";
+import { plusJakartaSans, inter } from "@/lib/fonts";
 import { SITE_CONFIG, SOCIAL_LINKS } from "@/lib/constants";
 import { STUDIO_TOUCHPOINTS } from "@/lib/contact-data";
 import { Header } from "@/components/layout/Header";
@@ -42,6 +42,13 @@ export const metadata: Metadata = {
     images: [`${SITE_CONFIG.url}/opengraph-image`],
   },
   verification: GSC_VERIFICATION ? { google: GSC_VERIFICATION } : undefined,
+  icons: {
+    icon: [
+      { url: "/icon.svg", type: "image/svg+xml" },
+      { url: "/favicon.ico", sizes: "any" },
+    ],
+    apple: [{ url: "/icons/apple-touch-icon.png", sizes: "180x180" }],
+  },
   robots: {
     index: true,
     follow: true,
@@ -84,9 +91,6 @@ const LOCAL_BUSINESS_SCHEMA = {
   },
   sameAs: [
     SOCIAL_LINKS.instagram,
-    SOCIAL_LINKS.facebook,
-    SOCIAL_LINKS.linkedin,
-    SOCIAL_LINKS.github,
     STUDIO_TOUCHPOINTS.whatsappUrl,
   ],
 };
@@ -99,7 +103,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${playfairDisplay.variable} ${plusJakartaSans.variable} ${inter.variable}`}
+      className={`${plusJakartaSans.variable} ${inter.variable}`}
       data-scroll-behavior="smooth"
     >
       <body>
