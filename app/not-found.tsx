@@ -10,7 +10,7 @@ export default function NotFound() {
       <div className={styles.content}>
         <div className={styles.badge}>
           <span className={styles.badgeDot} aria-hidden="true" />
-          <span>Error 404 • Missing Resource</span>
+          <span>404 • Page Not Found</span>
         </div>
 
         <div className={styles.errorNumber}>404</div>
@@ -18,49 +18,48 @@ export default function NotFound() {
         <h1 className={styles.title}>This page does not exist.</h1>
 
         <p className={styles.lead}>
-          The pathway you navigated to may have been re-built, migrated, or
-          retired. Use the main links below to navigate back into
-          the studio.
+          The link you opened may have moved or been removed. Use the links
+          below to head back.
         </p>
 
-        {/* 4 Primary Corridors */}
+        {/* 4 Main Links */}
         <div className={styles.pathwaysGrid}>
           <Link href="/" className={styles.pathwayCard}>
             <span className={styles.pathwayNumber}>01</span>
-            <span className={styles.pathwayTitle}>Studio Home</span>
+            <span className={styles.pathwayTitle}>Home</span>
             <span className={styles.pathwayDesc}>
-              Return to primary showcase, metrics, and manifesto.
+              Go back to the homepage.
             </span>
           </Link>
 
           <Link href="/services" className={styles.pathwayCard}>
             <span className={styles.pathwayNumber}>02</span>
-            <span className={styles.pathwayTitle}>Capabilities</span>
+            <span className={styles.pathwayTitle}>Services</span>
             <span className={styles.pathwayDesc}>
-              Explore our 6 practical services.
+              See our 6 practical services.
             </span>
           </Link>
 
           <Link href="/portfolio" className={styles.pathwayCard}>
             <span className={styles.pathwayNumber}>03</span>
-            <span className={styles.pathwayTitle}>Studio Projects</span>
+            <span className={styles.pathwayTitle}>Work &amp; Demos</span>
             <span className={styles.pathwayDesc}>
-              Explore our live demo and studio concepts.
+              View our live demo and studio concepts.
             </span>
           </Link>
 
           <Link href="/contact" className={styles.pathwayCard}>
             <span className={styles.pathwayNumber}>04</span>
-            <span className={styles.pathwayTitle}>Consultation</span>
+            <span className={styles.pathwayTitle}>Contact</span>
             <span className={styles.pathwayDesc}>
-              Request a direct consultation with our principals.
+              Message us on WhatsApp for a free check.
             </span>
           </Link>
         </div>
 
         <div>
           <Link href="/" className={styles.ctaHomeLink}>
-            <span>Return To Primary Homepage</span>
+            <span>Back to Homepage</span>
             <svg
               width="14"
               height="14"

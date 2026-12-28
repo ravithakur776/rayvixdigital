@@ -91,6 +91,7 @@ const LOCAL_BUSINESS_SCHEMA = {
   },
   sameAs: [
     SOCIAL_LINKS.instagram,
+    SOCIAL_LINKS.facebook,
     STUDIO_TOUCHPOINTS.whatsappUrl,
   ],
 };

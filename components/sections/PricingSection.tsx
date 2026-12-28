@@ -1,187 +1,134 @@
-"use client";
-
-import React, { useState } from "react";
+import React from "react";
 import Link from "next/link";
-import { PRICING_TIERS, RETAINER_TIERS } from "@/lib/pricing-data";
+import { WEBSITE_OFFER, MONTHLY_PLANS } from "@/lib/pricing-data";
+import { STUDIO_TOUCHPOINTS } from "@/lib/contact-data";
 import styles from "./PricingSection.module.css";
 
-export function PricingSection() {
-  const [billingMode, setBillingMode] = useState<"onetime" | "retainer">("onetime");
+function whatsappHref(message: string) {
+  return `${STUDIO_TOUCHPOINTS.whatsappUrl}?text=${encodeURIComponent(message)}`;
+}
 
+export function PricingSection() {
   return (
     <div className={styles.sectionRoot}>
-      {/* Interactive Mode Toggle */}
-      <div className={styles.toggleContainer} role="tablist" aria-label="Investment Model Selector">
-        <div className={styles.toggleTrack}>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={billingMode === "onetime"}
-            className={`${styles.toggleButton} ${
-              billingMode === "onetime" ? styles.toggleButtonActive : ""
-            }`}
-            onClick={() => setBillingMode("onetime")}
-          >
-            <span>One-Time Platform Builds</span>
-            <span className={styles.toggleBadge}>3 Build Plans</span>
-          </button>
-
-          <button
-            type="button"
-            role="tab"
-            aria-selected={billingMode === "retainer"}
-            className={`${styles.toggleButton} ${
-              billingMode === "retainer" ? styles.toggleButtonActive : ""
-            }`}
-            onClick={() => setBillingMode("retainer")}
-          >
-            <span>Monthly Growth Retainers</span>
-            <span className={styles.toggleBadge}>Continuous Sprints</span>
-          </button>
+      {/* 01 — Single One-Time Offer */}
+      <div className={styles.block}>
+        <div className={styles.blockHeader}>
+          <p className={styles.eyebrow}>
+            <span aria-hidden="true">01</span>
+            <span className={styles.eyebrowLine} aria-hidden="true" />
+            <span>One-Time Build</span>
+          </p>
+          <h2 className={styles.blockTitle}>One clear website package.</h2>
         </div>
+
+        <article className={styles.websiteCard}>
+          <div className={styles.websiteTop}>
+            <div>
+              <h3 className={styles.websiteName}>{WEBSITE_OFFER.name}</h3>
+              <p className={styles.websiteSummary}>{WEBSITE_OFFER.summary}</p>
+            </div>
+
+            <div className={styles.websitePriceCol}>
+              <div className={styles.priceLine}>
+                <span className={styles.priceAmount}>{WEBSITE_OFFER.price}</span>
+                <span className={styles.pricePeriod}>{WEBSITE_OFFER.period}</span>
+              </div>
+              <div className={styles.metaFacts}>
+                <span>Timeline: {WEBSITE_OFFER.timeline}</span>
+                <span className={styles.dot} aria-hidden="true">·</span>
+                <span className={styles.bonusText}>{WEBSITE_OFFER.bonus}</span>
+              </div>
+            </div>
+          </div>
+
+          <ul className={styles.includedGrid}>
+            {WEBSITE_OFFER.included.map((item) => (
+              <li key={item} className={styles.listItem}>
+                <span className={styles.checkMark} aria-hidden="true">—</span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+
+          <div className={styles.websiteActions}>
+            <a
+              href={whatsappHref(WEBSITE_OFFER.whatsappMessage)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.ctaPrimary}
+            >
+              {WEBSITE_OFFER.ctaLabel}
+            </a>
+            <Link href={WEBSITE_OFFER.ctaHref} className={styles.textLink}>
+              Or use the quick form →
+            </Link>
+          </div>
+        </article>
       </div>
 
-      {/* ────────────────────────────────────────────────────────────
-          MODE 1: ONE-TIME PLATFORM BUILDS
-          ──────────────────────────────────────────────────────────── */}
-      {billingMode === "onetime" ? (
-        <div className={styles.tiersGrid} role="tabpanel" aria-label="One-Time Platform Tiers">
-          {PRICING_TIERS.map((tier) => (
+      {/* 02 — Two Monthly Plans */}
+      <div className={styles.block}>
+        <div className={styles.blockHeader}>
+          <p className={styles.eyebrow}>
+            <span aria-hidden="true">02</span>
+            <span className={styles.eyebrowLine} aria-hidden="true" />
+            <span>Monthly Plans</span>
+          </p>
+          <h2 className={styles.blockTitle}>
+            Two simple plans after launch.
+          </h2>
+          <p className={styles.blockLead}>
+            Optional and cancel anytime. First month of the Care Plan is free
+            when you build a website with us.
+          </p>
+        </div>
+
+        <div className={styles.monthlyGrid}>
+          {MONTHLY_PLANS.map((plan) => (
             <article
-              key={tier.id}
-              className={`${styles.tierCard} ${
-                tier.isPopular ? styles.tierCardPopular : ""
+              key={plan.id}
+              className={`${styles.planCard} ${
+                plan.featured ? styles.planCardFeatured : ""
               }`}
             >
-              {tier.badge && (
-                <div className={styles.popularBadge} aria-label="Featured Tier">
-                  {tier.badge}
-                </div>
+              <div className={styles.planHeader}>
+                <h3 className={styles.planName}>{plan.name}</h3>
+                <p className={styles.planSummary}>{plan.summary}</p>
+              </div>
+
+              <div className={styles.planPriceBox}>
+                <span className={styles.priceAmount}>{plan.price}</span>
+                <span className={styles.pricePeriod}>/ {plan.period.replace("per ", "")}</span>
+              </div>
+
+              {plan.includesIntro && (
+                <p className={styles.includesIntro}>{plan.includesIntro}</p>
               )}
 
-              <div className={styles.tierHeader}>
-                <h3 className={styles.tierName}>{tier.name}</h3>
-                <p className={styles.tierSubtitle}>{tier.subtitle}</p>
-              </div>
-
-              <div className={styles.priceBox}>
-                <div className={styles.priceWrapper}>
-                  <span className={styles.priceAmount}>{tier.price}</span>
-                  <span className={styles.pricePeriod}>• {tier.period}</span>
-                </div>
-                <span className={styles.priceSubtext}>
-                  Fixed milestone-based scope • 0% hidden fees
-                </span>
-              </div>
-
-              <div className={styles.metaBox}>
-                <div className={styles.metaRow}>
-                  <span className={styles.metaLabel}>Target Timeline:</span>
-                  <span className={styles.metaValue}>{tier.duration}</span>
-                </div>
-                <div className={styles.metaRow} style={{ marginTop: "4px" }}>
-                  <span className={styles.metaLabel}>Best Suited For:</span>
-                  <span className={styles.metaValue} style={{ textAlign: "right", maxWidth: "60%" }}>
-                    {tier.idealFor.split(",")[0]}
-                  </span>
-                </div>
-              </div>
-
-              <ul className={styles.deliverablesList}>
-                {tier.deliverables.map((item, idx) => (
-                  <li key={idx} className={styles.deliverableItem}>
-                    <span className={styles.checkIcon} aria-hidden="true">✓</span>
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-
-              <Link
-                href={tier.ctaHref}
-                className={`${styles.tierCta} ${
-                  tier.isPopular ? styles.ctaPrimary : styles.ctaSecondary
-                }`}
-              >
-                <span>{tier.ctaLabel}</span>
-                <svg
-                  width="14"
-                  height="14"
-                  viewBox="0 0 14 14"
-                  fill="none"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M2.5 7H11.5M11.5 7L7.5 3M11.5 7L7.5 11"
-                    stroke="currentColor"
-                    strokeWidth="1.5"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-              </Link>
-            </article>
-          ))}
-        </div>
-      ) : (
-        /* ────────────────────────────────────────────────────────────
-           MODE 2: MONTHLY GROWTH RETAINERS
-           ──────────────────────────────────────────────────────────── */
-        <div className={styles.retainersGrid} role="tabpanel" aria-label="Monthly Retainer Tiers">
-          {RETAINER_TIERS.map((ret) => (
-            <article key={ret.id} className={styles.retainerCard}>
-              <div className={styles.tierHeader}>
-                <h3 className={styles.tierName}>{ret.name}</h3>
-                <p className={styles.tierSubtitle}>{ret.subtitle}</p>
-              </div>
-
-              <div className={styles.priceBox}>
-                <div className={styles.priceWrapper}>
-                  <span className={styles.priceAmount}>{ret.price}</span>
-                  <span className={styles.pricePeriod}>• {ret.period}</span>
-                </div>
-                <span className={styles.priceSubtext}>
-                  Cancel or adjust with 30 days notice • Dedicated principal time
-                </span>
-              </div>
-
-              <div className={styles.metaBox}>
-                <div className={styles.metaRow}>
-                  <span className={styles.metaLabel}>Recommended For:</span>
-                  <span className={styles.metaValue}>{ret.idealFor}</span>
-                </div>
-              </div>
-
-              <ul className={styles.deliverablesList}>
-                {ret.features.map((feat, idx) => (
-                  <li key={idx} className={styles.deliverableItem}>
-                    <span className={styles.checkIcon} aria-hidden="true">✓</span>
+              <ul className={styles.featureList}>
+                {plan.features.map((feat) => (
+                  <li key={feat} className={styles.listItem}>
+                    <span className={styles.checkMark} aria-hidden="true">—</span>
                     <span>{feat}</span>
                   </li>
                 ))}
               </ul>
 
-              <Link href={ret.ctaHref} className={`${styles.tierCta} ${styles.ctaPrimary}`}>
-                <span>{ret.ctaLabel}</span>
-                <svg
-                  width="14"
-                  height="14"
-                  viewBox="0 0 14 14"
-                  fill="none"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M2.5 7H11.5M11.5 7L7.5 3M11.5 7L7.5 11"
-                    stroke="currentColor"
-                    strokeWidth="1.5"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-              </Link>
+              <p className={styles.planNote}>{plan.note}</p>
+
+              <a
+                href={whatsappHref(plan.whatsappMessage)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={plan.featured ? styles.ctaPrimary : styles.ctaSecondary}
+              >
+                {plan.ctaLabel}
+              </a>
             </article>
           ))}
         </div>
-      )}
+      </div>
     </div>
   );
 }

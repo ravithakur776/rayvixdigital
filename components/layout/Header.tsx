@@ -4,6 +4,7 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { NAV_LINKS } from "@/lib/constants";
+import { FREE_CHECK_WHATSAPP_URL } from "@/lib/contact-data";
 import { cn } from "@/lib/utils";
 import { Logo } from "@/components/ui/Logo";
 import { Button } from "@/components/ui/Button";
@@ -58,7 +59,7 @@ export function Header() {
 
           <div className={styles.actions}>
             <div className={styles.desktopCta}>
-              <Button href="/contact" variant="outlineLight" size="sm">
+              <Button href={FREE_CHECK_WHATSAPP_URL} variant="outlineLight" size="sm">
                 Get My Free Check
               </Button>
             </div>

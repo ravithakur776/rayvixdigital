@@ -1,5 +1,6 @@
 import React from "react";
 import { Button } from "@/components/ui/Button";
+import { FREE_CHECK_WHATSAPP_URL } from "@/lib/contact-data";
 import styles from "./Hero.module.css";
 
 export function Hero() {
@@ -50,7 +51,7 @@ export function Hero() {
 
             <div className={styles.actions}>
               <Button
-                href="#free-check"
+                href={FREE_CHECK_WHATSAPP_URL}
                 variant="primary"
                 size="lg"
                 icon={

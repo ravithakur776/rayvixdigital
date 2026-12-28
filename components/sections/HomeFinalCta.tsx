@@ -1,11 +1,7 @@
 import React from "react";
 import { Button } from "@/components/ui/Button";
-import { STUDIO_TOUCHPOINTS } from "@/lib/contact-data";
+import { STUDIO_TOUCHPOINTS, FREE_CHECK_WHATSAPP_URL } from "@/lib/contact-data";
 import styles from "./HomeFinalCta.module.css";
-
-const WHATSAPP_CHECK_URL = `${STUDIO_TOUCHPOINTS.whatsappUrl}?text=${encodeURIComponent(
-  "Hi Ravi, I'd like a free online presence check for my business."
-)}`;
 
 export function HomeFinalCta() {
   return (
@@ -34,7 +30,7 @@ export function HomeFinalCta() {
 
           <div className={styles.actions}>
             <Button
-              href={WHATSAPP_CHECK_URL}
+              href={FREE_CHECK_WHATSAPP_URL}
               variant="primary"
               size="lg"
               icon={

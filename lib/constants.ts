@@ -64,4 +64,5 @@ export const SERVICE_CATEGORIES = [
 
 export const SOCIAL_LINKS = {
   instagram: "https://instagram.com/rayvixdigital",
+  facebook: "https://www.facebook.com/rayvixdigital",
 } as const;

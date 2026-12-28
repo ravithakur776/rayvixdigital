@@ -9,11 +9,11 @@ import styles from "./portfolio.module.css";
 export const metadata: Metadata = {
   title: "Work & Live Demos — Websites Built for Local Businesses",
   description:
-    "Inspect our live pharmacy website demo and clearly labelled studio concepts built by Rayvix Digital for businesses in Mathura, Agra and Noida.",
+    "Inspect our Shree Krishna Medicos & Pharmacy live demo and clearly labelled studio concepts built by Rayvix Digital for businesses in Mathura, Agra and Noida.",
   openGraph: {
     title: "Work & Live Demos | Rayvix Digital",
     description:
-      "Live pharmacy website demo and clearly labelled studio concepts by Rayvix Digital in Mathura, Agra and Noida.",
+      "Shree Krishna Medicos & Pharmacy live demo and clearly labelled studio concepts by Rayvix Digital in Mathura, Agra and Noida.",
     url: `${SITE_CONFIG.url}/portfolio`,
     siteName: SITE_CONFIG.name,
     locale: SITE_CONFIG.locale,
@@ -173,7 +173,7 @@ export default function PortfolioPage() {
                   aria-label={`${concept.title} — Studio Concept`}
                 >
                   <span className={styles.panelBadge}>
-                    Concept — Not a client
+                    STUDIO CONCEPT — NOT A CLIENT
                   </span>
                   <span className={styles.conceptPanelTitle}>
                     {concept.title}

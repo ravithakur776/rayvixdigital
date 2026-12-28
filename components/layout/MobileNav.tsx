@@ -4,6 +4,7 @@ import React, { useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { NAV_LINKS, SOCIAL_LINKS } from "@/lib/constants";
+import { FREE_CHECK_WHATSAPP_URL } from "@/lib/contact-data";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/Button";
 import { Logo } from "@/components/ui/Logo";
@@ -111,7 +112,7 @@ export function MobileNav({ isOpen, onClose }: MobileNavProps) {
 
         <div className={styles.drawerFooter}>
           <Button
-            href="/contact"
+            href={FREE_CHECK_WHATSAPP_URL}
             variant="primary"
             size="lg"
             fullWidth
@@ -153,6 +154,27 @@ export function MobileNav({ isOpen, onClose }: MobileNavProps) {
                 <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
                 <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
                 <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+              </svg>
+            </a>
+            <a
+              href={SOCIAL_LINKS.facebook}
+              className={styles.socialIconLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Rayvix Digital on Facebook"
+            >
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
               </svg>
             </a>
           </div>

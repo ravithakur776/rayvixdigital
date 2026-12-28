@@ -1,5 +1,5 @@
 import React from "react";
-import { PRICING_COMPARISON } from "@/lib/pricing-data";
+import { MONTHLY_COMPARISON } from "@/lib/pricing-data";
 import styles from "./PricingComparison.module.css";
 
 export function PricingComparison() {
@@ -15,59 +15,39 @@ export function PricingComparison() {
   };
 
   return (
-    <div className={styles.tableWrapper} role="region" aria-label="Detailed Deliverables Comparison Matrix">
+    <div
+      className={styles.tableWrapper}
+      role="region"
+      aria-label="Compare Care Plan and Growth Plan"
+    >
       <table className={styles.table}>
         <thead className={styles.tableHead}>
           <tr>
             <th scope="col" className={styles.thFeature}>
-              Platform Capabilities
+              What is included
             </th>
             <th scope="col" className={styles.thTier}>
-              <span className={styles.tierHeadTitle}>Foundational</span>
-              <span className={styles.tierHeadPrice}>From ₹15,000</span>
+              <span className={styles.tierHeadTitle}>Care Plan</span>
+              <span className={styles.tierHeadPrice}>₹2,999/month</span>
             </th>
-            <th
-              scope="col"
-              className={`${styles.thTier} ${styles.thTierPopular}`}
-            >
-              <span className={styles.popularBadgeSm}>Featured</span>
-              <span className={styles.tierHeadTitle}>Growth Website</span>
-              <span className={styles.tierHeadPrice}>From ₹15,000</span>
-            </th>
-            <th scope="col" className={styles.thTier}>
-              <span className={styles.tierHeadTitle}>Custom</span>
-              <span className={styles.tierHeadPrice}>Custom</span>
+            <th scope="col" className={`${styles.thTier} ${styles.thTierFeatured}`}>
+              <span className={styles.tierHeadTitle}>Growth Plan</span>
+              <span className={styles.tierHeadPrice}>₹7,999/month</span>
             </th>
           </tr>
         </thead>
         <tbody>
-          {PRICING_COMPARISON.map((section, sIdx) => (
-            <React.Fragment key={sIdx}>
-              <tr className={styles.categoryRow}>
-                <td colSpan={4} className={styles.categoryCell}>
-                  {section.category}
-                </td>
-              </tr>
-              {section.features.map((feat, fIdx) => (
-                <tr key={fIdx} className={styles.featureRow}>
-                  <td className={styles.featureCell}>
-                    <span className={styles.featureName}>{feat.name}</span>
-                    <span className={styles.featureDesc}>{feat.description}</span>
-                  </td>
-                  <td className={styles.valueCell}>
-                    {renderValue(feat.tier1)}
-                  </td>
-                  <td
-                    className={`${styles.valueCell} ${styles.valueCellPopular}`}
-                  >
-                    {renderValue(feat.tier2)}
-                  </td>
-                  <td className={styles.valueCell}>
-                    {renderValue(feat.tier3)}
-                  </td>
-                </tr>
-              ))}
-            </React.Fragment>
+          {MONTHLY_COMPARISON.map((row) => (
+            <tr key={row.feature} className={styles.featureRow}>
+              <td className={styles.featureCell}>
+                <span className={styles.featureName}>{row.feature}</span>
+                <span className={styles.featureDesc}>{row.detail}</span>
+              </td>
+              <td className={styles.valueCell}>{renderValue(row.care)}</td>
+              <td className={`${styles.valueCell} ${styles.valueCellFeatured}`}>
+                {renderValue(row.growth)}
+              </td>
+            </tr>
           ))}
         </tbody>
       </table>

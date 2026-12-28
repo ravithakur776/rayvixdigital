@@ -28,31 +28,31 @@
   );
 
   --dm-text-primary: #F4EFE6;   /* Warm white headlines (~17.3:1 on --dm-bg) */
-  --dm-text-body: #C4BDB4;      /* Soft grey body text (~10.7:1 on --dm-bg, ~9.9:1 on glow) */
-  --dm-text-muted: #A69E95;     /* Muted labels/meta (~7.5:1 on --dm-bg, ~7.0:1 on glow) */
+  --dm-text-body: #CCC5BC;      /* Soft grey body text (~11.6:1 on --dm-bg, ~10.8:1 on glow) */
+  --dm-text-muted: #BDB5AC;     /* Muted labels/meta/footer (~9.5:1 on --dm-bg, ~8.8:1 on glow) */
 
-  --dm-gold: #D4BC9E;           /* Muted brand gold (~10.9:1 on --dm-bg, ~10.1:1 on glow) */
-  --dm-gold-hover: #E2CEB4;
-  --dm-gold-subtle: rgba(212, 188, 158, 0.14);
+  --dm-gold: #DFC9AB;           /* High-legibility brand gold (~12.0:1 on --dm-bg, ~11.1:1 on glow) */
+  --dm-gold-hover: #EAD8BE;
+  --dm-gold-subtle: rgba(223, 201, 171, 0.14);
 
   --dm-border: rgba(244, 239, 230, 0.10);
   --dm-border-strong: rgba(244, 239, 230, 0.22);
-  --dm-border-gold: rgba(212, 188, 158, 0.42);
+  --dm-border-gold: rgba(223, 201, 171, 0.44);
 
   /* Brand aliases (keeps legacy token names dark-minimal & cohesive) */
   --color-burgundy: #4A0E17;
   --color-burgundy-light: #6B1F2B;
   --color-burgundy-dark: #080607;
-  --color-champagne: #D4BC9E;
-  --color-champagne-light: #E2CEB4;
-  --color-champagne-dark: #D4BC9E;
+  --color-champagne: #DFC9AB;
+  --color-champagne-light: #EAD8BE;
+  --color-champagne-dark: #DFC9AB;
   --color-ivory: #F4EFE6;
   --color-ivory-warm: #120F10;
 
   /* Neutrals */
   --color-charcoal: #F4EFE6;
   --color-dark-gray: #D5CFC8;
-  --color-warm-gray: #C4BDB4;
+  --color-warm-gray: #CCC5BC;
   --color-light-gray: rgba(244, 239, 230, 0.10);
   --color-white: #120F10;
   --color-black: #080607;

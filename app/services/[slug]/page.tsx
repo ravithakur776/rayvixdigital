@@ -68,9 +68,8 @@ export default async function ServiceDetailPage({ params }: PageProps) {
           </Link>
 
           <p className={styles.eyebrow}>
-            <span>{service.number}</span>
             <span className={styles.eyebrowLine} aria-hidden="true" />
-            <span>Service</span>
+            <span>SERVICES — {service.number}</span>
           </p>
 
           <h1 className={styles.title}>{service.title}</h1>

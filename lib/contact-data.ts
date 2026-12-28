@@ -85,6 +85,13 @@ export const STUDIO_TOUCHPOINTS = {
   responseTime: "Within 24 business hours",
 };
 
+export const FREE_CHECK_WHATSAPP_MESSAGE =
+  "Namaste, mujhe apne business ke liye free online presence check chahiye.";
+
+export const FREE_CHECK_WHATSAPP_URL = `${STUDIO_TOUCHPOINTS.whatsappUrl}?text=${encodeURIComponent(
+  FREE_CHECK_WHATSAPP_MESSAGE
+)}`;
+
 export const STUDIO_LOCATIONS: StudioLocation[] = [
   {
     city: "Mathura",

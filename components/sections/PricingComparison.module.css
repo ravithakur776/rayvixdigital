@@ -1,169 +1,120 @@
-/* ============================================================
-   PRICING COMPARISON TABLE — Luxury Comparison Matrix
-   ============================================================ */
-
 .tableWrapper {
   width: 100%;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
   overscroll-behavior-x: contain;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-2xl);
-  background-color: var(--color-white);
-  box-shadow: none;
-  margin-top: var(--space-8);
+  border: 1px solid var(--dm-border);
+  border-radius: var(--radius-sm);
+  background-color: var(--dm-surface);
 }
 
 .table {
   width: 100%;
   border-collapse: collapse;
   text-align: left;
-  min-width: 680px;
+  min-width: 520px;
 }
 
-/* Table Header */
 .tableHead {
-  background-color: var(--dm-bg);
-  border-bottom: 2px solid var(--color-border);
+  background-color: var(--dm-bg-deep);
+  border-bottom: 1px solid var(--dm-border-strong);
 }
 
 .thFeature {
-  padding: var(--space-6) var(--space-8);
-  font-family: var(--font-heading);
-  font-size: var(--text-lg);
+  padding: var(--space-5) var(--space-6);
+  font-family: var(--dm-font-display);
+  font-size: var(--text-base);
+  font-weight: var(--font-semibold);
   color: var(--dm-text-primary);
-  width: 38%;
+  width: 48%;
 }
 
 .thTier {
-  padding: var(--space-6) var(--space-4);
+  padding: var(--space-5) var(--space-4);
   text-align: center;
-  font-family: var(--font-heading);
+  font-family: var(--dm-font-display);
   font-size: var(--text-base);
   color: var(--dm-text-primary);
-  width: 20%;
-  border-left: 1px solid var(--color-border);
+  width: 26%;
+  border-left: 1px solid var(--dm-border);
 }
 
-.thTierPopular {
-  background-color: rgba(200, 173, 141, 0.12);
+.thTierFeatured {
+  background-color: var(--dm-gold-subtle);
   border-left: 1px solid var(--dm-border-gold);
-  border-right: 1px solid var(--dm-border-gold);
-  position: relative;
 }
 
 .tierHeadTitle {
   display: block;
   font-weight: var(--font-bold);
-  margin-bottom: var(--space-1);
+  margin-bottom: 2px;
 }
 
 .tierHeadPrice {
   display: block;
   font-family: var(--font-body);
-  font-size: var(--text-sm);
-  color: var(--color-warm-gray);
-  font-weight: var(--font-regular);
-}
-
-.popularBadgeSm {
-  display: inline-block;
-  font-family: var(--font-body);
   font-size: var(--text-xs);
-  letter-spacing: var(--tracking-wider);
-  text-transform: uppercase;
-  background-color: var(--dm-gold);
-  color: var(--dm-bg);
-  padding: 2px var(--space-2);
-  border-radius: var(--radius-full);
-  margin-bottom: var(--space-1);
+  color: var(--dm-gold);
+  font-weight: var(--font-medium);
 }
 
-/* Category Section Rows */
-.categoryRow {
-  background-color: var(--dm-surface);
-  border-top: 2px solid var(--color-border);
-  border-bottom: 1px solid var(--color-border);
-}
-
-.categoryCell {
-  padding: var(--space-4) var(--space-8);
-  font-family: var(--font-heading);
-  font-size: var(--text-base);
-  font-weight: var(--font-semibold);
-  color: var(--dm-text-primary);
-  letter-spacing: var(--tracking-wide);
-}
-
-/* Feature Rows */
 .featureRow {
-  border-bottom: 1px solid rgba(200, 173, 141, 0.15);
-  transition: background-color var(--duration-fast) var(--ease-out);
+  border-bottom: 1px solid var(--dm-border);
 }
 
-.featureRow:hover {
-  background-color: var(--dm-surface-hover);
+.featureRow:last-child {
+  border-bottom: none;
 }
 
 .featureCell {
-  padding: var(--space-4) var(--space-8);
+  padding: var(--space-4) var(--space-6);
   vertical-align: middle;
 }
 
 .featureName {
   display: block;
-  font-weight: var(--font-medium);
-  color: var(--color-charcoal);
   font-size: var(--text-sm);
+  font-weight: var(--font-medium);
+  color: var(--dm-text-primary);
   margin-bottom: 2px;
 }
 
 .featureDesc {
   display: block;
   font-size: var(--text-xs);
-  color: var(--color-warm-gray);
-  line-height: var(--leading-normal);
+  color: var(--dm-text-muted);
+  line-height: 1.5;
 }
 
 .valueCell {
   padding: var(--space-4);
   text-align: center;
   font-size: var(--text-xs);
-  color: var(--color-charcoal);
-  border-left: 1px solid var(--color-border);
-  vertical-align: middle;
   font-weight: var(--font-medium);
+  color: var(--dm-text-primary);
+  border-left: 1px solid var(--dm-border);
+  vertical-align: middle;
 }
 
-.valueCellPopular {
-  background-color: rgba(200, 173, 141, 0.05);
+.valueCellFeatured {
+  background-color: rgba(212, 188, 158, 0.05);
   border-left: 1px solid var(--dm-border-gold);
-  border-right: 1px solid var(--dm-border-gold);
 }
 
 .checkIcon {
   color: var(--color-success);
   font-size: var(--text-base);
-  font-weight: bold;
+  font-weight: var(--font-bold);
 }
 
 .dashIcon {
-  color: var(--color-warm-gray);
+  color: var(--dm-text-muted);
   font-size: var(--text-base);
 }
 
-/* Responsive */
-@media (max-width: 768px) {
-  .thFeature {
-    padding: var(--space-4);
-    width: 32%;
-  }
-
+@media (max-width: 640px) {
+  .thFeature,
   .featureCell {
-    padding: var(--space-3) var(--space-4);
-  }
-
-  .categoryCell {
-    padding: var(--space-3) var(--space-4);
+    padding: var(--space-4);
   }
 }

@@ -1,6 +1,7 @@
 import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import {
   FOUNDER_PROFILE,
   TEAM_MEMBERS,
@@ -10,11 +11,11 @@ import { SITE_CONFIG } from "@/lib/constants";
 import styles from "./about.module.css";
 
 export const metadata: Metadata = {
-  title: "About Our Team — Based in Mathura, Serving Agra & Noida",
+  title: "About the Founder — Based in Mathura, Serving Agra & Noida",
   description:
     "Meet Ravi Thakur, Prakunj Sharma, Shivani Sharma, Sonia and Yashi Agrawal — the Mathura-based team behind Rayvix Digital serving Mathura, Agra and Noida.",
   openGraph: {
-    title: "About Our Team | Rayvix Digital",
+    title: "About the Founder | Rayvix Digital",
     description:
       "Meet Ravi Thakur and the Rayvix Digital team based in Mathura, serving local businesses in Mathura, Agra and Noida.",
     url: `${SITE_CONFIG.url}/about`,
@@ -86,23 +87,15 @@ export default function AboutPage() {
       <section className={styles.founderSection} aria-label="Founder story">
         <div className={styles.container}>
           <div className={styles.founderGrid}>
-            <div
-              className={styles.founderPhotoPlaceholder}
-              role="img"
-              aria-label="Ravi Thakur — Founder and Creative Director"
-            >
-              <div className={styles.photoMeta}>
-                <span>FOUNDER</span>
-                <span>MATHURA</span>
-              </div>
-              <div className={styles.photoCenter} aria-hidden="true">
-                <span className={styles.initials}>RT</span>
-                <span className={styles.photoRule} />
-                <span className={styles.photoLabel}>Ravi Thakur</span>
-              </div>
-              <div className={styles.photoFooter}>
-                <span>Rayvix Digital</span>
-              </div>
+            <div className={styles.founderPhotoFrame}>
+              <Image
+                src="/images/ravi-thakur.jpg"
+                alt="Ravi Thakur, Founder of Rayvix Digital, Mathura"
+                fill
+                sizes="(max-width: 900px) 100vw, 380px"
+                className={styles.founderPhotoImg}
+                priority
+              />
             </div>
 
             <div className={styles.founderCopy}>
@@ -139,15 +132,27 @@ export default function AboutPage() {
           <div className={styles.teamGrid}>
             {TEAM_MEMBERS.map((member) => (
               <article key={member.name} className={styles.teamCard}>
-                <div
-                  className={styles.memberPhotoPlaceholder}
-                  role="img"
-                  aria-label={`${member.name} — ${member.role}`}
-                >
-                  <span className={styles.memberInitials} aria-hidden="true">
-                    {member.initials}
-                  </span>
-                </div>
+                {member.initials === "RT" ? (
+                  <div className={styles.memberPhotoFrame}>
+                    <Image
+                      src="/images/ravi-thakur.jpg"
+                      alt="Ravi Thakur, Founder of Rayvix Digital, Mathura"
+                      fill
+                      sizes="(max-width: 640px) 100vw, (max-width: 900px) 50vw, 380px"
+                      className={styles.founderPhotoImg}
+                    />
+                  </div>
+                ) : (
+                  <div
+                    className={styles.memberPhotoPlaceholder}
+                    role="img"
+                    aria-label={`${member.name} — ${member.role}`}
+                  >
+                    <span className={styles.memberInitials} aria-hidden="true">
+                      {member.initials}
+                    </span>
+                  </div>
+                )}
 
                 <div className={styles.memberBody}>
                   <h3 className={styles.memberName}>{member.name}</h3>

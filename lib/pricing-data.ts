@@ -1,40 +1,42 @@
-export interface PricingTier {
-  id: string;
+export interface WebsiteOffer {
   name: string;
-  badge?: string;
-  isPopular?: boolean;
   price: string;
   period: string;
-  currency: string;
-  subtitle: string;
-  idealFor: string;
-  duration: string;
-  deliverables: string[];
+  timeline: string;
+  bonus: string;
+  summary: string;
+  included: string[];
   ctaLabel: string;
   ctaHref: string;
+  whatsappMessage: string;
 }
 
-export interface RetainerTier {
+export interface MonthlyPlan {
   id: string;
   name: string;
   price: string;
   period: string;
-  subtitle: string;
-  idealFor: string;
+  summary: string;
+  includesIntro?: string;
   features: string[];
+  note: string;
+  featured?: boolean;
   ctaLabel: string;
   ctaHref: string;
+  whatsappMessage: string;
 }
 
-export interface ComparisonCategory {
-  category: string;
-  features: {
-    name: string;
-    description: string;
-    tier1: boolean | string;
-    tier2: boolean | string;
-    tier3: boolean | string;
-  }[];
+export interface ComparisonRow {
+  feature: string;
+  detail: string;
+  care: boolean | string;
+  growth: boolean | string;
+}
+
+export interface PaymentTerm {
+  number: string;
+  title: string;
+  description: string;
 }
 
 export interface PricingFAQ {
@@ -42,257 +44,187 @@ export interface PricingFAQ {
   answer: string;
 }
 
-export const PRICING_TIERS: PricingTier[] = [
-  {
-    id: "foundational",
-    name: "Foundational Platform & Brand",
-    price: "From ₹15,000",
-    period: "One-Time",
-    currency: "INR",
-    subtitle: "Essential digital authority and custom software for high-conviction brands.",
-    idealFor: "Boutique practices, luxury clinics, and emerging ventures establishing a benchmark presence.",
-    duration: "3 to 4 Weeks",
-    deliverables: [
-      "Up to 6 custom-designed & engineered Next.js pages",
-      "Custom brand design system & typographic hierarchy",
-      "100% Vanilla CSS Modules (zero bloated CSS frameworks)",
-      "Sub-second static paint (<300ms Core Web Vitals)",
-      "Technical SEO entity structure & XML sitemaps",
-      "Responsive fluid layouts tested across 12+ viewports",
-      "100% intellectual property & source code transfer",
-      "14 days post-deployment launch support"
-    ],
-    ctaLabel: "Get My Free Check",
-    ctaHref: "/contact?tier=foundational"
-  },
-  {
-    id: "featured",
-    name: "Growth Website Build",
-    badge: "Most Selected by Leaders",
-    isPopular: true,
-    price: "From ₹15,000",
-    period: "Scoped by Features",
-    currency: "INR",
-    subtitle: "Complete digital dominance with advanced headless integrations and conversion engineering.",
-    idealFor: "Scaling largers, established multi-location practices, and category-leading brands.",
-    duration: "6 to 8 Weeks",
-    deliverables: [
-      "Up to 15 custom pages, dynamic templates & case studies",
-      "Comprehensive editorial luxury design system in Figma",
-      "Headless CMS integration for effortless client publishing",
-      "Custom subtle micro-animations & view transitions",
-      "Semantic JSON-LD entity schema graph for Google Knowledge Graph",
-      "CRM & automated lead dispatch workflow integration",
-      "Conversion Rate Optimization (CRO) funnel calibration",
-      "Cross-browser stress testing & accessibility compliance (WCAG AA)",
-      "100% complete source code transfer & production deployment",
-      "30 days dedicated post-launch senior support & warranty"
-    ],
-    ctaLabel: "Get My Free Check",
-    ctaHref: "/contact?tier=featured"
-  },
-  {
-    id: "larger",
-    name: "Custom Multi-Page & Automation",
-    price: "Custom",
-    period: "Tailored Scope",
-    currency: "INR",
-    subtitle: "Custom full-stack software, custom AI automation workflows, and global infrastructure.",
-    idealFor: "Market leaders, venture-backed organizations, and high-volume commercial operations.",
-    duration: "10 to 14 Weeks",
-    deliverables: [
-      "Custom full-stack web application & portal structure",
-      "Proprietary AI agent pipelines & automated customer triage",
-      "Headless e-commerce or custom member dashboard integration",
-      "Multi-region edge deployment for instant global loading",
-      "Comprehensive 80+ page Brand Identity & Technical Manual",
-      "Custom security hardening & automated CI/CD pipeline",
-      "Dedicated senior engineering team led by studio principals",
-      "Bi-weekly executive steering reviews & milestone demonstrations",
-      "100% intellectual property transfer with full repository rights",
-      "60 days post-launch priority launch support"
-    ],
-    ctaLabel: "Get My Free Check",
-    ctaHref: "/contact?tier=larger"
-  }
-];
+export const WEBSITE_OFFER: WebsiteOffer = {
+  name: "Website Build",
+  price: "From ₹15,000",
+  period: "One-time",
+  timeline: "2–4 weeks",
+  bonus: "First month of Care Plan free",
+  summary:
+    "One clear website package built for clinics, coaching institutes and local businesses in Mathura, Agra and Noida. Final quote depends on how many pages and features you need.",
+  included: [
+    "Mobile-friendly website designed around your business",
+    "Click-to-call and WhatsApp enquiry buttons on key pages",
+    "Google Business Profile & Maps connection",
+    "Clear service pages so Google understands what you offer",
+    "Your domain name and website stay in your own name",
+    "Simple walkthrough on launch so you know how everything works",
+  ],
+  ctaLabel: "Get My Free Check",
+  ctaHref: "/contact?service=websites",
+  whatsappMessage:
+    "Namaste, mujhe Website Build (from ₹15,000) ke baare mein jaanna hai.",
+};
 
-export const RETAINER_TIERS: RetainerTier[] = [
+export const MONTHLY_PLANS: MonthlyPlan[] = [
   {
-    id: "retainer-guardian",
+    id: "care",
     name: "Care Plan",
     price: "₹2,999",
-    period: "Per Month",
-    subtitle: "Continuous speed optimization, edge security, and search engine compliance.",
-    idealFor: "Platforms requiring 24/7 uptime vigilance and rigorous Core Web Vitals health.",
+    period: "per month",
+    summary:
+      "Keeps your website safe, fast, updated and active on Google without you worrying about it.",
     features: [
-      "24/7 edge uptime & Core Web Vitals performance monitoring",
-      "Monthly security patching & Next.js ecosystem dependency updates",
-      "Quarterly technical SEO audit & broken link resolution",
-      "Automated cloud backup verification & disaster recovery standby",
-      "Priority SLA for emergency technical support"
+      "Hosting + domain management",
+      "Security + weekly backup",
+      "4 small updates/month",
+      "Google Profile update twice a month",
+      "Monthly 1-page report",
+      "WhatsApp support within 24 hours",
     ],
+    note: "Cancel anytime. First month free with a Website Build.",
     ctaLabel: "Get My Free Check",
-    ctaHref: "/contact?retainer=guardian"
+    ctaHref: "/contact?service=google-profile-local-seo",
+    whatsappMessage:
+      "Namaste, mujhe Care Plan (₹2,999/month) ke baare mein jaanna hai.",
   },
   {
-    id: "retainer-sprint",
+    id: "growth",
     name: "Growth Plan",
     price: "₹7,999",
-    period: "Per Month",
-    subtitle: "Dedicated monthly senior engineering and conversion optimization sprints.",
-    idealFor: "Ambitious businesses treating their platform as a continuously evolving commercial asset.",
+    period: "per month",
+    summary:
+      "For businesses that want regular reels, more Google reviews and managed ads to bring steady calls.",
+    includesIntro: "Everything in Care Plan, plus:",
     features: [
-      "All Guardian tier safeguards included",
-      "20 dedicated monthly hours of senior Next.js full-stack development",
-      "Continuous Conversion Rate Optimization (CRO) multivariate tests",
-      "New landing page creation and programmatic SEO content pipelines",
-      "Bi-weekly sprint planning call with studio principals",
-      "Priority response time within 4 business hours"
+      "8 reels/posts a month",
+      "Google reviews system",
+      "Ads management (ad budget separate)",
+      "Monthly 30-minute growth call",
     ],
+    note: "Cancel anytime. Ad spend is paid directly to Meta or Google.",
+    featured: true,
     ctaLabel: "Get My Free Check",
-    ctaHref: "/contact?retainer=sprint"
-  }
+    ctaHref: "/contact?service=ads",
+    whatsappMessage:
+      "Namaste, mujhe Growth Plan (₹7,999/month) ke baare mein jaanna hai.",
+  },
 ];
 
-export const PRICING_COMPARISON: ComparisonCategory[] = [
+export const MONTHLY_COMPARISON: ComparisonRow[] = [
   {
-    category: "Design & Brand Structure",
-    features: [
-      {
-        name: "Custom Design System & Typography",
-        description: "Custom CSS tokens, clear type scales and bold modern sans-serif headings.",
-        tier1: "Up to 6 Views",
-        tier2: "Up to 15 Views",
-        tier3: "Comprehensive (80+ pg manual)"
-      },
-      {
-        name: "Figma Component Master Library",
-        description: "Shared master UI kit delivered with complete auto-layout components.",
-        tier1: "Standard Kit",
-        tier2: "Full Master System",
-        tier3: "Custom Multi-Brand Library"
-      },
-      {
-        name: "Interactive Micro-Animations",
-        description: "GPU-accelerated CSS and physics-based transitions calibrated for luxury tactile feel.",
-        tier1: "Essential Transitions",
-        tier2: "Advanced Interactive Motion",
-        tier3: "Custom Kinetic Experience"
-      }
-    ]
+    feature: "Hosting + domain management",
+    detail: "Renewals, DNS and uptime handled for you.",
+    care: true,
+    growth: true,
   },
   {
-    category: "Software Structure & Performance",
-    features: [
-      {
-        name: "Framework & Structure",
-        description: "Modern App Router structure statically compiled for maximum resilience.",
-        tier1: "Next.js 16 Static",
-        tier2: "Next.js 16 + Headless CMS",
-        tier3: "Next.js 16 Full-Stack + Edge"
-      },
-      {
-        name: "Performance & Core Web Vitals",
-        description: "Engineered for optimal First Contentful Paint and strict Cumulative Layout Shift stability.",
-        tier1: "High Performance Tier",
-        tier2: "Optimized Core Web Vitals",
-        tier3: "Global Edge Structure"
-      },
-      {
-        name: "Zero Plugin Bloat & Pure CSS",
-        description: "Handcrafted CSS Modules with zero third-party utility runtime overhead.",
-        tier1: true,
-        tier2: true,
-        tier3: true
-      },
-      {
-        name: "Custom AI Automation Pipelines",
-        description: "Proprietary intelligent workflows, lead triage agents, and internal API sync.",
-        tier1: false,
-        tier2: "Optional Add-on",
-        tier3: "Included (Full Workflow)"
-      }
-    ]
+    feature: "Security + weekly backup",
+    detail: "Regular safety checks and a fresh copy every week.",
+    care: true,
+    growth: true,
   },
   {
-    category: "Search & Growth Engineering",
-    features: [
-      {
-        name: "Technical SEO & Schema Graph",
-        description: "Entity-based JSON-LD schema markup for Google Knowledge Graph recognition.",
-        tier1: "Essential Entity Schema",
-        tier2: "Advanced Multi-Entity Graph",
-        tier3: "Comprehensive Custom SEO"
-      },
-      {
-        name: "CRM & Inbound Lead Routing",
-        description: "Automated webhook integration dispatching validated inquiries directly to sales tools.",
-        tier1: "Email Dispatch",
-        tier2: "Full CRM / Webhook Pipeline",
-        tier3: "Multi-Channel Intelligent Routing"
-      },
-      {
-        name: "Conversion Funnel Optimization",
-        description: "Calibrated intake forms, frictionless paths to inquiry, and conversion tracking.",
-        tier1: "Standard Funnel",
-        tier2: "Multi-Step Calibrated Funnel",
-        tier3: "Custom Behavioral Optimization"
-      }
-    ]
+    feature: "Small updates",
+    detail: "Price changes, timings, photos or short text edits.",
+    care: "4 / month",
+    growth: "4 / month",
   },
   {
-    category: "Governance, Warranty & Safeguards",
-    features: [
-      {
-        name: "100% Intellectual Property Transfer",
-        description: "You own all code, assets, repositories, and credentials irrevocably.",
-        tier1: true,
-        tier2: true,
-        tier3: true
-      },
-      {
-        name: "Direct Senior Principal Leadership",
-        description: "No junior agency handoffs or account managers playing telephone.",
-        tier1: true,
-        tier2: true,
-        tier3: true
-      },
-      {
-        name: "Post-Launch Warranty & Support",
-        description: "Dedicated coverage for any bugs, browser compatibility shifts, or performance tuning.",
-        tier1: "14 Days",
-        tier2: "30 Days",
-        tier3: "60 Days"
-      }
-    ]
-  }
+    feature: "Google Profile updates",
+    detail: "Fresh photos, posts and hours on Google Maps.",
+    care: "Twice a month",
+    growth: "Twice a month",
+  },
+  {
+    feature: "Monthly 1-page report",
+    detail: "Plain summary of calls, visits and what we updated.",
+    care: true,
+    growth: true,
+  },
+  {
+    feature: "WhatsApp support",
+    detail: "Direct message support in Hindi or English.",
+    care: "Within 24 hours",
+    growth: "Within 24 hours",
+  },
+  {
+    feature: "Reels / posts",
+    detail: "Short reels and posts made for your shop or clinic.",
+    care: false,
+    growth: "8 / month",
+  },
+  {
+    feature: "Google reviews system",
+    detail: "Simple review link, counter QR and reply support.",
+    care: false,
+    growth: true,
+  },
+  {
+    feature: "Ads management",
+    detail: "Meta or Google local ads managed (ad budget separate).",
+    care: false,
+    growth: true,
+  },
+  {
+    feature: "Monthly 30-minute growth call",
+    detail: "Review what worked and plan next month.",
+    care: false,
+    growth: true,
+  },
+  {
+    feature: "Cancel anytime",
+    detail: "No yearly lock-in on monthly plans.",
+    care: true,
+    growth: true,
+  },
+];
+
+export const PAYMENT_TERMS: PaymentTerm[] = [
+  {
+    number: "01",
+    title: "50% advance, balance on launch",
+    description:
+      "You pay half when you approve the written quote, and the remaining half only when your website goes live.",
+  },
+  {
+    number: "02",
+    title: "UPI & bank transfer accepted",
+    description:
+      "Simple payments via UPI or bank transfer with a clear receipt every time. No hidden fees.",
+  },
+  {
+    number: "03",
+    title: "Cancel monthly plans anytime",
+    description:
+      "No long contracts on Care or Growth plans. Every Website Build also includes the first month of Care Plan free.",
+  },
 ];
 
 export const PRICING_FAQS: PricingFAQ[] = [
   {
-    question: "Why does Rayvix Digital quote fixed-scope milestone investments instead of billing by the hour?",
+    question: "How is the final website price decided?",
     answer:
-      "Hourly billing misaligns incentives: slow agencies make more money when projects drag on. At Rayvix Digital, we operate on clear, fixed-scope milestone agreements. You know exactly what investment is required, exactly what will be built, and exactly when it will deploy. We are incentivized by build speed, precision, and demonstrable commercial impact."
+      "Simple business websites start from ₹15,000. The final amount depends on how many pages, photos or extra forms you need. You get a written quote with the exact price and timeline before work begins.",
   },
   {
-    question: "Are there any hidden recurring platform fees or proprietary software lock-ins?",
+    question: "How long does it take to launch?",
     answer:
-      "None. Unlike proprietary website builders or custom agency platforms that charge hostage fees, our code is built on open web standards: Next.js 16, React 19, TypeScript, and pure CSS Modules. Your platform can be hosted on Vercel, AWS, Cloudflare, or your your own hosting for nominal cloud compute costs."
+      "Most websites launch in 2–4 weeks once we have your business details, photos and service list.",
   },
   {
-    question: "What is your standard payment milestone structure?",
+    question: "What counts as a small update in the Care Plan?",
     answer:
-      "Our standard engagement structure is divided into transparent milestones: 40% initial commitment upon contract signing to reserve studio capacity, 30% upon approval of the interactive Figma design system and site layout, and 30% upon final acceptance, quality assurance, and production DNS deployment."
+      "Changing a phone number, opening hours, price list, festival banner, staff photo or short paragraph. Bigger changes like adding a brand-new section are quoted upfront before we do them.",
   },
   {
-    question: "Can these packages be tailored to our unique organizational requirements?",
+    question: "Is the ad budget included in the ₹7,999 Growth Plan?",
     answer:
-      "Yes. While our three featured tiers cover 90% of business objectives, we frequently configure custom scopes for organizations with complex legacy migrations, multi-lingual international setups, or proprietary internal systems. We review your exact specifications during our initial Strategic Consultation."
+      "No. ₹7,999/month covers our management, 8 reels/posts, Google reviews system and monthly call. Any ad spend is paid directly by you to Meta or Google so you control the exact daily budget.",
   },
   {
-    question: "What happens after our platform is launched?",
+    question: "Can I cancel the monthly plan or talk in Hindi?",
     answer:
-      "Upon launch, we provide a complete code walkthrough, technical documentation, and administrative guidance for your team. Every project includes an launch support (14 to 60 days). For organizations requiring ongoing optimization, we offer our monthly Guardian and Growth Sprint retainers."
-  }
+      "Yes to both. Monthly plans can be cancelled anytime with no lock-in, and you can call or WhatsApp us in Hindi or English.",
+  },
 ];

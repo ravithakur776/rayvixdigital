@@ -140,8 +140,10 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
                 {article.author.avatarInitials}
               </div>
               <div className={styles.authorDetails}>
-                <span className={styles.authorName}>{article.author.name}</span>
-                <span className={styles.authorRole}>{article.author.role}</span>
+                <span className={styles.authorName}>By {article.author.name}</span>
+                <span className={styles.authorRole}>
+                  {article.author.role} · {article.publishedDate}
+                </span>
               </div>
             </div>
           </div>

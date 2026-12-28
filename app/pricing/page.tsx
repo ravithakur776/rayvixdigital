@@ -4,18 +4,19 @@ import Link from "next/link";
 import { PricingSection } from "@/components/sections/PricingSection";
 import { PricingComparison } from "@/components/sections/PricingComparison";
 import { Accordion } from "@/components/ui/Accordion";
-import { PRICING_FAQS } from "@/lib/pricing-data";
+import { PAYMENT_TERMS, PRICING_FAQS } from "@/lib/pricing-data";
+import { STUDIO_TOUCHPOINTS } from "@/lib/contact-data";
 import { SITE_CONFIG } from "@/lib/constants";
 import styles from "./pricing.module.css";
 
 export const metadata: Metadata = {
-  title: "Website & Care Plan Pricing — Mathura, Agra & Noida",
+  title: "Pricing — Websites from ₹15,000, Care & Growth Plans",
   description:
-    "Clear starting prices for local business websites and monthly care plans from Rayvix Digital. Written fixed quotes upfront for businesses in Mathura, Agra and Noida.",
+    "Website Build from ₹15,000 (2–4 weeks), Care Plan ₹2,999/month and Growth Plan ₹7,999/month. 50% advance, UPI or bank transfer, cancel monthly plans anytime.",
   openGraph: {
-    title: "Website & Care Plan Pricing | Rayvix Digital",
+    title: `Pricing | ${SITE_CONFIG.name}`,
     description:
-      "Clear starting prices for local business websites and monthly care plans from Rayvix Digital. Written quotes upfront, no hidden charges.",
+      "Website Build from ₹15,000, Care Plan ₹2,999/month and Growth Plan ₹7,999/month for local businesses in Mathura, Agra and Noida.",
     url: `${SITE_CONFIG.url}/pricing`,
     siteName: SITE_CONFIG.name,
     locale: SITE_CONFIG.locale,
@@ -31,101 +32,91 @@ export default function PricingPage() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    name: "Rayvix Digital Studio Pricing & Plans",
+    name: `${SITE_CONFIG.name} Pricing`,
     description:
-      "Fixed-scope milestone investment tiers for custom Next.js web applications and digital systems.",
+      "Website Build from ₹15,000 (2–4 weeks), Care Plan ₹2,999/month and Growth Plan ₹7,999/month.",
     url: `${SITE_CONFIG.url}/pricing`,
     provider: {
       "@type": "Organization",
       name: SITE_CONFIG.name,
-      url: SITE_CONFIG.url
-    }
+      url: SITE_CONFIG.url,
+    },
   };
+
+  const whatsappCheckHref = `${STUDIO_TOUCHPOINTS.whatsappUrl}?text=${encodeURIComponent(
+    "Namaste, mujhe apne business ke liye free online presence check chahiye."
+  )}`;
 
   return (
     <div className={styles.pageWrapper}>
-      {/* Schema.org structured data */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      {/* ────────────────────────────────────────────────────────────
-          1. HERO SECTION
-          ──────────────────────────────────────────────────────────── */}
-      <section className={styles.heroSection} aria-label="Investment Introduction">
-        <div className={styles.heroGlow} aria-hidden="true" />
+      {/* Hero */}
+      <section className={styles.heroSection} aria-label="Pricing introduction">
         <div className={styles.container}>
-          {/* Breadcrumbs */}
           <nav className={styles.breadcrumbs} aria-label="Breadcrumb navigation">
-            <Link href="/" className={styles.breadcrumbLink}>
-              Home
-            </Link>
-            <span className={styles.breadcrumbSeparator} aria-hidden="true">
-              /
-            </span>
-            <span className={styles.breadcrumbCurrent} aria-current="page">
-              Pricing & Plans
-            </span>
+            <Link href="/" className={styles.breadcrumbLink}>Home</Link>
+            <span className={styles.breadcrumbSeparator} aria-hidden="true">/</span>
+            <span className={styles.breadcrumbCurrent} aria-current="page">Pricing</span>
           </nav>
 
           <div className={styles.heroContent}>
-            <div className={styles.badge}>
-              <span className={styles.badgeDot} aria-hidden="true" />
-              <span>Transparent Pricing & Plans</span>
-            </div>
+            <p className={styles.eyebrow}>
+              <span className={styles.eyebrowLine} aria-hidden="true" />
+              <span>Pricing</span>
+            </p>
 
             <h1 className={styles.heroTitle}>
-              Predictable Scope.{" "}
-              <span className={styles.heroHighlight}>Zero Hourly Games.</span>
+              Simple pricing.{" "}
+              <span className={styles.heroHighlight}>No hidden charges.</span>
             </h1>
 
             <p className={styles.heroLead}>
-              We reject hourly billing because it creates misaligned incentives.
-              We quote fixed-scope milestone agreements where you know exactly what is
-              being built, when it will deploy, and the commercial leverage it will generate.
+              One website package to get your business online properly, and two
+              monthly plans if you want us to keep it updated. You always get a
+              written quote before work starts.
             </p>
 
-            <div className={styles.safeguardsStrip}>
-              <div className={styles.safeguardItem}>
-                <span className={styles.safeguardDot} aria-hidden="true" />
-                <span>100% Source Code & Asset Ownership</span>
-              </div>
-              <div className={styles.safeguardItem}>
-                <span className={styles.safeguardDot} aria-hidden="true" />
-                <span>Fixed Milestone Deliverables</span>
-              </div>
-              <div className={styles.safeguardItem}>
-                <span className={styles.safeguardDot} aria-hidden="true" />
-                <span>Zero Recurring Platform Fees</span>
-              </div>
+            <div className={styles.factsRow}>
+              <span className={styles.factItem}>
+                <span className={styles.factDot} aria-hidden="true" />
+                First month of Care free with a website
+              </span>
+              <span className={styles.factItem}>
+                <span className={styles.factDot} aria-hidden="true" />
+                50% advance, balance on launch
+              </span>
+              <span className={styles.factItem}>
+                <span className={styles.factDot} aria-hidden="true" />
+                Cancel monthly plans anytime
+              </span>
             </div>
           </div>
         </div>
       </section>
 
-      {/* ────────────────────────────────────────────────────────────
-          2. PRICING TIERS & RETAINERS (INTERACTIVE)
-          ──────────────────────────────────────────────────────────── */}
-      <section className={styles.pricingSection} aria-label="Studio Packages and Retainers">
+      {/* 01 Website Build + 02 Monthly Plans */}
+      <section className={styles.pricingSection} aria-label="Website build and monthly plans">
         <div className={styles.container}>
           <PricingSection />
         </div>
       </section>
 
-      {/* ────────────────────────────────────────────────────────────
-          3. COMPARISON MATRIX SECTION
-          ──────────────────────────────────────────────────────────── */}
-      <section className={styles.comparisonSection} aria-label="Comprehensive Deliverables Matrix">
+      {/* 03 Monthly Plan Comparison Table */}
+      <section className={styles.comparisonSection} aria-label="Compare Care and Growth plans">
         <div className={styles.container}>
           <div className={styles.sectionHeader}>
-            <span className={styles.sectionEyebrow}>Granular Transparency</span>
-            <h2 className={styles.sectionTitle}>
-              Comprehensive Deliverables Comparison Matrix
-            </h2>
+            <p className={styles.eyebrow}>
+              <span aria-hidden="true">03</span>
+              <span className={styles.eyebrowLine} aria-hidden="true" />
+              <span>Compare Monthly Plans</span>
+            </p>
+            <h2 className={styles.sectionTitle}>Care Plan vs Growth Plan</h2>
             <p className={styles.sectionLead}>
-              Every tier is engineered with zero compromise on code quality. Compare
-              deliverables across design, performance, search, and client governance.
+              A side-by-side look at what is included in each monthly plan.
             </p>
           </div>
 
@@ -133,66 +124,40 @@ export default function PricingPage() {
         </div>
       </section>
 
-      {/* ────────────────────────────────────────────────────────────
-          4. INVESTMENT PHILOSOPHY NARRATIVE
-          ──────────────────────────────────────────────────────────── */}
-      <section className={styles.philosophySection} aria-label="Our Pricing Philosophy">
+      {/* 04 Payment Terms */}
+      <section className={styles.termsSection} aria-label="Payment terms">
         <div className={styles.container}>
           <div className={styles.sectionHeader}>
-            <span className={styles.sectionEyebrow}>The Studio Standard</span>
-            <h2 className={styles.sectionTitle}>
-              Why We Reject The Agency Hourly Model
-            </h2>
+            <p className={styles.eyebrow}>
+              <span aria-hidden="true">04</span>
+              <span className={styles.eyebrowLine} aria-hidden="true" />
+              <span>Payment Terms</span>
+            </p>
+            <h2 className={styles.sectionTitle}>Straightforward terms.</h2>
           </div>
 
-          <div className={styles.philosophyGrid}>
-            <div className={styles.philosophyCard}>
-              <span className={styles.philosophyNumber}>01</span>
-              <h3 className={styles.philosophyTitle}>Outcome Over Input</h3>
-              <p className={styles.philosophyText}>
-                Billing by the hour incentivizes agencies to work slowly and drag
-                timelines. At Rayvix Digital, our value is measured in technical
-                speed, aesthetic distinction, and commercial conversion lift—not billable hours.
-              </p>
-            </div>
-
-            <div className={styles.philosophyCard}>
-              <span className={styles.philosophyNumber}>02</span>
-              <h3 className={styles.philosophyTitle}>Total Budget Certainty</h3>
-              <p className={styles.philosophyText}>
-                No surprise invoices or disputed scope creep. Our milestone
-                agreements clearly define requirements, deliverables, and exact timelines
-                before a single line of code is committed.
-              </p>
-            </div>
-
-            <div className={styles.philosophyCard}>
-              <span className={styles.philosophyNumber}>03</span>
-              <h3 className={styles.philosophyTitle}>100% Asset Ownership</h3>
-              <p className={styles.philosophyText}>
-                Many agencies build on locked proprietary systems requiring recurring
-                hostage fees. We build on open web standards (Next.js 16).
-                Upon launch, 100% of repositories and design assets are yours forever.
-              </p>
-            </div>
+          <div className={styles.termsGrid}>
+            {PAYMENT_TERMS.map((term) => (
+              <article key={term.number} className={styles.termCard}>
+                <span className={styles.termNumber}>{term.number}</span>
+                <h3 className={styles.termTitle}>{term.title}</h3>
+                <p className={styles.termText}>{term.description}</p>
+              </article>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* ────────────────────────────────────────────────────────────
-          5. PRICING FAQ SECTION
-          ──────────────────────────────────────────────────────────── */}
-      <section className={styles.faqSection} aria-label="Pricing Frequently Asked Questions">
+      {/* 05 FAQs */}
+      <section className={styles.faqSection} aria-label="Pricing questions">
         <div className={styles.container}>
           <div className={styles.sectionHeader}>
-            <span className={styles.sectionEyebrow}>Common Inquiries</span>
-            <h2 className={styles.sectionTitle}>
-              Frequently Asked Questions About Investment
-            </h2>
-            <p className={styles.sectionLead}>
-              Clear answers regarding payment structures, customization, post-launch warranties,
-              and ongoing engineering retainers.
+            <p className={styles.eyebrow}>
+              <span aria-hidden="true">05</span>
+              <span className={styles.eyebrowLine} aria-hidden="true" />
+              <span>Questions</span>
             </p>
+            <h2 className={styles.sectionTitle}>Common questions.</h2>
           </div>
 
           <div className={styles.faqWrapper}>
@@ -205,48 +170,36 @@ export default function PricingPage() {
         </div>
       </section>
 
-      {/* ────────────────────────────────────────────────────────────
-          6. CALL TO ACTION SECTION
-          ──────────────────────────────────────────────────────────── */}
-      <section className={styles.ctaSection} aria-label="Pricing Consultation CTA">
+      {/* Final CTA */}
+      <section className={styles.ctaSection} aria-label="Free online presence check">
         <div className={styles.container}>
           <div className={styles.ctaCard}>
             <div className={styles.ctaContent}>
-              <div className={styles.ctaBadge}>
-                <span className={styles.badgeDot} aria-hidden="true" />
-                <span>Principal-Led Engagements</span>
-              </div>
+              <p className={styles.eyebrow}>
+                <span className={styles.eyebrowLine} aria-hidden="true" />
+                <span>Free Check</span>
+              </p>
 
               <h2 className={styles.ctaTitle}>
-                Ready For An Uncompromising Digital Asset?
+                Not sure which plan fits your shop?
               </h2>
 
               <p className={styles.ctaLead}>
-                Schedule a direct consultation with our studio principals to discuss
-                your timeline, project requirements, and milestone scope.
+                Send your business name on WhatsApp. We will check your Google
+                profile and suggest the simplest next step in Hindi or English.
               </p>
 
               <div className={styles.ctaActions}>
-                <Link href="/contact" className={styles.ctaPrimaryLink}>
+                <a
+                  href={whatsappCheckHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={styles.ctaPrimaryLink}
+                >
                   Get My Free Check
-                  <svg
-                    width="16"
-                    height="16"
-                    viewBox="0 0 16 16"
-                    fill="none"
-                    aria-hidden="true"
-                  >
-                    <path
-                      d="M3 8H13M13 8L8.5 3.5M13 8L8.5 12.5"
-                      stroke="currentColor"
-                      strokeWidth="1.5"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
-                </Link>
+                </a>
                 <Link href="/portfolio" className={styles.ctaSecondaryLink}>
-                  Explore Studio Projects
+                  See Our Work
                 </Link>
               </div>
             </div>

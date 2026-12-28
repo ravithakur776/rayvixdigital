@@ -17,6 +17,8 @@ const nextConfig: NextConfig = {
       { source: "/services/digital-marketing", destination: "/services/ads", permanent: true },
       { source: "/services/ai-automation", destination: "/services/whatsapp-automation", permanent: true },
       { source: "/services/digital-systems", destination: "/services/whatsapp-automation", permanent: true },
+      { source: "/portfolio/veloce-creative-studio", destination: "/portfolio/mathura-coaching-institute", permanent: true },
+      { source: "/portfolio/vanguard-capital-advisors", destination: "/portfolio/agra-family-restaurant", permanent: true },
     ];
   },
 };

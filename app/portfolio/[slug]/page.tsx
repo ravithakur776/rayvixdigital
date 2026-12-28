@@ -83,9 +83,8 @@ export default async function CaseStudyPage({ params }: PageProps) {
 
           <div className={styles.metaRow}>
             <span className={styles.categoryTag}>{project.category}</span>
-            <span className={styles.clientText}>Status: {project.client}</span>
-            <span className={styles.clientText}>• Year: {project.year}</span>
-            <span className={styles.clientText}>• Horizon: {project.duration}</span>
+            <span className={styles.clientText}>{project.client}</span>
+            <span className={styles.clientText}>• {project.year}</span>
           </div>
 
           <h1 className={styles.title}>{project.title}</h1>
@@ -128,18 +127,18 @@ export default async function CaseStudyPage({ params }: PageProps) {
       {/* ──────────────────────────────────────────────────
           NARRATIVE: CHALLENGE & SOLUTION
           ────────────────────────────────────────────────── */}
-      <section className={styles.narrativeSection} aria-label="Challenge and Strategic Solution">
+      <section className={styles.narrativeSection} aria-label="Problem and solution">
         <div className="container">
           <div className={styles.narrativeGrid}>
             <div className={styles.narrativeBlock}>
-              <span className={styles.blockLabel}>The Context & Friction</span>
-              <h2 className={styles.blockHeading}>The Strategic Challenge</h2>
+              <span className={styles.blockLabel}>Common Problem</span>
+              <h2 className={styles.blockHeading}>What customers usually struggle with</h2>
               <p className={styles.blockText}>{project.challenge}</p>
             </div>
 
             <div className={styles.narrativeBlock}>
-              <span className={styles.blockLabel}>How We Built It</span>
-              <h2 className={styles.blockHeading}>What We Built</h2>
+              <span className={styles.blockLabel}>Simple Fix</span>
+              <h2 className={styles.blockHeading}>What this concept includes</h2>
               <p className={styles.blockText}>{project.solution}</p>
             </div>
           </div>
@@ -147,28 +146,28 @@ export default async function CaseStudyPage({ params }: PageProps) {
       </section>
 
       {/* ──────────────────────────────────────────────────
-          DELIVERABLES & TECH STACK
+          WHAT IS INCLUDED
           ────────────────────────────────────────────────── */}
-      <section className={styles.specsSection} aria-label="Deliverables and Technical Stack">
+      <section className={styles.specsSection} aria-label="What is included">
         <div className="container">
           <div className={styles.specsGrid}>
             <div className={styles.specCard}>
-              <h3 className={styles.specTitle}>Deliverables & Assets</h3>
+              <h3 className={styles.specTitle}>Pages &amp; Sections</h3>
               <div className={styles.chipsList}>
                 {project.deliverables.map((d) => (
                   <span key={d} className={styles.chip}>
-                    ✦ {d}
+                    — {d}
                   </span>
                 ))}
               </div>
             </div>
 
             <div className={styles.specCard}>
-              <h3 className={styles.specTitle}>Technologies & Frameworks</h3>
+              <h3 className={styles.specTitle}>What Customers Can Do</h3>
               <div className={styles.chipsList}>
                 {project.technologies.map((t) => (
                   <span key={t} className={styles.chip}>
-                    ⚡ {t}
+                    — {t}
                   </span>
                 ))}
               </div>

@@ -80,6 +80,16 @@ export default function InsightsPage() {
 
               <p className={styles.featuredExcerpt}>{featuredArticle.excerpt}</p>
 
+              <p
+                style={{
+                  fontSize: "var(--text-xs)",
+                  color: "var(--dm-text-muted)",
+                  marginBottom: "var(--space-5)",
+                }}
+              >
+                By {featuredArticle.author.name} · {featuredArticle.publishedDate}
+              </p>
+
               <Link href={`/insights/${featuredArticle.slug}`} className={styles.readMoreLink}>
                 Read guide →
               </Link>

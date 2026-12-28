@@ -1,4 +1,5 @@
 import React from "react";
+import Image from "next/image";
 import styles from "./HomeFounder.module.css";
 
 export function HomeFounder() {
@@ -6,26 +7,15 @@ export function HomeFounder() {
     <section className={styles.section} aria-label="About the founder">
       <div className="container">
         <div className={styles.grid} data-reveal="">
-          {/* Founder Initials Panel */}
-          <div
-            className={styles.photoPlaceholder}
-            role="img"
-            aria-label="Ravi Thakur — Founder, Rayvix Digital"
-          >
-            <div className={styles.photoTop} aria-hidden="true">
-              <span>FOUNDER</span>
-              <span>MATHURA</span>
-            </div>
-
-            <div className={styles.photoCenter} aria-hidden="true">
-              <span className={styles.initials}>RT</span>
-              <span className={styles.photoRule} />
-              <span className={styles.photoLabel}>Ravi Thakur</span>
-            </div>
-
-            <div className={styles.photoBottom} aria-hidden="true">
-              <span>Rayvix Digital</span>
-            </div>
+          {/* Founder Photo */}
+          <div className={styles.photoFrame}>
+            <Image
+              src="/images/ravi-thakur.jpg"
+              alt="Ravi Thakur, Founder of Rayvix Digital, Mathura"
+              fill
+              sizes="(max-width: 900px) 100vw, 420px"
+              className={styles.photoImg}
+            />
           </div>
 
           {/* Story */}
