@@ -63,8 +63,8 @@ export const SERVICES_DATA: ServiceDetail[] = [
       },
     ],
     outcomes: [
-      "Up to 3x faster load times vs WordPress / Elementor",
-      "Higher Google organic rank through superior Core Web Vitals",
+      "Significantly faster load times compared to template-heavy site builders",
+      "Stronger search foundation and user engagement through superior Core Web Vitals",
       "Significantly reduced bounce rates on mobile traffic",
     ],
     faqs: [
@@ -293,11 +293,11 @@ export const SERVICES_DATA: ServiceDetail[] = [
     number: "06",
     title: "SEO & Search",
     shortTag: "Visibility",
-    tagline: "Dominant Search Positioning & Local Footprint",
+    tagline: "Strategic Search Visibility & Local Business Footprint",
     description:
-      "Technical SEO architecture, Google Maps local pack domination, semantic content modeling, and high-authority link acquisition for compounding organic visibility.",
+      "Technical SEO architecture, Google Business Profile optimization, structured data schemas, and content strategies designed to build sustainable organic discovery.",
     longDescription:
-      "Sustainable organic search traffic is built on technical excellence and semantic relevance. We optimize site architecture, metadata, schema markup, and Google Business Profiles to ensure your firm dominates high-intent local and national queries.",
+      "Sustainable organic search traffic is built on technical excellence and semantic relevance. We optimize site architecture, metadata, schema markup, and Google Business Profiles to ensure your business is easily discoverable by high-intent local and national clients.",
     deliverables: [
       "Comprehensive Technical SEO Audit",
       "Google Maps & Local Pack Optimization",
@@ -312,20 +312,20 @@ export const SERVICES_DATA: ServiceDetail[] = [
           "Zero crawl errors, canonical optimization, optimized internal link graphs, and clean server-rendered HTML.",
       },
       {
-        title: "Google Maps Domination",
+        title: "Google Maps & Local Optimization",
         description:
-          "Proven regional SEO playbook covering Mathura, Vrindavan, and regional commercial markets.",
+          "Targeted local SEO strategies covering regional and multi-location business footprints.",
       },
       {
         title: "Entity & Schema Structuring",
         description:
-          "Rich snippets, organization schemas, and service taxonomy that AI search engines (SearchGPT, Gemini) readily parse.",
+          "Rich snippets, organization schemas, and service taxonomy that modern search engines readily parse.",
       },
     ],
     outcomes: [
-      "Top 3 rankings for prime commercial local keywords",
-      "Long-term compound traffic with zero ongoing ad spend",
-      "Continuous stream of high-intent phone and form inquiries",
+      "Substantially improved local search presence and map visibility",
+      "Sustainable compound organic discovery without continuous ad spend",
+      "Steady stream of qualified inbound calls and enquiries",
     ],
     faqs: [
       {
@@ -427,8 +427,8 @@ export const SERVICES_DATA: ServiceDetail[] = [
       },
     ],
     outcomes: [
-      "Instant <2 minute response time to every inbound inquiry",
-      "Saved 15–20+ team hours weekly on administrative logistics",
+      "Rapid, automated responses to inbound customer enquiries",
+      "Significant reduction in time spent on manual administrative tasks",
       "Zero missed opportunities from after-hours traffic",
     ],
     faqs: [

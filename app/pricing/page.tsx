@@ -8,7 +8,7 @@ import { PRICING_FAQS } from "@/lib/pricing-data";
 import styles from "./pricing.module.css";
 
 export const metadata: Metadata = {
-  title: "Investment Architecture & Pricing | Rayvix Digital — Transparent Studio Tiers",
+  title: "Investment Architecture & Pricing — Transparent Studio Tiers",
   description:
     "Fixed-scope milestone investment tiers for bespoke Next.js web applications, editorial brand architecture, and ongoing growth retainers. Zero hourly billing, 100% IP ownership.",
   keywords: [
@@ -220,7 +220,7 @@ export default function PricingPage() {
             <div className={styles.ctaContent}>
               <div className={styles.ctaBadge}>
                 <span className={styles.badgeDot} aria-hidden="true" />
-                <span>Next Engagements: Q2 / Q3</span>
+                <span>Principal-Led Engagements</span>
               </div>
 
               <h2 className={styles.ctaTitle}>
@@ -252,7 +252,7 @@ export default function PricingPage() {
                   </svg>
                 </Link>
                 <Link href="/portfolio" className={styles.ctaSecondaryLink}>
-                  Review Flagship Case Studies
+                  Explore Studio Projects
                 </Link>
               </div>
             </div>

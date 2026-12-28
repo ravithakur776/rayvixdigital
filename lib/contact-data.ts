@@ -66,7 +66,7 @@ export const BUDGET_TIERS: BudgetTier[] = [
 export const TIMELINE_OPTIONS: TimelineOption[] = [
   { id: "urgent", label: "Within 30 Days (Fast Track)" },
   { id: "standard", label: "1 to 3 Months (Standard Studio Cycle)" },
-  { id: "planned", label: "3 to 6 Months (Strategic Q3/Q4 Roadmap)" },
+  { id: "planned", label: "3 to 6 Months (Strategic Roadmap)" },
   { id: "exploratory", label: "Exploratory / Advisory Phase" }
 ];
 
@@ -103,9 +103,9 @@ export const CONTACT_FAQS: FAQItem[] = [
     category: "Process"
   },
   {
-    question: "Why do you cap active client engagements at 4 per quarter?",
+    question: "Why do you limit active client engagements?",
     answer:
-      "Unlike high-volume digital agencies that juggle dozens of accounts using junior freelancers, Rayvix Digital enforces a strict capacity ceiling. This ensures that your project is personally architected, coded, and directed by senior studio principals, ensuring focused execution, zero communication latency, and obsessive quality control.",
+      "Unlike high-volume digital agencies that juggle dozens of accounts using junior freelancers, Rayvix Digital limits active projects at any one time. This ensures that your project is personally architected, coded, and directed by senior studio principals, ensuring focused execution, transparent communication, and dedicated craftsmanship.",
     category: "Engagement"
   },
   {

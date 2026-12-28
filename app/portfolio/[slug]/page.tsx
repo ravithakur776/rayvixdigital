@@ -30,7 +30,7 @@ export async function generateMetadata({
   }
 
   return {
-    title: `${project.title} — Studio Concept Architecture | Rayvix Digital`,
+    title: `${project.title} — Studio Concept Architecture`,
     description: project.overview,
     openGraph: {
       title: `${project.title} | Studio Concept Architecture`,
@@ -205,7 +205,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
               Ready to engineer similar growth for your brand?
             </h3>
             <p style={{ color: "var(--color-warm-gray)", fontSize: "var(--text-sm)" }}>
-              We partner with select visionary enterprises each quarter.
+              We partner with select businesses on a dedicated basis.
             </p>
           </div>
 

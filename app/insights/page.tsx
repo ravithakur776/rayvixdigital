@@ -7,7 +7,7 @@ import { DispatchForm } from "@/components/ui/DispatchForm";
 import styles from "./insights.module.css";
 
 export const metadata: Metadata = {
-  title: "Insights & Architecture Journal | Rayvix Digital — Thought Leadership",
+  title: "Insights & Architecture Journal — Thought Leadership",
   description:
     "Architectural essays on Next.js 16 software engineering, editorial luxury typography, entity search graphs, and enterprise AI automation systems.",
   keywords: [
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     "Enterprise AI Automation Systems"
   ],
   openGraph: {
-    title: "Insights & Architecture Journal | Rayvix Digital — Thought Leadership",
+    title: "Insights & Architecture Journal — Thought Leadership",
     description:
       "Architectural essays on Next.js 16 software engineering, editorial luxury typography, entity search graphs, and enterprise AI automation systems.",
     url: "https://rayvixdigital.com/insights",

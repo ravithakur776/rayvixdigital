@@ -21,37 +21,40 @@ export function StudioManifesto() {
           </h2>
 
           <p className={styles.leadText}>
-            Ambitious enterprises do not fail from a lack of digital effort—they
-            fail from commoditized execution. We engineer bespoke digital platforms
-            where luxury aesthetics meet uncompromising software architecture.
+            Growing businesses do not fail from a lack of digital effort—they
+            struggle with generic execution. We craft bespoke digital platforms
+            where refined aesthetics meet clean, dependable software architecture.
           </p>
         </div>
 
         <div className={styles.pillarsGrid}>
           <div className={styles.pillarCard}>
             <div className={styles.pillarNumber}>01</div>
-            <h3 className={styles.pillarTitle}>Bespoke Architecture</h3>
+            <h3 className={styles.pillarTitle}>Clean Architecture</h3>
             <p className={styles.pillarDescription}>
-              100% hand-crafted Next.js and pure CSS. Zero bloated site builders,
-              zero fragile third-party themes, zero technical debt.
+              Hand-crafted code built with Next.js and modern CSS. No bloated site
+              builders or fragile third-party themes—just clean, reliable, and
+              maintainable software.
             </p>
           </div>
 
           <div className={styles.pillarCard}>
             <div className={styles.pillarNumber}>02</div>
-            <h3 className={styles.pillarTitle}>Compounding Equity</h3>
+            <h3 className={styles.pillarTitle}>Long-Term Value</h3>
             <p className={styles.pillarDescription}>
-              Every digital system is calibrated to compound search authority,
-              lower customer acquisition costs, and elevate pricing power.
+              Every digital asset is built to strengthen your brand reputation,
+              support organic discovery, and provide enduring value for your
+              business.
             </p>
           </div>
 
           <div className={styles.pillarCard}>
             <div className={styles.pillarNumber}>03</div>
-            <h3 className={styles.pillarTitle}>Constrained Volume</h3>
+            <h3 className={styles.pillarTitle}>Principal-Led Focus</h3>
             <p className={styles.pillarDescription}>
-              We cap client engagements at 4 per quarter to ensure obsessive
-              attention to detail and direct principal leadership on every project.
+              We focus on a limited number of collaborative engagements at a time,
+              ensuring close attention to detail, transparent communication, and
+              dedicated craftsmanship.
             </p>
           </div>
         </div>
@@ -76,7 +79,7 @@ export function StudioManifesto() {
             </svg>
           </Link>
           <Link href="/contact" className={styles.secondaryLink}>
-            Initiate Strategic Consultation
+            Discuss Your Project
           </Link>
         </div>
       </div>

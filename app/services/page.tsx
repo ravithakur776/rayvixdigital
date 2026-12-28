@@ -26,26 +26,26 @@ const PROCESS_STEPS = [
   {
     step: "01",
     phase: "Phase 1: Discovery",
-    title: "Strategic Positioning",
-    desc: "We dissect your business model, target audience, and competitive landscape to establish a defensible market advantage.",
+    title: "Strategy & Positioning",
+    desc: "We analyze your market, target audience, and business goals to define a clear, competitive digital roadmap.",
   },
   {
     step: "02",
-    phase: "Phase 2: Architecture",
-    title: "Sensory & UX Design",
-    desc: "Drafting bespoke wireframes, design token systems, editorial typography pairings, and responsive layout hierarchies.",
+    phase: "Phase 2: Design",
+    title: "Brand & Experience Design",
+    desc: "Crafting bespoke wireframes, refined typography, and intuitive user interfaces tailored to your clientele.",
   },
   {
     step: "03",
-    phase: "Phase 3: Execution",
-    title: "Performance Engineering",
-    desc: "Handcrafted Next.js frontend, database schemas, custom CMS integrations, and sub-second speed optimization.",
+    phase: "Phase 3: Development",
+    title: "Custom Engineering",
+    desc: "Clean Next.js architecture, fast page loads, responsive layouts, and seamless tool integrations.",
   },
   {
     step: "04",
-    phase: "Phase 4: Momentum",
-    title: "Launch & Automation",
-    desc: "Zero-downtime deployment, SEO indexation, automated lead triage workflows, and compounding growth campaigns.",
+    phase: "Phase 4: Launch",
+    title: "Deployment & Visibility",
+    desc: "Carefully tested launch, search engine indexing, enquiry workflows, and ongoing optimization.",
   },
 ];
 
@@ -60,19 +60,19 @@ export default function ServicesPage() {
           <div className={styles.headerContent}>
             <span className={styles.pageLabel}>Our Capabilities</span>
             <h1 className={styles.pageTitle}>
-              Holistic Digital Solutions Architected for Exponential Scale.
+              Full-Spectrum Digital Services Designed to Grow Your Business.
             </h1>
             <p className={styles.pageLead}>
-              We partner with visionary enterprises to build custom web applications,
-              distinctive brand identities, and autonomous digital systems that turn
-              market attention into defensible commercial revenue.
+              We partner with growing businesses to build fast, custom websites,
+              distinctive brand identities, and reliable digital systems that attract
+              customers, build trust, and drive consistent enquiries.
             </p>
             <div className={styles.headerActions}>
               <Button href="/contact" variant="primary" size="lg">
                 Request a Consultation
               </Button>
               <Button href="#catalog" variant="outline" size="lg">
-                Browse All Disciplines
+                Browse All Services
               </Button>
             </div>
           </div>
@@ -146,7 +146,7 @@ export default function ServicesPage() {
                         </svg>
                       }
                     >
-                      Deep Dive & Deliverables
+                      View Details & Deliverables
                     </Button>
                   </div>
                 </div>
@@ -168,7 +168,7 @@ export default function ServicesPage() {
                     size="sm"
                     fullWidth
                   >
-                    Inquire for {service.title}
+                    Inquire About {service.title}
                   </Button>
                 </div>
               </article>

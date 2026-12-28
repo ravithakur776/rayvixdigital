@@ -43,9 +43,9 @@ export default function NotFound() {
 
           <Link href="/portfolio" className={styles.pathwayCard}>
             <span className={styles.pathwayNumber}>03</span>
-            <span className={styles.pathwayTitle}>Case Studies</span>
+            <span className={styles.pathwayTitle}>Studio Projects</span>
             <span className={styles.pathwayDesc}>
-              Review our 4 flagship client transformation records.
+              Explore our flagship studio concept prototypes.
             </span>
           </Link>
 
@@ -53,7 +53,7 @@ export default function NotFound() {
             <span className={styles.pathwayNumber}>04</span>
             <span className={styles.pathwayTitle}>Consultation</span>
             <span className={styles.pathwayDesc}>
-              Initiate direct senior review with our principals.
+              Request a direct consultation with our principals.
             </span>
           </Link>
         </div>

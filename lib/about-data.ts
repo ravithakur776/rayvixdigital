@@ -119,9 +119,9 @@ export const STUDIO_METRICS: StudioMetric[] = [
     detail: "Relentless focus on sub-second paint times, layout stability, and zero runtime bloat."
   },
   {
-    value: "4",
-    label: "Max Client Engagements / Quarter",
-    detail: "We deliberately constrain studio capacity to maintain focused senior-level dedication."
+    value: "Dedicated",
+    label: "Principal-Led Focus",
+    detail: "Focused collaboration, clear communication, and careful attention to every engagement."
   },
   {
     value: "0%",

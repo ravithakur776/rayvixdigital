@@ -18,7 +18,7 @@
 
 /* Scrolled elevation */
 .headerScrolled {
-  background-color: rgba(250, 247, 242, 0.96);
+  background-color: var(--color-ivory);
   border-bottom-color: rgba(200, 173, 141, 0.35);
   box-shadow: 0 4px 20px rgba(74, 14, 23, 0.05);
 }
@@ -27,12 +27,12 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 80px;
+  height: var(--header-height, 80px);
   transition: height var(--duration-normal) var(--ease-out);
 }
 
 .headerScrolled .inner {
-  height: 68px;
+  height: var(--header-height-scrolled, 68px);
 }
 
 /* Desktop Nav */

@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Terms of Service | Rayvix Digital",
+  title: "Terms of Service",
   description: "Terms of service, milestone engagement framework, and intellectual property transfer principles at Rayvix Digital.",
   robots: {
     index: true,

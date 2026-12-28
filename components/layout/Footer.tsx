@@ -62,7 +62,7 @@ export function Footer() {
 
             <div className={styles.statusIndicator}>
               <span className={styles.statusDot} aria-hidden="true" />
-              <span>Accepting select client partnerships for Q4</span>
+              <span>Independent Digital Studio</span>
             </div>
           </div>
 

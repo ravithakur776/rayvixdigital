@@ -115,6 +115,10 @@
   /* ──────────────────────────────────────────────────
      LAYOUT
      ────────────────────────────────────────────────── */
+  --header-height: 80px;
+  --header-height-scrolled: 68px;
+  --header-total-height-scrolled: 69px; /* includes 1px bottom border */
+
   --container-sm: 640px;
   --container-md: 768px;
   --container-lg: 1024px;

@@ -398,7 +398,7 @@ ${formData.message}
     <div className={styles.formContainer}>
       <div className={styles.formHeader}>
         <span className={styles.formEyebrow}>Direct Studio Intake</span>
-        <h2 className={styles.formTitle}>Initiate Strategic Consultation</h2>
+        <h2 className={styles.formTitle}>Request a Consultation</h2>
         <p className={styles.formSubtitle}>
           Complete the brief below. Senior studio principals review and respond within
           24 business hours.

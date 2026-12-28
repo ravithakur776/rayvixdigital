@@ -7,40 +7,40 @@ const PILLARS = [
   {
     number: "01",
     tag: "Craftsmanship",
-    title: "Bespoke Digital Design & Performance Engineering",
+    title: "Custom Website Design & Clean Engineering",
     description:
-      "No generic templates or cookie-cutter builders. We architect tailored, responsive web applications built with Next.js and pure CSS precision, delivering sub-second load times and fluid micro-interactions that captivate high-intent clientele.",
+      "No generic templates or fragile page builders. We design and build fast, reliable websites tailored to your business, giving visitors a seamless experience that builds confidence from the first click.",
     chips: [
-      "Custom Architecture",
-      "Sub-Second Load",
-      "Editorial Motion",
-      "Zero Bloat",
+      "Custom Code",
+      "Fast Page Speeds",
+      "Mobile Fluidity",
+      "Clean Architecture",
     ],
   },
   {
     number: "02",
     tag: "Leverage",
-    title: "Intelligent Systems & AI Automation",
+    title: "Practical Automation & Smarter Workflows",
     description:
-      "Modern growth demands operational velocity. We engineer automated client acquisition funnels, intelligent CRM sync, AI-driven content pipelines, and dynamic lead routing that turn your website into an autonomous growth engine.",
+      "Save time and capture opportunities effortlessly. We connect your website directly to your email, CRM, and scheduling tools so enquiries are answered promptly and customer interactions run smoothly.",
     chips: [
-      "AI Workflows",
-      "Lead Routing Pipelines",
-      "Automated CRM Sync",
-      "Operational Scale",
+      "Enquiry Routing",
+      "Smart Notifications",
+      "Workflow Automation",
+      "CRM Integration",
     ],
   },
   {
     number: "03",
     tag: "Outcomes",
-    title: "Authority Branding & Measurable Market Impact",
+    title: "Distinctive Branding & Local Search Visibility",
     description:
-      "Visual identity that commands respect in your industry. From luxury typography to dominant local & technical search positioning, we position your business to command premium pricing and establish defensible market leadership.",
+      "Stand out in your market with a refined visual identity and search-optimized structure. We help prospective clients easily discover your business online and immediately recognize your professionalism.",
     chips: [
-      "Category Leadership",
-      "High-Converting Funnels",
-      "Technical SEO",
-      "Authority Branding",
+      "Visual Identity",
+      "Local SEO Foundations",
+      "Clear Messaging",
+      "Brand Distinction",
     ],
   },
 ];
@@ -53,12 +53,12 @@ export function StudioPillars() {
         <div className={styles.headerBlock}>
           <span className={styles.sectionLabel}>The Rayvix Standard</span>
           <h2 className={styles.sectionHeading}>
-            We don’t just build websites. We engineer digital authority.
+            We don’t just build websites. We build your digital reputation.
           </h2>
           <p className={styles.sectionLead}>
             In a digital landscape crowded with generic templates, we create
-            bespoke platforms that elevate your brand, automate workflows, and drive
-            unrivaled commercial performance.
+            bespoke platforms that elevate your brand, simplify your workflows, and help
+            you attract the right clients.
           </p>
         </div>
 
@@ -104,21 +104,21 @@ export function StudioPillars() {
             <p className={styles.quoteText}>
               Every digital asset we produce is crafted to function cohesively across
               smartphones, tablets, and wide-format desktop displays. We eliminate friction,
-              clarify your value, and compel prospective clients to take decisive action.
+              clarify your value, and make it easy for prospective clients to get in touch.
             </p>
 
             <ul className={styles.showcaseList}>
               <li className={styles.checkItem}>
                 <span className={styles.checkIcon}>✓</span>
-                <span>Optimized for Local SEO & Google Maps Dominance</span>
+                <span>Optimized for Local Search & Google Business Visibility</span>
               </li>
               <li className={styles.checkItem}>
                 <span className={styles.checkIcon}>✓</span>
-                <span>Seamless High-Ticket Inquiry & Booking Systems</span>
+                <span>Seamless Inquiry & Direct Contact Pathways</span>
               </li>
               <li className={styles.checkItem}>
                 <span className={styles.checkIcon}>✓</span>
-                <span>Full Cross-Platform & Device Fluidity</span>
+                <span>Fluid, Fast Performance on Every Screen Size</span>
               </li>
             </ul>
 

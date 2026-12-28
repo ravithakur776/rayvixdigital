@@ -25,12 +25,12 @@ export async function generateMetadata({
 
   if (!article) {
     return {
-      title: "Article Not Found | Rayvix Digital Journal"
+      title: "Article Not Found — Studio Journal"
     };
   }
 
   return {
-    title: `${article.title} | Rayvix Digital Journal`,
+    title: `${article.title} — Studio Journal`,
     description: article.excerpt,
     keywords: article.tags,
     openGraph: {
@@ -225,6 +225,89 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
                 </p>
               </div>
             </aside>
+
+            {/* Studio Consultation Callout */}
+            <div
+              style={{
+                marginTop: "var(--space-10)",
+                padding: "var(--space-8)",
+                backgroundColor: "var(--color-ivory)",
+                border: "1px solid var(--color-border)",
+                borderRadius: "var(--radius-xl)",
+                display: "flex",
+                flexDirection: "column",
+                gap: "var(--space-4)",
+              }}
+            >
+              <div>
+                <span
+                  style={{
+                    fontSize: "var(--text-xs)",
+                    textTransform: "uppercase",
+                    letterSpacing: "var(--tracking-widest)",
+                    color: "var(--color-champagne-dark)",
+                    fontWeight: 700,
+                    display: "block",
+                    marginBottom: "var(--space-2)",
+                  }}
+                >
+                  Studio Perspective
+                </span>
+                <h3
+                  style={{
+                    fontFamily: "var(--font-heading)",
+                    fontSize: "var(--text-xl)",
+                    color: "var(--color-burgundy)",
+                    marginBottom: "var(--space-2)",
+                  }}
+                >
+                  Putting these principles into practice for your business.
+                </h3>
+                <p
+                  style={{
+                    fontSize: "var(--text-sm)",
+                    color: "var(--color-warm-gray)",
+                    lineHeight: "var(--leading-relaxed)",
+                    margin: 0,
+                  }}
+                >
+                  We help growing brands design, engineer, and scale enduring digital systems. Schedule a direct consultation with our principal team.
+                </p>
+              </div>
+              <div>
+                <Link
+                  href="/contact"
+                  style={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: "var(--space-2)",
+                    backgroundColor: "var(--color-burgundy)",
+                    color: "var(--color-ivory)",
+                    padding: "var(--space-3) var(--space-5)",
+                    borderRadius: "var(--radius-md)",
+                    fontSize: "var(--text-sm)",
+                    fontWeight: 600,
+                    textDecoration: "none",
+                  }}
+                >
+                  Request a Consultation
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <line x1="5" y1="12" x2="19" y2="12" />
+                    <polyline points="12 5 19 12 12 19" />
+                  </svg>
+                </Link>
+              </div>
+            </div>
           </div>
         </div>
       </main>

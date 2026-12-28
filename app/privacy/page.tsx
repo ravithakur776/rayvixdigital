@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy | Rayvix Digital",
+  title: "Privacy Policy",
   description: "Privacy practices, data protection principles, and client confidentiality standards at Rayvix Digital.",
   robots: {
     index: true,

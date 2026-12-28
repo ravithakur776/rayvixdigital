@@ -10,40 +10,25 @@ export function Hero() {
         {/* Prestige Pill Badge */}
         <div className={styles.badge}>
           <span className={styles.badgeStar} aria-hidden="true">✦</span>
-          <span>Strategy • Design • Content • Growth</span>
+          <span>WEBSITES · BRANDING · DIGITAL GROWTH</span>
           <span className={styles.badgeStar} aria-hidden="true">✦</span>
         </div>
 
         {/* Primary Headline */}
         <h1 className={styles.title}>
-          Elevated Growth <span className={styles.accent}>Experiences</span> for Visionary Brands.
+          Bespoke Websites and <span className={styles.accent}>Brand Identities</span> for Growing Businesses.
         </h1>
 
         {/* Studio Subheading */}
         <p className={styles.description}>
-          We architect high-performance websites, distinctive brand identities, and
-          intelligent digital systems engineered to convert attention into exponential market authority.
+          We create distinctive websites, memorable brand identities, and smarter digital systems that help businesses build trust, reach more customers, and generate enquiries.
         </p>
 
         {/* Action Buttons */}
         <div className={styles.actions}>
           <Button
-            href="/services"
-            variant="primary"
-            size="lg"
-            icon={
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <line x1="5" y1="12" x2="19" y2="12" />
-                <polyline points="12 5 19 12 12 19" />
-              </svg>
-            }
-          >
-            Explore Capabilities
-          </Button>
-
-          <Button
             href="/contact"
-            variant="outline"
+            variant="primary"
             size="lg"
             icon={
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -55,6 +40,20 @@ export function Hero() {
             }
           >
             Request a Consultation
+          </Button>
+
+          <Button
+            href="/portfolio"
+            variant="outline"
+            size="lg"
+            icon={
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" />
+              </svg>
+            }
+          >
+            Explore Our Work
           </Button>
         </div>
 
@@ -84,33 +83,46 @@ export function Hero() {
           </div>
         </div>
 
-        {/* Trust & Impact Metrics Bar */}
-        <div className={styles.metricsBar}>
+        {/* Trust & Core Principles Section */}
+        <div className={styles.metricsBar} aria-label="Core Studio Principles">
+          <h2 className="visually-hidden">Core Studio Principles</h2>
           <div className={styles.metricsGrid}>
             <div className={styles.metricItem}>
-              <span className={styles.metricValue}>Bespoke</span>
-              <span className={styles.metricLabel}>Handcrafted Code & Zero Templates</span>
+              <span className={styles.metricIndex} aria-hidden="true">01</span>
+              <h3 className={styles.metricTitle}>Custom-Built Digital Experiences</h3>
+              <p className={styles.metricDescription}>
+                Tailored interfaces designed around your business goals, brand identity, and audience needs.
+              </p>
             </div>
 
             <div className={styles.metricItem}>
-              <span className={styles.metricValue}>Next.js 16</span>
-              <span className={styles.metricLabel}>Modern Edge & Static Architecture</span>
+              <span className={styles.metricIndex} aria-hidden="true">02</span>
+              <h3 className={styles.metricTitle}>Modern, Maintainable Technology</h3>
+              <p className={styles.metricDescription}>
+                Built on reliable, clean web standards that your team can confidently grow and maintain over time.
+              </p>
             </div>
 
             <div className={styles.metricItem}>
-              <span className={styles.metricValue}>Sub-Second</span>
-              <span className={styles.metricLabel}>Target Paint Times & Clean CSS</span>
+              <span className={styles.metricIndex} aria-hidden="true">03</span>
+              <h3 className={styles.metricTitle}>Performance-Focused Development</h3>
+              <p className={styles.metricDescription}>
+                Fast, responsive pages engineered for smooth user experience, search visibility, and higher engagement.
+              </p>
             </div>
 
             <div className={styles.metricItem}>
-              <span className={styles.metricValue}>100% IP</span>
-              <span className={styles.metricLabel}>Complete Client Code Ownership</span>
+              <span className={styles.metricIndex} aria-hidden="true">04</span>
+              <h3 className={styles.metricTitle}>Clear Project Ownership Terms</h3>
+              <p className={styles.metricDescription}>
+                Transparent deliverables, structured handoffs, and agreed intellectual property transfer upon completion.
+              </p>
             </div>
           </div>
 
           <div className={styles.locationBar}>
-            <span className={styles.locationPin} aria-hidden="true">📍</span>
-            <span>Regional Base: Mathura–Vrindavan • Serving Ambitious Brands Remotely Worldwide</span>
+            <span className={styles.locationDot} aria-hidden="true" />
+            <span>Based in Mathura–Vrindavan • Serving clients remotely worldwide</span>
           </div>
         </div>
       </div>

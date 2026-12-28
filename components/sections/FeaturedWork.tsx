@@ -11,9 +11,9 @@ export function FeaturedWork() {
       <div className="container">
         {/* Section Header */}
         <div className={styles.headerBlock}>
-          <span className={styles.sectionLabel}>Selected Architectural Work</span>
+          <span className={styles.sectionLabel}>CONCEPT DEMONSTRATIONS</span>
           <h2 className={styles.sectionHeading}>
-            Architectural Systems & Design Demonstrations.
+            Featured Studio Projects
           </h2>
           <p className={styles.sectionLead}>
             Explore our flagship digital platforms, headless architectures, and
@@ -142,7 +142,7 @@ export function FeaturedWork() {
               </svg>
             }
           >
-            Explore All Case Studies & Results
+            View All Concept Projects
           </Button>
         </div>
       </div>

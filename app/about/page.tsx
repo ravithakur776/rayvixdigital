@@ -12,7 +12,7 @@ import {
 import styles from "./about.module.css";
 
 export const metadata: Metadata = {
-  title: "About Our Studio | Rayvix Digital — Philosophy, Craftsmanship & Systems Architecture",
+  title: "About Our Studio — Philosophy, Craftsmanship & Systems Architecture",
   description:
     "Rayvix Digital is an elite creative, web development, marketing, and digital systems studio. Grounded in regional heritage and engineered for global enterprise leverage.",
   keywords: [
@@ -191,7 +191,7 @@ export default function AboutPage() {
                   </li>
                   <li className={styles.comparisonItem}>
                     <span className={styles.checkIcon} aria-hidden="true">✓</span>
-                    <span>Zero plugin dependencies, zero security vulnerabilities</span>
+                    <span>Lean dependencies and clean, audited architecture</span>
                   </li>
                   <li className={styles.comparisonItem}>
                     <span className={styles.checkIcon} aria-hidden="true">✓</span>
@@ -411,7 +411,7 @@ export default function AboutPage() {
               <h3 className={styles.compactCardTitle}>Architectural Longevity</h3>
               <p className={styles.compactCardText}>
                 Every platform is engineered using modern standards (Next.js 16,
-                TypeScript, CSS Modules) to ensure zero architectural degradation over time.
+                TypeScript, CSS Modules) to ensure sustained maintainability and performance over time.
               </p>
             </div>
           </div>
@@ -427,7 +427,7 @@ export default function AboutPage() {
             <div className={styles.ctaContent}>
               <div className={styles.ctaBadge}>
                 <span className={styles.badgeDot} aria-hidden="true" />
-                <span>Next Engagements: Q2 / Q3</span>
+                <span>Principal-Led Engagements</span>
               </div>
 
               <h2 className={styles.ctaTitle}>
@@ -435,14 +435,14 @@ export default function AboutPage() {
               </h2>
 
               <p className={styles.ctaLead}>
-                We accept a strictly limited number of client engagements each
-                quarter to ensure obsessive execution. Schedule a direct strategic
-                consultation with our studio principals.
+                We accept a strictly limited number of client engagements at any one time
+                to ensure focused execution. Schedule a direct consultation with our
+                studio principals.
               </p>
 
               <div className={styles.ctaActions}>
                 <Link href="/contact" className={styles.ctaPrimaryLink}>
-                  Initiate Strategic Consultation
+                  Request a Consultation
                   <svg
                     width="16"
                     height="16"
@@ -460,7 +460,7 @@ export default function AboutPage() {
                   </svg>
                 </Link>
                 <Link href="/portfolio" className={styles.ctaSecondaryLink}>
-                  Explore Flagship Case Studies
+                  Explore Studio Projects
                 </Link>
               </div>
             </div>

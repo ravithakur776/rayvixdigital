@@ -12,11 +12,11 @@ export function ServicesGrid() {
         <div className={styles.headerBlock}>
           <span className={styles.sectionLabel}>Capabilities & Disciplines</span>
           <h2 className={styles.sectionHeading}>
-            End-to-End Digital Mastery. Zero Compromises.
+            End-to-End Digital Capabilities. Built Without Compromise.
           </h2>
           <p className={styles.sectionLead}>
-            We combine strategic vision, creative artistry, and robust engineering
-            to deliver bespoke digital platforms and automated systems that accelerate market growth.
+            We combine strategic vision, creative direction, and custom engineering
+            to deliver websites, brand identities, and automated systems that help businesses grow.
           </p>
         </div>
 

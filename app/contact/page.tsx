@@ -11,9 +11,9 @@ import {
 import styles from "./contact.module.css";
 
 export const metadata: Metadata = {
-  title: "Initiate Strategic Consultation | Rayvix Digital — Direct Studio Intake",
+  title: "Request a Consultation — Direct Studio Intake",
   description:
-    "Direct senior architectural review for businesses requiring bespoke Next.js web systems, editorial brand identity, and high-intent organic search authority.",
+    "Direct consultation with our studio principals for businesses seeking bespoke websites, distinctive brand identities, and smarter digital systems.",
   keywords: [
     "Contact Rayvix Digital",
     "Digital Studio Consultation",
@@ -23,9 +23,9 @@ export const metadata: Metadata = {
     "Direct Senior Engineering Review"
   ],
   openGraph: {
-    title: "Initiate Strategic Consultation | Rayvix Digital — Direct Studio Intake",
+    title: "Request a Consultation — Direct Studio Intake",
     description:
-      "Direct senior architectural review for businesses requiring bespoke Next.js web systems, editorial brand identity, and high-intent organic search authority.",
+      "Direct consultation with our studio principals for businesses seeking bespoke websites, distinctive brand identities, and smarter digital systems.",
     url: "https://rayvixdigital.com/contact",
     siteName: "Rayvix Digital",
     locale: "en_US",
@@ -40,9 +40,9 @@ export default function ContactPage() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "ContactPage",
-    name: "Initiate Strategic Consultation with Rayvix Digital",
+    name: "Request a Consultation with Rayvix Digital",
     description:
-      "Direct senior architectural review for businesses requiring bespoke Next.js web systems, editorial brand identity, and high-intent organic search authority.",
+      "Direct consultation with our studio principals for businesses seeking bespoke websites, distinctive brand identities, and smarter digital systems.",
     url: "https://rayvixdigital.com/contact",
     publisher: {
       "@type": "Organization",
@@ -79,7 +79,7 @@ export default function ContactPage() {
               /
             </span>
             <span className={styles.breadcrumbCurrent} aria-current="page">
-              Strategic Consultation
+              Consultation
             </span>
           </nav>
 
@@ -90,14 +90,13 @@ export default function ContactPage() {
             </div>
 
             <h1 className={styles.heroTitle}>
-              Initiate An Executive{" "}
+              Request a{" "}
               <span className={styles.heroHighlight}>Consultation.</span>
             </h1>
 
             <p className={styles.heroLead}>
-              Direct senior architectural review for businesses requiring
-              high-performance web systems, defensible brand authority, and
-              compounding commercial leverage.
+              Direct consultation with our studio principals for businesses seeking
+              bespoke websites, distinctive brand identities, and smarter digital systems.
             </p>
 
             <div className={styles.slaStrip}>

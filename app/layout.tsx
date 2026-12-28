@@ -54,7 +54,7 @@ export default function RootLayout({
     >
       <body>
         {/* Skip to main content — accessibility */}
-        <a href="#main-content" className="visually-hidden">
+        <a href="#main-content" className="skip-link">
           Skip to main content
         </a>
 
@@ -62,7 +62,9 @@ export default function RootLayout({
         <Header />
 
         {/* Main Content Area */}
-        <main id="main-content">{children}</main>
+        <main id="main-content" tabIndex={-1}>
+          {children}
+        </main>
 
         {/* Global Editorial Footer */}
         <Footer />

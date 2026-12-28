@@ -5,7 +5,7 @@ import { PortfolioFilter } from "@/components/sections/PortfolioFilter";
 import styles from "./portfolio.module.css";
 
 export const metadata: Metadata = {
-  title: "Studio Concept Architecture & Systems Demonstrations | Rayvix Digital",
+  title: "Studio Concept Architecture & Systems Demonstrations",
   description:
     "Explore studio concept prototypes and architectural demonstrations from Rayvix Digital spanning bespoke Next.js systems, healthcare search architecture, luxury e-commerce, and client portal engineering.",
   openGraph: {
