@@ -220,7 +220,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
               </svg>
             }
           >
-            Request a Consultation
+            Get My Free Check
           </Button>
         </div>
       </div>

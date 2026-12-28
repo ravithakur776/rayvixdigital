@@ -97,3 +97,17 @@
 .sizeLg .brandName {
   font-size: 1.75rem;
 }
+
+/* Dark-minimal homepage typography lockup */
+:global(html:has([data-theme="dark-minimal"])) .brandName {
+  font-family: var(--dm-font-display);
+  font-weight: var(--font-bold);
+  letter-spacing: 0.08em;
+  color: var(--dm-text-primary);
+}
+
+:global(html:has([data-theme="dark-minimal"])) .brandTag {
+  color: var(--dm-gold);
+  letter-spacing: 0.24em;
+  opacity: 1;
+}

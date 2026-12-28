@@ -5,20 +5,21 @@ import { Button } from "@/components/ui/Button";
 import styles from "./services.module.css";
 
 export const metadata: Metadata = {
-  title: "Capabilities & Services",
+  title: "Websites, Google Profiles, Ads & Design Services — Mathura, Agra & Noida",
   description:
-    "Explore Rayvix Digital's 9 core disciplines spanning bespoke web development, creative direction, brand identity, digital marketing, AI automation, and cloud systems.",
+    "Practical websites, Google Business setup, branding, reels, local ads and WhatsApp follow-up for clinics, coaching institutes and shops in Mathura, Agra and Noida.",
   openGraph: {
-    title: "Capabilities & Services | Rayvix Digital",
+    title: "Websites, Google Profiles, Ads & Design Services | Rayvix Digital",
     description:
-      "Explore Rayvix Digital's 9 core disciplines spanning bespoke web development, creative direction, brand identity, digital marketing, AI automation, and cloud systems.",
+      "Practical websites, Google Business setup, branding, reels, local ads and WhatsApp follow-up for businesses in Mathura, Agra and Noida.",
     url: "https://rayvixdigital.com/services",
     siteName: "Rayvix Digital",
-    locale: "en_US",
+    locale: "en_IN",
     type: "website",
+    images: [{ url: "https://rayvixdigital.com/opengraph-image", width: 1200, height: 630, alt: "Rayvix Digital" }],
   },
   alternates: {
-    canonical: "/services",
+    canonical: "https://rayvixdigital.com/services",
   },
 };
 
@@ -69,7 +70,7 @@ export default function ServicesPage() {
             </p>
             <div className={styles.headerActions}>
               <Button href="/contact" variant="primary" size="lg">
-                Request a Consultation
+                Get My Free Check
               </Button>
               <Button href="#catalog" variant="outline" size="lg">
                 Browse All Services

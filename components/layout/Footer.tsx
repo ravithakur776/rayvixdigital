@@ -2,6 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { SITE_CONFIG, NAV_LINKS, SERVICE_CATEGORIES, SOCIAL_LINKS } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 import { Logo } from "@/components/ui/Logo";
@@ -9,6 +10,8 @@ import { Button } from "@/components/ui/Button";
 import styles from "./Footer.module.css";
 
 export function Footer() {
+  const pathname = usePathname();
+  const isHome = pathname === "/";
   const currentYear = 2026;
 
   const scrollToTop = () => {
@@ -21,31 +24,33 @@ export function Footer() {
   return (
     <footer className={styles.footer}>
       {/* ──────────────────────────────────────────────────
-          TOP CTA SECTION
+          TOP CTA SECTION (hidden on / where Section 9 handles Final CTA)
           ────────────────────────────────────────────────── */}
-      <section className={styles.ctaSection} aria-label="Studio Call to Action">
-        <div className="container">
-          <div className={styles.ctaCard}>
-            <span className={styles.ctaLabel}>Next-Level Partnership</span>
-            <h2 className={styles.ctaHeading}>
-              Ready to elevate your digital presence?
-            </h2>
-            <p className={styles.ctaText}>
-              We partner with ambitious founders, established brands, and innovators
-              to architect web platforms, brand identities, and automated systems
-              that outperform the market.
-            </p>
-            <div className={styles.ctaButtons}>
-              <Button href="/contact" variant="secondary" size="lg">
-                Request a Consultation
-              </Button>
-              <Button href="/services" variant="outlineLight" size="lg">
-                Explore Capabilities
-              </Button>
+      {!isHome && (
+        <section className={styles.ctaSection} aria-label="Studio Call to Action">
+          <div className="container">
+            <div className={styles.ctaCard}>
+              <span className={styles.ctaLabel}>Next-Level Partnership</span>
+              <h2 className={styles.ctaHeading}>
+                Ready to elevate your digital presence?
+              </h2>
+              <p className={styles.ctaText}>
+                We partner with ambitious founders, established brands, and innovators
+                to architect web platforms, brand identities, and automated systems
+                that outperform the market.
+              </p>
+              <div className={styles.ctaButtons}>
+                <Button href="/contact" variant="secondary" size="lg">
+                  Get My Free Check
+                </Button>
+                <Button href="/services" variant="outlineLight" size="lg">
+                  Explore Capabilities
+                </Button>
+              </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* ──────────────────────────────────────────────────
           MAIN FOOTER COLUMNS
@@ -56,13 +61,14 @@ export function Footer() {
           <div className={styles.brandCol}>
             <Logo variant="dark" size="md" layout="horizontal" />
             <p className={styles.brandDescription}>
-              A bespoke creative, web development, marketing and digital systems
-              studio. Crafting brands that command attention and drive exponential growth.
+              {isHome
+                ? "Websites, Google profiles and content for clinics, coaching institutes and local businesses in Mathura, Agra and Noida."
+                : "A bespoke creative, web development, marketing and digital systems studio. Crafting brands that command attention and drive exponential growth."}
             </p>
 
             <div className={styles.statusIndicator}>
               <span className={styles.statusDot} aria-hidden="true" />
-              <span>Independent Digital Studio</span>
+              <span>{isHome ? "Based in Mathura, Uttar Pradesh" : "Independent Digital Studio"}</span>
             </div>
           </div>
 
@@ -80,9 +86,9 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Capabilities */}
+          {/* Capabilities / Services */}
           <div>
-            <h3 className={styles.colHeading}>Capabilities</h3>
+            <h3 className={styles.colHeading}>{isHome ? "Services" : "Capabilities"}</h3>
             <ul className={styles.linkList}>
               {SERVICE_CATEGORIES.slice(0, 6).map((service) => (
                 <li key={service.slug}>
@@ -101,7 +107,9 @@ export function Footer() {
           <div className={styles.connectCol}>
             <h3 className={styles.colHeading}>Connect</h3>
             <p className={styles.brandDescription}>
-              Have a project in mind or seeking strategic advice?
+              {isHome
+                ? "Send your business name on WhatsApp or email us directly."
+                : "Have a project in mind or seeking strategic advice?"}
             </p>
             <a
               href="mailto:contact.rayvix@gmail.com"

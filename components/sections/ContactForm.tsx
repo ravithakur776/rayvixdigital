@@ -386,7 +386,7 @@ ${formData.message}
               onClick={handleReset}
               className={styles.resetBtn}
             >
-              Edit Brief or Submit Additional Inquiry
+              Edit Brief or Send Another Enquiry
             </button>
           </div>
         </div>
@@ -398,7 +398,7 @@ ${formData.message}
     <div className={styles.formContainer}>
       <div className={styles.formHeader}>
         <span className={styles.formEyebrow}>Direct Studio Intake</span>
-        <h2 className={styles.formTitle}>Request a Consultation</h2>
+        <h2 className={styles.formTitle}>Full Project Brief (Email)</h2>
         <p className={styles.formSubtitle}>
           Complete the brief below. Senior studio principals review and respond within
           24 business hours.
@@ -651,7 +651,7 @@ ${formData.message}
                 id="contact-phone"
                 name="phone"
                 type="tel"
-                placeholder="+91 98765 43210"
+                placeholder="Your WhatsApp number"
                 value={formData.phone}
                 onChange={(e) =>
                   setFormData({ ...formData, phone: e.target.value })
@@ -729,7 +729,7 @@ ${formData.message}
             </>
           ) : (
             <>
-              <span>Dispatch Consultation Brief</span>
+              <span>Get My Free Check</span>
               <svg
                 width="16"
                 height="16"
@@ -785,7 +785,7 @@ export function ContactForm() {
         <div className={styles.formContainer} aria-busy="true">
           <div className={styles.formHeader}>
             <span className={styles.formEyebrow}>Direct Studio Intake</span>
-            <h2 className={styles.formTitle}>Initiate Strategic Consultation</h2>
+            <h2 className={styles.formTitle}>Full Project Brief (Email)</h2>
             <p className={styles.formSubtitle}>Loading consultation brief...</p>
           </div>
         </div>

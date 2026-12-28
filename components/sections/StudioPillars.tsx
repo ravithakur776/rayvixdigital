@@ -1,5 +1,4 @@
 import React from "react";
-import Image from "next/image";
 import { Button } from "@/components/ui/Button";
 import styles from "./StudioPillars.module.css";
 
@@ -47,53 +46,90 @@ const PILLARS = [
 
 export function StudioPillars() {
   return (
-    <section className={styles.pillarsSection} aria-label="Why Rayvix Digital — The Studio Standard">
+    <section
+      className={styles.pillarsSection}
+      aria-label="Why Rayvix Digital — The Studio Standard"
+    >
       <div className="container">
-        {/* Section Header */}
-        <div className={styles.headerBlock}>
-          <span className={styles.sectionLabel}>The Rayvix Standard</span>
-          <h2 className={styles.sectionHeading}>
-            We don’t just build websites. We build your digital reputation.
-          </h2>
+        {/* Asymmetric Section Header */}
+        <div className={styles.headerGrid} data-reveal="">
+          <div>
+            <span className={styles.sectionLabel}>The Rayvix Standard</span>
+            <h2 className={styles.sectionHeading}>
+              We don’t just build websites. We build your digital reputation.
+            </h2>
+          </div>
           <p className={styles.sectionLead}>
             In a digital landscape crowded with generic templates, we create
-            bespoke platforms that elevate your brand, simplify your workflows, and help
-            you attract the right clients.
+            bespoke platforms that elevate your brand, simplify your workflows,
+            and help you attract the right clients.
           </p>
         </div>
 
-        {/* 3 Pillars Grid */}
-        <div className={styles.pillarsGrid}>
+        {/* 3 Pillars Editorial Rows (Hairline Dividers, No Box Cards) */}
+        <div className={styles.pillarsList}>
           {PILLARS.map((pillar) => (
-            <article key={pillar.number} className={styles.pillarCard}>
-              <div className={styles.pillarCardTop}>
-                <span className={styles.pillarNumber}>{pillar.number}</span>
+            <article
+              key={pillar.number}
+              className={styles.pillarRow}
+              data-reveal=""
+            >
+              <span className={styles.pillarNumber}>{pillar.number}</span>
+
+              <div className={styles.pillarHeadingCol}>
                 <span className={styles.pillarTag}>{pillar.tag}</span>
+                <h3 className={styles.pillarTitle}>{pillar.title}</h3>
               </div>
-              <h3 className={styles.pillarTitle}>{pillar.title}</h3>
-              <p className={styles.pillarDesc}>{pillar.description}</p>
-              <div className={styles.featureChips}>
-                {pillar.chips.map((chip) => (
-                  <span key={chip} className={styles.featureChip}>
-                    {chip}
-                  </span>
-                ))}
+
+              <div className={styles.pillarBodyCol}>
+                <p className={styles.pillarDesc}>{pillar.description}</p>
+                <p className={styles.featureLine}>
+                  {pillar.chips.join("  ·  ")}
+                </p>
               </div>
             </article>
           ))}
         </div>
 
-        {/* Device Showcase Feature Block */}
-        <div className={styles.showcaseFeature}>
-          <div className={styles.showcaseVisualWrap}>
-            <Image
-              src="/images/showcase-devices.webp"
-              alt="Rayvix Digital — Multi-Device Showcase & Strategic Presence"
-              width={1000}
-              height={1000}
-              className={styles.showcaseVisual}
-              sizes="(max-width: 900px) 100vw, 550px"
-            />
+        {/* Device Showcase Feature Block — Real Screenshot Placeholder */}
+        <div className={styles.showcaseFeature} data-reveal="">
+          <div
+            className={styles.devicePlaceholder}
+            role="img"
+            aria-label="Multi-device screenshot placeholder — replace with real desktop and mobile screenshots"
+          >
+            <div className={styles.desktopFrame} aria-hidden="true">
+              <div className={styles.frameChrome}>
+                <span className={styles.chromeDots}>
+                  <span />
+                  <span />
+                  <span />
+                </span>
+                <span className={styles.chromeLabel}>DESKTOP / 1440px</span>
+              </div>
+              <div className={styles.desktopBody}>
+                <div className={styles.skeletonEyebrow} />
+                <div className={styles.skeletonTitle} />
+                <div className={styles.skeletonTitleShort} />
+                <div className={styles.skeletonBlocks}>
+                  <span />
+                  <span />
+                </div>
+                <span className={styles.placeholderTag}>
+                  Screenshot Placeholder — Desktop View
+                </span>
+              </div>
+            </div>
+
+            <div className={styles.mobileFrame} aria-hidden="true">
+              <div className={styles.mobileNotch} />
+              <div className={styles.mobileBody}>
+                <div className={styles.skeletonEyebrow} />
+                <div className={styles.skeletonTitle} />
+                <div className={styles.skeletonBlockSingle} />
+                <span className={styles.placeholderTagSm}>Mobile 390px</span>
+              </div>
+            </div>
           </div>
 
           <div className={styles.showcaseContent}>
@@ -102,33 +138,51 @@ export function StudioPillars() {
               Your brand deserves a bigger stage.
             </h3>
             <p className={styles.quoteText}>
-              Every digital asset we produce is crafted to function cohesively across
-              smartphones, tablets, and wide-format desktop displays. We eliminate friction,
-              clarify your value, and make it easy for prospective clients to get in touch.
+              Every digital asset we produce is crafted to function cohesively
+              across smartphones, tablets, and wide-format desktop displays. We
+              eliminate friction, clarify your value, and make it easy for
+              prospective clients to get in touch.
             </p>
 
             <ul className={styles.showcaseList}>
               <li className={styles.checkItem}>
-                <span className={styles.checkIcon}>✓</span>
-                <span>Optimized for Local Search & Google Business Visibility</span>
+                <span className={styles.checkMark} aria-hidden="true">
+                  —
+                </span>
+                <span>
+                  Optimized for Local Search & Google Business Visibility
+                </span>
               </li>
               <li className={styles.checkItem}>
-                <span className={styles.checkIcon}>✓</span>
+                <span className={styles.checkMark} aria-hidden="true">
+                  —
+                </span>
                 <span>Seamless Inquiry & Direct Contact Pathways</span>
               </li>
               <li className={styles.checkItem}>
-                <span className={styles.checkIcon}>✓</span>
+                <span className={styles.checkMark} aria-hidden="true">
+                  —
+                </span>
                 <span>Fluid, Fast Performance on Every Screen Size</span>
               </li>
             </ul>
 
-            <div>
+            <div className={styles.showcaseAction}>
               <Button
                 href="/services"
-                variant="primary"
+                variant="outline"
                 size="md"
                 icon={
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
                     <line x1="5" y1="12" x2="19" y2="12" />
                     <polyline points="12 5 19 12 12 19" />
                   </svg>

@@ -1,128 +1,134 @@
 import React from "react";
-import Image from "next/image";
 import { Button } from "@/components/ui/Button";
 import styles from "./Hero.module.css";
 
 export function Hero() {
   return (
-    <section className={styles.heroSection} aria-label="Introduction & Studio Overview">
+    <section
+      className={styles.heroSection}
+      aria-label="Rayvix Digital Overview"
+    >
       <div className={`container ${styles.inner}`}>
-        {/* Prestige Pill Badge */}
-        <div className={styles.badge}>
-          <span className={styles.badgeStar} aria-hidden="true">✦</span>
-          <span>WEBSITES · BRANDING · DIGITAL GROWTH</span>
-          <span className={styles.badgeStar} aria-hidden="true">✦</span>
-        </div>
+        <div className={styles.heroGrid}>
+          {/* Left Editorial Column */}
+          <div className={styles.copyCol}>
+            <p className={styles.eyebrow}>
+              <span className={styles.sectionNum} aria-hidden="true">01</span>
+              <span className={styles.eyebrowLine} aria-hidden="true" />
+              <span>WEBSITES • BRANDING • GOOGLE • ADS</span>
+            </p>
 
-        {/* Primary Headline */}
-        <h1 className={styles.title}>
-          Bespoke Websites and <span className={styles.accent}>Brand Identities</span> for Growing Businesses.
-        </h1>
+            {/* Masked word/line reveal with self-drawing gold underline */}
+            <h1 className={styles.title}>
+              <span className={styles.maskLine}>
+                <span className={styles.revealWord} style={{ animationDelay: "0ms" }}>
+                  Websites that bring
+                </span>
+              </span>{" "}
+              <span className={styles.maskLine}>
+                <span className={styles.revealWord} style={{ animationDelay: "90ms" }}>
+                  you{" "}
+                  <span className={styles.goldUnderlineWord}>
+                    <span className={styles.accent}>calls</span>
+                    <span className={styles.underlineDraw} aria-hidden="true" />
+                  </span>
+                  ,
+                </span>
+              </span>{" "}
+              <span className={styles.maskLine}>
+                <span className={styles.revealWord} style={{ animationDelay: "180ms" }}>
+                  not just compliments.
+                </span>
+              </span>
+            </h1>
 
-        {/* Studio Subheading */}
-        <p className={styles.description}>
-          We create distinctive websites, memorable brand identities, and smarter digital systems that help businesses build trust, reach more customers, and generate enquiries.
-        </p>
+            <p className={styles.description}>
+              Rayvix Digital builds websites, Google profiles and content for
+              clinics, coaching institutes and local businesses in Mathura, Agra
+              and Noida — so customers find you first, not your competitor.
+            </p>
 
-        {/* Action Buttons */}
-        <div className={styles.actions}>
-          <Button
-            href="/contact"
-            variant="primary"
-            size="lg"
-            icon={
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
-                <line x1="16" y1="2" x2="16" y2="6" />
-                <line x1="8" y1="2" x2="8" y2="6" />
-                <line x1="3" y1="10" x2="21" y2="10" />
-              </svg>
-            }
-          >
-            Request a Consultation
-          </Button>
+            <div className={styles.actions}>
+              <Button
+                href="#free-check"
+                variant="primary"
+                size="lg"
+                icon={
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <line x1="5" y1="12" x2="19" y2="12" />
+                    <polyline points="12 5 19 12 12 19" />
+                  </svg>
+                }
+              >
+                Get My Free Check
+              </Button>
 
-          <Button
-            href="/portfolio"
-            variant="outline"
-            size="lg"
-            icon={
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <line x1="5" y1="12" x2="19" y2="12" />
-                <polyline points="12 5 19 12 12 19" />
-              </svg>
-            }
-          >
-            Explore Our Work
-          </Button>
-        </div>
-
-        {/* Visual Showcase Card with Mockups */}
-        <div className={styles.showcaseWrapper}>
-          <div className={styles.showcaseCard}>
-            <Image
-              src="/images/hero-banner.webp"
-              alt="Rayvix Digital — Bespoke Workstation Mockup & Growth Architecture"
-              width={1800}
-              height={670}
-              priority
-              className={styles.showcaseImage}
-              sizes="(max-width: 1200px) 100vw, 1120px"
-            />
-
-            {/* Floating Trust Chips */}
-            <div className={`${styles.floatingChip} ${styles.chipTopRight}`}>
-              <span className={styles.chipIcon}>⚡</span>
-              <span>Sub-Second Performance & Clean Architecture</span>
+              <Button href="#work" variant="outline" size="lg">
+                See Our Work
+              </Button>
             </div>
+          </div>
 
-            <div className={`${styles.floatingChip} ${styles.chipBottomLeft}`}>
-              <span className={styles.chipIcon}>★</span>
-              <span>100% Bespoke Craftsmanship — Zero Generic Templates</span>
+          {/* Right Typographic & Placeholder Frame (No AI poster image) */}
+          <div className={styles.visualCol}>
+            <div
+              className={styles.placeholderFrame}
+              role="img"
+              aria-label="Website screenshot placeholder — replace with real client website preview"
+            >
+              <div className={styles.frameGrid} aria-hidden="true" />
+              <div className={styles.frameMonogram} aria-hidden="true">
+                RV
+              </div>
+
+              <div className={styles.frameTopBar} aria-hidden="true">
+                <span className={styles.frameIndex}>00 / HERO PREVIEW</span>
+                <span className={styles.frameDots}>
+                  <span />
+                  <span />
+                  <span />
+                </span>
+              </div>
+
+              <div className={styles.frameCenter} aria-hidden="true">
+                <span className={styles.frameRule} />
+                <span className={styles.framePlaceholderLabel}>
+                  Screenshot Placeholder
+                </span>
+                <span className={styles.framePlaceholderHint}>
+                  Replace with a real client website or Google Maps preview
+                </span>
+                <span className={styles.frameRule} />
+              </div>
+
+              <div className={styles.frameWireframe} aria-hidden="true">
+                <span className={styles.wireBarWide} />
+                <span className={styles.wireBarShort} />
+              </div>
             </div>
           </div>
         </div>
 
-        {/* Trust & Core Principles Section */}
-        <div className={styles.metricsBar} aria-label="Core Studio Principles">
-          <h2 className="visually-hidden">Core Studio Principles</h2>
-          <div className={styles.metricsGrid}>
-            <div className={styles.metricItem}>
-              <span className={styles.metricIndex} aria-hidden="true">01</span>
-              <h3 className={styles.metricTitle}>Custom-Built Digital Experiences</h3>
-              <p className={styles.metricDescription}>
-                Tailored interfaces designed around your business goals, brand identity, and audience needs.
-              </p>
-            </div>
-
-            <div className={styles.metricItem}>
-              <span className={styles.metricIndex} aria-hidden="true">02</span>
-              <h3 className={styles.metricTitle}>Modern, Maintainable Technology</h3>
-              <p className={styles.metricDescription}>
-                Built on reliable, clean web standards that your team can confidently grow and maintain over time.
-              </p>
-            </div>
-
-            <div className={styles.metricItem}>
-              <span className={styles.metricIndex} aria-hidden="true">03</span>
-              <h3 className={styles.metricTitle}>Performance-Focused Development</h3>
-              <p className={styles.metricDescription}>
-                Fast, responsive pages engineered for smooth user experience, search visibility, and higher engagement.
-              </p>
-            </div>
-
-            <div className={styles.metricItem}>
-              <span className={styles.metricIndex} aria-hidden="true">04</span>
-              <h3 className={styles.metricTitle}>Clear Project Ownership Terms</h3>
-              <p className={styles.metricDescription}>
-                Transparent deliverables, structured handoffs, and agreed intellectual property transfer upon completion.
-              </p>
-            </div>
+        {/* Simple Local Info Strip (No fake numbers or badges) */}
+        <div className={styles.metaStrip}>
+          <div className={styles.metaItem}>
+            <span className={styles.metaDot} aria-hidden="true" />
+            <span>Mathura · Agra · Noida</span>
           </div>
-
-          <div className={styles.locationBar}>
-            <span className={styles.locationDot} aria-hidden="true" />
-            <span>Based in Mathura–Vrindavan • Serving clients remotely worldwide</span>
+          <div className={styles.metaItem}>
+            <span>Direct work with the founder</span>
+          </div>
+          <div className={styles.metaItem}>
+            <span>Hindi &amp; English support</span>
           </div>
         </div>
       </div>

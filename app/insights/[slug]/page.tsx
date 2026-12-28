@@ -290,7 +290,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
                     textDecoration: "none",
                   }}
                 >
-                  Request a Consultation
+                  Get My Free Check
                   <svg
                     width="14"
                     height="14"

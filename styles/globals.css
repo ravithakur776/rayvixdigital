@@ -366,6 +366,90 @@ main[tabindex="-1"]:focus {
 }
 
 /* ──────────────────────────────────────────────────
+   DARK-MINIMAL HOMEPAGE SCOPE
+   Previewed on `/` before site-wide rollout.
+   ────────────────────────────────────────────────── */
+
+html:has([data-theme="dark-minimal"]) {
+  color-scheme: dark;
+  background-color: var(--dm-bg);
+}
+
+html:has([data-theme="dark-minimal"]) body {
+  background-color: var(--dm-bg);
+  color: var(--dm-text-body);
+}
+
+html:has([data-theme="dark-minimal"]) ::selection {
+  background-color: var(--dm-gold);
+  color: var(--dm-bg);
+}
+
+html:has([data-theme="dark-minimal"]) ::-webkit-scrollbar-track {
+  background: var(--dm-bg);
+}
+
+html:has([data-theme="dark-minimal"]) ::-webkit-scrollbar-thumb {
+  background: rgba(200, 173, 141, 0.35);
+}
+
+html:has([data-theme="dark-minimal"]) ::-webkit-scrollbar-thumb:hover {
+  background: var(--dm-gold);
+}
+
+html:has([data-theme="dark-minimal"]) .skip-link {
+  background-color: var(--dm-surface);
+  color: var(--dm-text-primary);
+  border-color: var(--dm-gold);
+  border-radius: var(--radius-sm);
+  box-shadow: none;
+}
+
+[data-theme="dark-minimal"] {
+  background-color: var(--dm-bg);
+  color: var(--dm-text-body);
+}
+
+[data-theme="dark-minimal"] h1,
+[data-theme="dark-minimal"] h2,
+[data-theme="dark-minimal"] h3,
+[data-theme="dark-minimal"] h4,
+[data-theme="dark-minimal"] h5,
+[data-theme="dark-minimal"] h6 {
+  font-family: var(--dm-font-display);
+  color: var(--dm-text-primary);
+  letter-spacing: -0.028em;
+}
+
+[data-theme="dark-minimal"] a:focus-visible,
+[data-theme="dark-minimal"] button:focus-visible {
+  outline: 2px solid var(--dm-gold);
+  outline-offset: 3px;
+}
+
+/* Subtle scroll fade/slide only — native view-timeline with static fallback */
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes dm-scroll-reveal {
+      from {
+        opacity: 0.001;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    [data-theme="dark-minimal"] [data-reveal] {
+      animation: dm-scroll-reveal auto linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 24%;
+    }
+  }
+}
+
+/* ──────────────────────────────────────────────────
    REDUCED MOTION
    ────────────────────────────────────────────────── */
 

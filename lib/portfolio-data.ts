@@ -40,6 +40,56 @@ export interface CaseStudyDetail {
   studioNote: StudioConceptNote;
 }
 
+export interface LiveProject {
+  id: string;
+  businessName: string;
+  city: string;
+  category: string;
+  whatWeDid: string;
+  resultLine: string;
+  statusLabel: string;
+  screenshotNote: string;
+  liveUrl?: string;
+  isPlaceholder?: boolean;
+}
+
+export const LIVE_PROJECTS: LiveProject[] = [
+  {
+    id: "pharmacy-website-demo",
+    businessName: "Pharmacy Website Demo",
+    city: "Live Demo",
+    category: "Website",
+    whatWeDid:
+      "Fast, mobile-friendly pharmacy website with medicine enquiries, store info and direct contact links.",
+    resultLine: "Live working build — open it below to test every screen yourself.",
+    statusLabel: "Live Demo",
+    screenshotNote: "Drop in a real screenshot of pharmacy-demo-lilac.vercel.app",
+    liveUrl: "https://pharmacy-demo-lilac.vercel.app/",
+  },
+  {
+    id: "client-slot-01",
+    businessName: "[Business Name]",
+    city: "[City — e.g. Mathura / Agra / Noida]",
+    category: "[Website / Google Profile / Ads]",
+    whatWeDid: "[One line on what we built or fixed for this business.]",
+    resultLine: "[One real, verified result — no estimates or projections.]",
+    statusLabel: "Client Slot — To Fill",
+    screenshotNote: "Replace with a real client website or Maps screenshot",
+    isPlaceholder: true,
+  },
+  {
+    id: "client-slot-02",
+    businessName: "[Business Name]",
+    city: "[City — e.g. Mathura / Agra / Noida]",
+    category: "[Website / Google Profile / Ads]",
+    whatWeDid: "[One line on what we built or fixed for this business.]",
+    resultLine: "[One real, verified result — no estimates or projections.]",
+    statusLabel: "Client Slot — To Fill",
+    screenshotNote: "Replace with a real client website or Maps screenshot",
+    isPlaceholder: true,
+  },
+];
+
 export const PORTFOLIO_DATA: CaseStudyDetail[] = [
   {
     slug: "lumina-luxury-living",
@@ -53,10 +103,10 @@ export const PORTFOLIO_DATA: CaseStudyDetail[] = [
     heroImage: "/images/case-study-stage.webp",
     metricHighlight: "Next.js 16 • Headless CMS",
     metrics: [
-      { value: "Next.js 16", label: "App Router Architecture" },
-      { value: "< 0.4s", label: "Target First Paint" },
-      { value: "Sanity CMS", label: "Headless Content Pipeline" },
-      { value: "100%", label: "Custom Code Ownership" },
+      { value: "Next.js 16", label: "App Router Build" },
+      { value: "Static", label: "Fast Pre-Built Pages (Target)" },
+      { value: "Sanity CMS", label: "Editable Content Setup" },
+      { value: "Full IP", label: "Client Code Ownership" },
     ],
     tagline: "High-Performance Web Architecture for Premium Real Estate",
     overview:

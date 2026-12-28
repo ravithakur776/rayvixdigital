@@ -1,6 +1,7 @@
 import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { QuickEnquiryForm } from "@/components/sections/QuickEnquiryForm";
 import { ContactForm } from "@/components/sections/ContactForm";
 import { Accordion } from "@/components/ui/Accordion";
 import {
@@ -11,36 +12,29 @@ import {
 import styles from "./contact.module.css";
 
 export const metadata: Metadata = {
-  title: "Request a Consultation — Direct Studio Intake",
+  title: "Get My Free Check — WhatsApp Contact for Mathura, Agra & Noida",
   description:
-    "Direct consultation with our studio principals for businesses seeking bespoke websites, distinctive brand identities, and smarter digital systems.",
-  keywords: [
-    "Contact Rayvix Digital",
-    "Digital Studio Consultation",
-    "Next.js Development Agency Contact",
-    "Luxury Web Development Intake",
-    "Hire Rayvix Digital",
-    "Direct Senior Engineering Review"
-  ],
+    "Message Rayvix Digital on WhatsApp (+91 9528395833) for a free website and Google Business check. Serving clinics, coaching institutes and local shops in Mathura, Agra and Noida.",
   openGraph: {
-    title: "Request a Consultation — Direct Studio Intake",
+    title: "Get My Free Check | Rayvix Digital",
     description:
-      "Direct consultation with our studio principals for businesses seeking bespoke websites, distinctive brand identities, and smarter digital systems.",
+      "Message Rayvix Digital on WhatsApp (+91 9528395833) for a free website and Google Business check in Mathura, Agra and Noida.",
     url: "https://rayvixdigital.com/contact",
     siteName: "Rayvix Digital",
-    locale: "en_US",
-    type: "website"
+    locale: "en_IN",
+    type: "website",
+    images: [{ url: "https://rayvixdigital.com/opengraph-image", width: 1200, height: 630, alt: "Rayvix Digital" }],
   },
   alternates: {
-    canonical: "/contact",
-  }
+    canonical: "https://rayvixdigital.com/contact",
+  },
 };
 
 export default function ContactPage() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "ContactPage",
-    name: "Request a Consultation with Rayvix Digital",
+    name: "Get My Free Check — Rayvix Digital",
     description:
       "Direct consultation with our studio principals for businesses seeking bespoke websites, distinctive brand identities, and smarter digital systems.",
     url: "https://rayvixdigital.com/contact",
@@ -90,8 +84,8 @@ export default function ContactPage() {
             </div>
 
             <h1 className={styles.heroTitle}>
-              Request a{" "}
-              <span className={styles.heroHighlight}>Consultation.</span>
+              Get My{" "}
+              <span className={styles.heroHighlight}>Free Check.</span>
             </h1>
 
             <p className={styles.heroLead}>
@@ -123,8 +117,9 @@ export default function ContactPage() {
       <section className={styles.intakeSection} aria-label="Consultation Intake and Touchpoints">
         <div className={styles.container}>
           <div className={styles.intakeGrid}>
-            {/* Left Column: Interactive Intake Form */}
+            {/* Left Column: Quick WhatsApp Form above Full Intake Form */}
             <div>
+              <QuickEnquiryForm />
               <ContactForm />
             </div>
 

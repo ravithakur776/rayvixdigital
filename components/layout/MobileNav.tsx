@@ -16,6 +16,7 @@ export interface MobileNavProps {
 
 export function MobileNav({ isOpen, onClose }: MobileNavProps) {
   const pathname = usePathname();
+  const isHomeDark = pathname === "/";
   const drawerRef = useRef<HTMLDivElement>(null);
 
   // Lock body scroll and listen for Escape key
@@ -59,7 +60,7 @@ export function MobileNav({ isOpen, onClose }: MobileNavProps) {
         aria-hidden={!isOpen}
       >
         <div className={styles.drawerHeader}>
-          <Logo size="sm" layout="horizontal" />
+          <Logo variant={isHomeDark ? "dark" : "light"} size="sm" layout="horizontal" />
           <button
             type="button"
             className={styles.closeButton}
@@ -117,7 +118,7 @@ export function MobileNav({ isOpen, onClose }: MobileNavProps) {
             fullWidth
             onClick={onClose}
           >
-            Request a Consultation
+            Get My Free Check
           </Button>
 
           <div className={styles.contactBlock}>

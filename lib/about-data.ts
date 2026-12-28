@@ -1,143 +1,87 @@
+export interface TeamMember {
+  name: string;
+  role: string;
+  initials: string;
+  summary: string;
+}
+
 export interface StudioPrinciple {
   number: string;
   title: string;
-  subtitle: string;
   description: string;
-  quote: string;
 }
 
-export interface MultidisciplinaryGuild {
-  discipline: string;
-  leadFocus: string;
-  description: string;
-  technologies: string[];
-  deliverables: string[];
-}
-
-export interface StudioMetric {
-  value: string;
-  label: string;
-  detail: string;
-}
-
-export interface StudioMilestone {
-  era: string;
-  title: string;
-  narrative: string;
-}
-
-export const STUDIO_MANIFESTO = {
-  headline: "We reject the disposable web. We build high-leverage digital assets designed to dominate, compound, and endure.",
-  subheadline:
-    "Rayvix Digital was founded on a singular conviction: ambitious enterprises do not fail from a lack of digital effort—they fail from commoditized execution.",
-  paragraphs: [
-    "Most commercial websites are built as fleeting digital brochures—fragile templates bloated with third-party plugins, disjointed brand messaging, and zero architectural integrity. When businesses scale, their digital foundation cracks under the weight of slow load times, poor search visibility, and broken conversion funnels.",
-    "Rayvix Digital operates differently. We are not a volume agency. We are an elite multidisciplinary studio combining high-aesthetic editorial design, enterprise-grade Next.js software engineering, high-intent organic search optimization, and AI-enabled operational automation.",
-    "Every line of code is handwritten. Every typographic rhythm is deliberate. Every system we deploy is calibrated to generate quantifiable commercial leverage for ambitious businesses across the globe."
-  ]
+export const FOUNDER_PROFILE = {
+  heading: "Ravi Thakur — Founder & Creative Director",
+  location: "Based in Mathura · Serving Mathura, Agra & Noida",
+  story: [
+    "I started Rayvix Digital after seeing the same problem again and again: good clinics, coaching institutes and local shops doing great work offline, while losing customers online to competitors who simply looked easier to find.",
+    "Most business owners were tired of agencies that spoke in confusing words, passed their project to strangers, or handed over accounts locked under the agency’s name.",
+    "So I built a small, honest team right here in Mathura. Today we work with businesses across Mathura, Agra and Noida — one team you can actually call on WhatsApp, plain answers in Hindi or English, and websites you fully own.",
+  ],
 };
+
+export const TEAM_MEMBERS: TeamMember[] = [
+  {
+    name: "Ravi Thakur",
+    role: "Founder & Creative Director",
+    initials: "RT",
+    summary:
+      "Leads project direction, client calls and the final quality check on every site.",
+  },
+  {
+    name: "Prakunj Sharma",
+    role: "Creative Designer",
+    initials: "PS",
+    summary:
+      "Designs clean logos, visuals and page layouts that make your business look trustworthy.",
+  },
+  {
+    name: "Shivani Sharma",
+    role: "Video & Content",
+    initials: "SS",
+    summary:
+      "Plans and edits reels, videos and straightforward posts that explain what you offer.",
+  },
+  {
+    name: "Sonia",
+    role: "Web Developer",
+    initials: "S",
+    summary:
+      "Builds fast, mobile-friendly websites with simple WhatsApp and enquiry flows.",
+  },
+  {
+    name: "Yashi Agrawal",
+    role: "Growth & Marketing",
+    initials: "YA",
+    summary:
+      "Handles Google Business updates, local ads and campaigns aimed at real phone calls.",
+  },
+];
 
 export const STUDIO_PRINCIPLES: StudioPrinciple[] = [
   {
     number: "01",
-    title: "Radical Craftsmanship",
-    subtitle: "Artistry without compromise",
+    title: "No fake followers.",
     description:
-      "Aesthetics are not superficial decoration; they are the visceral signal of quality, trust, and pricing power. We craft bespoke design systems and bespoke interfaces that make your brand unmistakable in crowded global markets.",
-    quote: "True luxury in software is the invisible precision of every interaction, transition, and typographic hierarchy."
+      "We never buy followers, fake likes or made-up reviews. Everything is built for real people in your city who might actually call or visit you.",
   },
   {
     number: "02",
-    title: "Zero-Bloat Architecture",
-    subtitle: "Performance as an operational advantage",
+    title: "No false promises.",
     description:
-      "We build exclusively with modern headless architectures, pure CSS tokens, and statically compiled Next.js. No fragile WordPress themes, no sluggish page builders. Every millisecond shaved is conversion rate gained and technical debt eliminated.",
-    quote: "Speed is not an afterthought; it is the ultimate user experience and the foundation of search authority."
+      "Nobody can guarantee overnight #1 rankings. We tell you plainly what needs fixing, what takes time and what it will cost before you start.",
   },
   {
     number: "03",
-    title: "Compounding Commercial Leverage",
-    subtitle: "Digital presence as a balance-sheet asset",
+    title: "You own your website and accounts.",
     description:
-      "A website should not be a recurring overhead cost. Engineered correctly, your digital platform compounds in search equity, captures high-intent inbound demand, and lowers customer acquisition costs year after year.",
-    quote: "We don't measure beauty in vacuum; we measure it in customer lifetime value and defensible brand equity."
+      "Your domain, website code, Google Business Profile and ad accounts stay in your name. You are never locked in with us.",
   },
   {
     number: "04",
-    title: "Defensible Brand Authority",
-    subtitle: "Commanding premium positioning",
+    title: "One team, one system.",
     description:
-      "Commodity players compete on price. Market leaders compete on perceived authority. We engineer positioning narratives, case study architectures, and editorial interfaces that instantly establish our clients as category leaders.",
-    quote: "When your digital presence commands prestige, price resistance dissipates."
-  }
+      "Your website, Google profile, design, video and ads are handled by one small team working together — not five disconnected freelancers.",
+  },
 ];
-
-export const MULTIDISCIPLINARY_GUILDS: MultidisciplinaryGuild[] = [
-  {
-    discipline: "Creative Direction & Brand Architecture",
-    leadFocus: "Editorial Luxury & Identity Systems",
-    description:
-      "Crafting distinctive typographic hierarchies, bespoke color palettes, art direction, and digital brand guidelines that reflect institutional authority and timeless taste.",
-    technologies: ["Design Systems", "Figma", "Typographic Rhythm", "Art Direction", "Motion Principles"],
-    deliverables: ["Brand Identity Manual", "UI Component Libraries", "Editorial Motion Guidelines", "Visual Asset Ecosystem"]
-  },
-  {
-    discipline: "Next.js & Software Systems Engineering",
-    leadFocus: "Performant, Resilient Full-Stack Platforms",
-    description:
-      "Engineering custom web applications, App Router architectures, headless CMS integrations, and headless e-commerce platforms engineered for sub-second speeds and 100% uptime.",
-    technologies: ["Next.js 16", "React 19", "TypeScript", "Vanilla CSS Modules", "Edge Computing"],
-    deliverables: ["Custom Web Applications", "Sub-Second Static Prerender", "Clean API Integrations", "Enterprise Core Web Vitals"]
-  },
-  {
-    discipline: "Search Authority & Growth Engineering",
-    leadFocus: "High-Intent Inbound Acquisition",
-    description:
-      "Architecting technical SEO structures, programmatic content pipelines, semantic schema markup, and conversion-calibrated funnels that capture high-value enterprise search demand.",
-    technologies: ["Semantic JSON-LD", "Core Web Vitals", "Information Architecture", "Conversion Funnels", "Search Analytics"],
-    deliverables: ["Technical Search Audits", "Entity SEO Structuring", "Conversion Rate Optimization", "Growth Measurement Dashboards"]
-  },
-  {
-    discipline: "AI Automation & Operational Workflows",
-    leadFocus: "Custom Intelligence & Automated Scale",
-    description:
-      "Designing intelligent backend workflows, AI agent integrations, customer communication automation, and proprietary data pipelines that multiply team productivity.",
-    technologies: ["LLM Orchestration", "API Pipelines", "Automated CRM Sync", "Intelligent Workflows", "Prompt Engineering"],
-    deliverables: ["Custom AI Agent Backends", "Workflow Automation Pipelines", "Automated Lead Routing", "Operational Bottleneck Elimination"]
-  }
-];
-
-export const STUDIO_METRICS: StudioMetric[] = [
-  {
-    value: "100%",
-    label: "Hand-Crafted Code",
-    detail: "Zero generic site-builder templates or bloated themes; every component is engineered bespoke."
-  },
-  {
-    value: "Sub-Second",
-    label: "Target Paint Priority",
-    detail: "Relentless focus on sub-second paint times, layout stability, and zero runtime bloat."
-  },
-  {
-    value: "Dedicated",
-    label: "Principal-Led Focus",
-    detail: "Focused collaboration, clear communication, and careful attention to every engagement."
-  },
-  {
-    value: "0%",
-    label: "Offshore Outsourcing",
-    detail: "All engineering, creative direction, and strategy are led directly by our in-house principals."
-  }
-];
-
-export const STUDIO_REGIONAL_HERITAGE = {
-  badge: "Regional Roots & Global Reach",
-  title: "Grounded in Cultural Heritage. Engineered for the Global Stage.",
-  lead:
-    "Rayvix Digital was forged in the historic heartland of Uttar Pradesh—drawing inspiration from the architectural symmetry, spiritual resonance, and monumental craftsmanship of Mathura, Vrindavan, and Agra.",
-  paragraphs: [
-    "From these historic crossroads of trade, art, and timeless monumentality, we bring an uncompromising dedication to permanence and enduring quality. Where conventional digital agencies rush disposable solutions, we build digital monuments designed to withstand the volatile shifts of technology.",
-    "Today, our studio partners with ambitious founders, visionary clinics, capital advisors, and luxury brands across Mumbai, Delhi, Bengaluru, Dubai, London, and North America—proving that profound regional craftsmanship and world-class software engineering belong on the global stage."
-  ],
-  locations: ["Mathura–Vrindavan (Regional Base)", "Remote Worldwide Delivery"]
-};

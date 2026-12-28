@@ -182,6 +182,44 @@
   --z-overlay: 400;
   --z-modal: 500;
   --z-toast: 600;
+
+  /* ──────────────────────────────────────────────────
+     DARK-MINIMAL VISUAL SYSTEM TOKENS (Previewed on /)
+     Matte near-black, subtle deep maroon glow, warm white,
+     soft grey body, muted gold accent used sparingly.
+     ────────────────────────────────────────────────── */
+  --dm-bg: #0B090A;
+  --dm-bg-deep: #080607;
+  --dm-surface: #120F10;
+  --dm-surface-hover: #171315;
+
+  --dm-maroon: #4A0E17;
+  --dm-maroon-glow-top: radial-gradient(
+    ellipse 78% 54% at 76% 0%,
+    rgba(74, 14, 23, 0.44) 0%,
+    rgba(74, 14, 23, 0.14) 44%,
+    transparent 74%
+  );
+  --dm-maroon-glow-section: radial-gradient(
+    ellipse 70% 50% at 18% 100%,
+    rgba(74, 14, 23, 0.34) 0%,
+    rgba(74, 14, 23, 0.08) 50%,
+    transparent 75%
+  );
+
+  --dm-text-primary: #F4EFE6;   /* Warm white headlines (~16.8:1 on --dm-bg) */
+  --dm-text-body: #A9A29B;      /* Soft grey body text (~7.6:1 on --dm-bg) */
+  --dm-text-muted: #8E8780;     /* Muted labels/meta (~5.3:1 on --dm-bg) */
+
+  --dm-gold: #C8AD8D;           /* Muted brand champagne gold (~8.7:1 on --dm-bg) */
+  --dm-gold-hover: #D8C1A5;
+  --dm-gold-subtle: rgba(200, 173, 141, 0.14);
+
+  --dm-border: rgba(244, 239, 230, 0.10);
+  --dm-border-strong: rgba(244, 239, 230, 0.22);
+  --dm-border-gold: rgba(200, 173, 141, 0.38);
+
+  --dm-font-display: var(--font-display), "Plus Jakarta Sans", var(--font-body), sans-serif;
 }
 
 /* ──────────────────────────────────────────────────

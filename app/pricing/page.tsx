@@ -8,29 +8,22 @@ import { PRICING_FAQS } from "@/lib/pricing-data";
 import styles from "./pricing.module.css";
 
 export const metadata: Metadata = {
-  title: "Investment Architecture & Pricing — Transparent Studio Tiers",
+  title: "Website & Care Plan Pricing — Mathura, Agra & Noida",
   description:
-    "Fixed-scope milestone investment tiers for bespoke Next.js web applications, editorial brand architecture, and ongoing growth retainers. Zero hourly billing, 100% IP ownership.",
-  keywords: [
-    "Rayvix Digital Pricing",
-    "Next.js Development Cost",
-    "Bespoke Website Pricing",
-    "Luxury Web Design Packages",
-    "Digital Studio Pricing",
-    "Fixed Scope Web Development"
-  ],
+    "Clear starting prices for local business websites and monthly care plans from Rayvix Digital. Written fixed quotes upfront for businesses in Mathura, Agra and Noida.",
   openGraph: {
-    title: "Investment Architecture & Pricing | Rayvix Digital — Transparent Studio Tiers",
+    title: "Website & Care Plan Pricing | Rayvix Digital",
     description:
-      "Fixed-scope milestone investment tiers for bespoke Next.js web applications, editorial brand architecture, and ongoing growth retainers. Zero hourly billing, 100% IP ownership.",
+      "Clear starting prices for local business websites and monthly care plans from Rayvix Digital. Written quotes upfront, no hidden charges.",
     url: "https://rayvixdigital.com/pricing",
     siteName: "Rayvix Digital",
-    locale: "en_US",
-    type: "website"
+    locale: "en_IN",
+    type: "website",
+    images: [{ url: "https://rayvixdigital.com/opengraph-image", width: 1200, height: 630, alt: "Rayvix Digital" }],
   },
   alternates: {
-    canonical: "/pricing",
-  }
+    canonical: "https://rayvixdigital.com/pricing",
+  },
 };
 
 export default function PricingPage() {
@@ -234,7 +227,7 @@ export default function PricingPage() {
 
               <div className={styles.ctaActions}>
                 <Link href="/contact" className={styles.ctaPrimaryLink}>
-                  Request a Consultation
+                  Get My Free Check
                   <svg
                     width="16"
                     height="16"

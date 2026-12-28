@@ -235,7 +235,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
                   </svg>
                 }
               >
-                Request a Consultation
+                Get My Free Check
               </Button>
               <Button href="/services" variant="outline" size="lg">
                 View All Capabilities

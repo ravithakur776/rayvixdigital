@@ -1,0 +1,122 @@
+.section {
+  background-color: var(--dm-bg-deep);
+  border-top: 1px solid var(--dm-border);
+  padding-block: clamp(5rem, 9vw, 8.5rem);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-12);
+  align-items: start;
+}
+
+.headerCol {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: 0.72rem;
+  font-weight: var(--font-semibold);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--dm-gold);
+  margin: 0 0 var(--space-5) 0;
+}
+
+.eyebrowLine {
+  width: 24px;
+  height: 1px;
+  background-color: var(--dm-gold);
+}
+
+.heading {
+  font-family: var(--dm-font-display);
+  font-size: clamp(2.1rem, 4vw, 3.35rem);
+  font-weight: var(--font-bold);
+  color: var(--dm-text-primary);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  max-width: 14ch;
+  margin: 0 0 var(--space-5) 0;
+  text-wrap: balance;
+}
+
+.lead {
+  font-size: var(--text-base);
+  color: var(--dm-text-body);
+  line-height: 1.7;
+  max-width: 34ch;
+  margin: 0;
+}
+
+/* Override Accordion cleanly inside dark-minimal homepage scope */
+.accordionWrap :global([role="region"]) {
+  gap: 0;
+  border-top: 1px solid var(--dm-border);
+}
+
+.accordionWrap :global([role="region"]) > div {
+  background-color: transparent;
+  border: none;
+  border-bottom: 1px solid var(--dm-border);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.accordionWrap button {
+  padding: var(--space-6) 0;
+  font-family: var(--dm-font-display);
+  font-size: clamp(1.05rem, 1.5vw, 1.25rem);
+  font-weight: var(--font-semibold);
+  color: var(--dm-text-primary);
+  letter-spacing: -0.015em;
+  background-color: transparent;
+}
+
+.accordionWrap button:hover {
+  background-color: transparent;
+  color: var(--dm-gold);
+}
+
+.accordionWrap button:focus-visible {
+  outline: 2px solid var(--dm-gold);
+  outline-offset: 2px;
+}
+
+/* Plus icon circle inside Accordion button */
+.accordionWrap button > span:last-child {
+  background-color: transparent;
+  border: 1px solid var(--dm-border-strong);
+  border-radius: var(--radius-sm);
+  color: var(--dm-gold);
+  width: 32px;
+  height: 32px;
+}
+
+.accordionWrap button[aria-expanded="true"] > span:last-child {
+  background-color: transparent;
+  border-color: var(--dm-gold);
+  color: var(--dm-gold);
+}
+
+.accordionWrap :global([role="region"] [role="region"]) > div {
+  padding: 0 0 var(--space-6) 0;
+  border-top: none;
+  color: var(--dm-text-body);
+  font-size: var(--text-sm);
+  line-height: 1.72;
+  opacity: 1;
+}
+
+@media (min-width: 1024px) {
+  .grid {
+    grid-template-columns: 0.78fr 1.22fr;
+    gap: var(--space-16);
+  }
+}

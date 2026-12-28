@@ -1,153 +1,156 @@
 /* ============================================================
-   RAYVIX DIGITAL — Services Grid Section Styles
-   Interactive 9-discipline capabilities showcase grid.
+   RAYVIX DIGITAL — Services Grid (Dark-Minimal Editorial)
+   Hairline 1px grid matrix, flat dark cells, zero heavy shadows.
    ============================================================ */
 
 .servicesSection {
-  padding-block: var(--space-24);
-  background-color: var(--color-bg-primary);
+  padding-block: clamp(5rem, 9vw, 8.5rem);
+  background-color: var(--dm-bg);
   position: relative;
-  border-top: 1px solid var(--color-border);
+  border-top: 1px solid var(--dm-border);
 }
 
-.headerBlock {
-  max-width: 800px;
-  margin-inline: auto;
-  text-align: center;
-  margin-bottom: var(--space-16);
+.headerGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-8);
+  align-items: end;
+  margin-bottom: clamp(3.5rem, 6vw, 5rem);
 }
 
 .sectionLabel {
-  display: inline-block;
-  font-size: var(--text-xs);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: 0.72rem;
   font-weight: var(--font-semibold);
-  letter-spacing: var(--tracking-widest);
+  letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: var(--color-champagne-dark);
-  margin-bottom: var(--space-3);
+  color: var(--dm-gold);
+  margin-bottom: var(--space-5);
+}
+
+.sectionLabel::before {
+  content: "";
+  width: 24px;
+  height: 1px;
+  background-color: var(--dm-gold);
 }
 
 .sectionHeading {
-  font-family: var(--font-heading);
-  font-size: clamp(2rem, 4.2vw, 3.5rem);
+  font-family: var(--dm-font-display);
+  font-size: clamp(2.1rem, 4.4vw, 3.75rem);
   font-weight: var(--font-bold);
-  color: var(--color-burgundy);
-  line-height: var(--leading-tight);
-  letter-spacing: var(--tracking-tight);
-  margin-bottom: var(--space-6);
+  color: var(--dm-text-primary);
+  line-height: 1.04;
+  letter-spacing: -0.032em;
+  max-width: 18ch;
   text-wrap: balance;
 }
 
 .sectionLead {
-  font-size: var(--text-lg);
-  color: var(--color-warm-gray);
-  line-height: var(--leading-relaxed);
+  font-size: var(--text-base);
+  color: var(--dm-text-body);
+  line-height: 1.7;
+  max-width: 44ch;
   text-wrap: pretty;
 }
 
 /* ──────────────────────────────────────────────────
-   CARDS GRID
+   HAIRLINE GRID MATRIX (1px borders via grid gap)
    ────────────────────────────────────────────────── */
 
 .grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: var(--space-6);
-  margin-bottom: var(--space-16);
+  gap: 1px;
+  background-color: var(--dm-border);
+  border: 1px solid var(--dm-border);
+  margin-bottom: clamp(3.5rem, 6vw, 5rem);
 }
 
 .card {
-  background-color: var(--color-white);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-xl);
-  padding: var(--space-8);
+  background-color: var(--dm-surface);
+  padding: clamp(1.75rem, 3vw, 2.5rem);
   display: flex;
   flex-direction: column;
-  position: relative;
-  transition: all var(--duration-normal) var(--ease-out);
-  box-shadow: 0 4px 16px rgba(74, 14, 23, 0.03);
   text-decoration: none;
   color: inherit;
+  transition: background-color var(--duration-normal) var(--ease-out);
 }
 
 .card:hover {
-  transform: translateY(-5px);
-  border-color: var(--color-champagne);
-  box-shadow: 0 16px 36px rgba(74, 14, 23, 0.08);
+  background-color: var(--dm-surface-hover);
 }
 
 .cardHeader {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  margin-bottom: var(--space-4);
+  gap: var(--space-3);
+  margin-bottom: var(--space-8);
 }
 
 .number {
-  font-family: var(--font-heading);
-  font-size: var(--text-2xl);
-  font-weight: var(--font-bold);
-  color: var(--color-burgundy);
-  line-height: 1;
+  font-family: var(--dm-font-display);
+  font-size: var(--text-sm);
+  font-weight: var(--font-semibold);
+  color: var(--dm-gold);
+  letter-spacing: 0.14em;
+  font-variant-numeric: tabular-nums;
 }
 
 .tag {
-  font-size: var(--text-xs);
-  font-weight: var(--font-semibold);
-  letter-spacing: var(--tracking-widest);
+  font-size: 0.65rem;
+  font-weight: var(--font-medium);
+  letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--color-champagne-dark);
+  color: var(--dm-text-muted);
+  text-align: right;
 }
 
 .cardTitle {
-  font-family: var(--font-heading);
+  font-family: var(--dm-font-display);
   font-size: var(--text-xl);
   font-weight: var(--font-semibold);
-  color: var(--color-burgundy);
-  line-height: var(--leading-snug);
+  color: var(--dm-text-primary);
+  line-height: 1.25;
+  letter-spacing: -0.02em;
   margin-bottom: var(--space-3);
-  transition: color var(--duration-fast) var(--ease-out);
-}
-
-.card:hover .cardTitle {
-  color: var(--color-burgundy-light);
 }
 
 .cardDescription {
   font-size: var(--text-sm);
-  color: var(--color-warm-gray);
-  line-height: var(--leading-relaxed);
+  color: var(--dm-text-body);
+  line-height: 1.65;
   margin-bottom: var(--space-6);
   flex-grow: 1;
 }
 
 .deliverables {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-  margin-bottom: var(--space-6);
+  font-size: 0.7rem;
+  color: var(--dm-text-muted);
+  letter-spacing: 0.05em;
+  line-height: 1.5;
+  margin: 0 0 var(--space-6) 0;
   padding-top: var(--space-4);
-  border-top: 1px solid rgba(232, 228, 222, 0.7);
-}
-
-.deliverablePill {
-  font-size: var(--text-xs);
-  font-weight: var(--font-medium);
-  color: var(--color-charcoal);
-  background-color: var(--color-ivory-warm);
-  padding: 4px 10px;
-  border-radius: var(--radius-sm);
-  letter-spacing: var(--tracking-wide);
+  border-top: 1px solid var(--dm-border);
 }
 
 .cardFooter {
   display: flex;
   align-items: center;
   gap: var(--space-2);
-  font-size: var(--text-sm);
-  font-weight: var(--font-semibold);
-  color: var(--color-burgundy);
-  letter-spacing: var(--tracking-wide);
+  font-size: var(--text-xs);
+  font-weight: var(--font-medium);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--dm-text-primary);
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.card:hover .cardFooter {
+  color: var(--dm-gold);
 }
 
 .arrowIcon {
@@ -156,36 +159,41 @@
 
 .card:hover .arrowIcon {
   transform: translateX(4px);
-  color: var(--color-burgundy-light);
 }
 
 /* ──────────────────────────────────────────────────
-   BOTTOM SECTION CTA
+   OPEN BOTTOM ACTION ROW
    ────────────────────────────────────────────────── */
 
 .bottomBar {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
+  align-items: flex-start;
+  justify-content: space-between;
   gap: var(--space-6);
-  text-align: center;
-  padding: var(--space-12) var(--space-8);
-  background: var(--color-white);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-2xl);
-  box-shadow: 0 8px 24px rgba(74, 14, 23, 0.04);
+  padding-top: var(--space-10);
+  border-top: 1px solid var(--dm-border);
+}
+
+.bottomTitle {
+  font-family: var(--dm-font-display);
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+  font-weight: var(--font-semibold);
+  color: var(--dm-text-primary);
+  letter-spacing: -0.02em;
+  margin-bottom: var(--space-2);
 }
 
 .bottomText {
-  font-size: var(--text-base);
-  color: var(--color-warm-gray);
-  max-width: 550px;
-  line-height: var(--leading-relaxed);
+  font-size: var(--text-sm);
+  color: var(--dm-text-body);
+  max-width: 56ch;
+  line-height: 1.65;
+  margin: 0;
 }
 
 /* ──────────────────────────────────────────────────
-   RESPONSIVE BREAKPOINTS
+   RESPONSIVE
    ────────────────────────────────────────────────── */
 
 @media (min-width: 640px) {
@@ -195,14 +203,17 @@
 }
 
 @media (min-width: 1024px) {
+  .headerGrid {
+    grid-template-columns: 1.35fr 0.8fr;
+    gap: var(--space-12);
+  }
+
   .grid {
     grid-template-columns: repeat(3, 1fr);
-    gap: var(--space-8);
   }
 
   .bottomBar {
     flex-direction: row;
-    justify-content: space-between;
-    text-align: left;
+    align-items: center;
   }
 }

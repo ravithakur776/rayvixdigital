@@ -5,11 +5,11 @@
 
 export const SITE_CONFIG = {
   name: "Rayvix Digital",
-  tagline: "Elevated Growth Experiences",
+  tagline: "Websites, Google Profiles & Content for Mathura, Agra & Noida",
   description:
-    "Rayvix Digital is a premium creative, web development, marketing and digital systems studio. We craft elevated digital experiences that drive growth.",
+    "Rayvix Digital builds websites, Google Business profiles and content for clinics, coaching institutes and local businesses in Mathura, Agra and Noida.",
   url: "https://rayvixdigital.com",
-  locale: "en-US",
+  locale: "en_IN",
   creator: "Rayvix Digital",
 } as const;
 

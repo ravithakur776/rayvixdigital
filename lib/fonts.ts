@@ -1,7 +1,7 @@
-import { Playfair_Display, Inter } from "next/font/google";
+import { Playfair_Display, Inter, Plus_Jakarta_Sans } from "next/font/google";
 
 /**
- * Playfair Display — Editorial serif for headings.
+ * Playfair Display — Legacy editorial serif for inner pages until rollout.
  * Loaded with display: swap for performance.
  */
 export const playfairDisplay = Playfair_Display({
@@ -13,7 +13,18 @@ export const playfairDisplay = Playfair_Display({
 });
 
 /**
- * Inter — Modern sans-serif for body text.
+ * Plus Jakarta Sans — Bold modern sans-serif display font for dark-minimal headlines.
+ * Loaded with display: swap for performance.
+ */
+export const plusJakartaSans = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  display: "swap",
+  weight: ["500", "600", "700", "800"],
+  variable: "--font-display",
+});
+
+/**
+ * Inter — Clean readable sans-serif for body text, labels, and UI.
  * Loaded with display: swap for performance.
  */
 export const inter = Inter({

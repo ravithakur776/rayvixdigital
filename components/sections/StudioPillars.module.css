@@ -1,225 +1,362 @@
 /* ============================================================
-   RAYVIX DIGITAL — Studio Pillars Section Styles
-   3-Pillar Architectural Framework & Device Showcase.
+   RAYVIX DIGITAL — Studio Pillars (Dark-Minimal Editorial)
+   Asymmetric header, hairline-ruled rows, flat wireframe placeholder.
    ============================================================ */
 
 .pillarsSection {
-  padding-block: var(--space-24);
-  background-color: var(--color-bg-primary);
+  padding-block: clamp(5rem, 9vw, 8.5rem);
+  background-color: var(--dm-bg);
   position: relative;
-  overflow: hidden;
 }
 
-.headerBlock {
-  max-width: 800px;
-  margin-inline: auto;
-  text-align: center;
-  margin-bottom: var(--space-16);
+.headerGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-8);
+  align-items: end;
+  margin-bottom: clamp(3.5rem, 6vw, 5rem);
 }
 
 .sectionLabel {
-  display: inline-block;
-  font-size: var(--text-xs);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: 0.72rem;
   font-weight: var(--font-semibold);
-  letter-spacing: var(--tracking-widest);
+  letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: var(--color-champagne-dark);
-  margin-bottom: var(--space-3);
+  color: var(--dm-gold);
+  margin-bottom: var(--space-5);
+}
+
+.sectionLabel::before {
+  content: "";
+  width: 24px;
+  height: 1px;
+  background-color: var(--dm-gold);
 }
 
 .sectionHeading {
-  font-family: var(--font-heading);
-  font-size: clamp(2rem, 4vw, 3.25rem);
+  font-family: var(--dm-font-display);
+  font-size: clamp(2.1rem, 4.4vw, 3.75rem);
   font-weight: var(--font-bold);
-  color: var(--color-burgundy);
-  line-height: var(--leading-tight);
-  letter-spacing: var(--tracking-tight);
-  margin-bottom: var(--space-6);
+  color: var(--dm-text-primary);
+  line-height: 1.04;
+  letter-spacing: -0.032em;
+  max-width: 18ch;
   text-wrap: balance;
 }
 
 .sectionLead {
-  font-size: var(--text-lg);
-  color: var(--color-warm-gray);
-  line-height: var(--leading-relaxed);
+  font-size: var(--text-base);
+  color: var(--dm-text-body);
+  line-height: 1.7;
+  max-width: 44ch;
   text-wrap: pretty;
 }
 
 /* ──────────────────────────────────────────────────
-   PILLAR CARDS GRID
+   EDITORIAL HAIRLINE ROWS (NO BOX CARDS)
    ────────────────────────────────────────────────── */
 
-.pillarsGrid {
+.pillarsList {
+  border-top: 1px solid var(--dm-border);
+  margin-bottom: clamp(4.5rem, 8vw, 7.5rem);
+}
+
+.pillarRow {
   display: grid;
   grid-template-columns: 1fr;
-  gap: var(--space-8);
-  margin-bottom: var(--space-20);
-}
-
-.pillarCard {
-  background-color: var(--color-white);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-xl);
-  padding: var(--space-10) var(--space-8);
-  display: flex;
-  flex-direction: column;
-  position: relative;
-  transition: all var(--duration-normal) var(--ease-out);
-  box-shadow: 0 4px 16px rgba(74, 14, 23, 0.03);
-}
-
-.pillarCard:hover {
-  transform: translateY(-4px);
-  border-color: var(--color-champagne);
-  box-shadow: 0 16px 36px rgba(74, 14, 23, 0.08);
-}
-
-.pillarCardTop {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  margin-bottom: var(--space-6);
-  padding-bottom: var(--space-4);
-  border-bottom: 1px solid var(--color-border);
+  gap: var(--space-5);
+  padding-block: clamp(2rem, 4vw, 3.25rem);
+  border-bottom: 1px solid var(--dm-border);
+  transition: background-color var(--duration-normal) var(--ease-out);
 }
 
 .pillarNumber {
-  font-family: var(--font-heading);
-  font-size: var(--text-4xl);
-  font-weight: var(--font-bold);
-  color: var(--color-burgundy);
+  font-family: var(--dm-font-display);
+  font-size: clamp(1.5rem, 2.5vw, 2.25rem);
+  font-weight: var(--font-semibold);
+  color: var(--dm-gold);
   line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.pillarHeadingCol {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
 }
 
 .pillarTag {
-  font-size: var(--text-xs);
+  font-size: 0.7rem;
   font-weight: var(--font-semibold);
-  letter-spacing: var(--tracking-widest);
+  letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--color-champagne-dark);
+  color: var(--dm-text-muted);
 }
 
 .pillarTitle {
-  font-family: var(--font-heading);
-  font-size: var(--text-2xl);
+  font-family: var(--dm-font-display);
+  font-size: clamp(1.3rem, 2vw, 1.75rem);
   font-weight: var(--font-semibold);
-  color: var(--color-burgundy);
-  line-height: var(--leading-snug);
-  margin-bottom: var(--space-4);
+  color: var(--dm-text-primary);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  max-width: 24ch;
+}
+
+.pillarBodyCol {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
 }
 
 .pillarDesc {
   font-size: var(--text-base);
-  color: var(--color-warm-gray);
-  line-height: var(--leading-relaxed);
-  margin-bottom: var(--space-8);
-  flex-grow: 1;
+  color: var(--dm-text-body);
+  line-height: 1.7;
+  max-width: 56ch;
+  margin: 0;
 }
 
-.featureChips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-  margin-top: auto;
-}
-
-.featureChip {
+.featureLine {
   font-size: var(--text-xs);
-  font-weight: var(--font-medium);
-  color: var(--color-burgundy);
-  background: rgba(200, 173, 141, 0.12);
-  border: 1px solid rgba(200, 173, 141, 0.3);
-  padding: 4px 10px;
-  border-radius: var(--radius-full);
-  letter-spacing: var(--tracking-wide);
+  color: var(--dm-text-muted);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin: 0;
 }
 
 /* ──────────────────────────────────────────────────
-   DEVICE SHOWCASE FEATURE BLOCK
+   DEVICE SHOWCASE — CSS SCREENSHOT PLACEHOLDER
    ────────────────────────────────────────────────── */
 
 .showcaseFeature {
-  background: linear-gradient(
-    135deg,
-    rgba(74, 14, 23, 0.03) 0%,
-    rgba(200, 173, 141, 0.08) 100%
-  );
-  border: 1px solid rgba(200, 173, 141, 0.3);
-  border-radius: var(--radius-2xl);
-  padding: var(--space-12) var(--space-8);
   display: grid;
   grid-template-columns: 1fr;
-  gap: var(--space-8);
+  gap: var(--space-12);
   align-items: center;
 }
 
-.showcaseVisualWrap {
-  border-radius: var(--radius-xl);
-  overflow: hidden;
-  box-shadow: 0 12px 32px rgba(74, 14, 23, 0.08);
-  border: 1px solid rgba(200, 173, 141, 0.35);
-  background: var(--color-white);
+.devicePlaceholder {
+  position: relative;
+  padding-bottom: var(--space-10);
+  padding-right: var(--space-6);
 }
 
-.showcaseVisual {
-  width: 100%;
-  height: auto;
+.desktopFrame {
+  background-color: var(--dm-surface);
+  border: 1px solid var(--dm-border-strong);
+  overflow: hidden;
+}
+
+.frameChrome {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--dm-border);
+}
+
+.chromeDots {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.chromeDots span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  border: 1px solid rgba(244, 239, 230, 0.22);
+}
+
+.chromeLabel {
+  font-size: 0.65rem;
+  letter-spacing: 0.18em;
+  color: var(--dm-text-muted);
+  text-transform: uppercase;
+}
+
+.desktopBody {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  padding: var(--space-8);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-3);
+  background: radial-gradient(
+    ellipse 70% 60% at 20% 20%,
+    rgba(74, 14, 23, 0.26) 0%,
+    transparent 70%
+  );
+}
+
+.skeletonEyebrow {
+  width: 24%;
+  height: 4px;
+  background-color: rgba(200, 173, 141, 0.4);
+}
+
+.skeletonTitle {
+  width: 68%;
+  height: 10px;
+  background-color: rgba(244, 239, 230, 0.14);
+}
+
+.skeletonTitleShort {
+  width: 44%;
+  height: 10px;
+  background-color: rgba(244, 239, 230, 0.08);
+  margin-bottom: var(--space-3);
+}
+
+.skeletonBlocks {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+  max-width: 72%;
+}
+
+.skeletonBlocks span {
   display: block;
-  object-fit: cover;
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--dm-border);
+  background-color: rgba(244, 239, 230, 0.02);
+}
+
+.placeholderTag {
+  margin-top: var(--space-4);
+  font-size: 0.68rem;
+  font-weight: var(--font-semibold);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--dm-gold);
+}
+
+.mobileFrame {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 132px;
+  background-color: var(--dm-bg-deep);
+  border: 1px solid var(--dm-border-gold);
+  padding: var(--space-3);
+}
+
+.mobileNotch {
+  width: 32px;
+  height: 3px;
+  background-color: var(--dm-border-strong);
+  margin: 0 auto var(--space-4);
+}
+
+.mobileBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding-bottom: var(--space-2);
+}
+
+.skeletonBlockSingle {
+  height: 68px;
+  border: 1px solid var(--dm-border);
+  margin-top: var(--space-2);
+}
+
+.placeholderTagSm {
+  font-size: 0.58rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--dm-gold);
+  margin-top: var(--space-2);
 }
 
 .showcaseContent {
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
+  align-items: flex-start;
+  gap: var(--space-5);
 }
 
 .quoteTitle {
-  font-family: var(--font-heading);
-  font-size: clamp(1.75rem, 3vw, 2.5rem);
-  color: var(--color-burgundy);
-  line-height: var(--leading-tight);
+  font-family: var(--dm-font-display);
+  font-size: clamp(1.85rem, 3.2vw, 2.75rem);
+  font-weight: var(--font-bold);
+  color: var(--dm-text-primary);
+  line-height: 1.08;
+  letter-spacing: -0.028em;
 }
 
 .quoteText {
   font-size: var(--text-base);
-  color: var(--color-warm-gray);
-  line-height: var(--leading-relaxed);
+  color: var(--dm-text-body);
+  line-height: 1.7;
+  max-width: 48ch;
+  margin: 0;
 }
 
 .showcaseList {
   display: flex;
   flex-direction: column;
-  gap: var(--space-2);
+  width: 100%;
+  border-top: 1px solid var(--dm-border);
   margin-block: var(--space-2);
 }
 
 .checkItem {
   display: flex;
-  align-items: center;
-  gap: var(--space-3);
+  align-items: baseline;
+  gap: var(--space-4);
+  padding-block: var(--space-3);
+  border-bottom: 1px solid var(--dm-border);
   font-size: var(--text-sm);
-  color: var(--color-charcoal);
-  font-weight: var(--font-medium);
+  color: var(--dm-text-primary);
 }
 
-.checkIcon {
-  color: var(--color-success);
-  font-weight: bold;
+.checkMark {
+  color: var(--dm-gold);
+  flex-shrink: 0;
+}
+
+.showcaseAction {
+  margin-top: var(--space-2);
 }
 
 /* ──────────────────────────────────────────────────
    RESPONSIVE
    ────────────────────────────────────────────────── */
 
-@media (min-width: 900px) {
-  .pillarsGrid {
-    grid-template-columns: repeat(3, 1fr);
+@media (min-width: 1024px) {
+  .headerGrid {
+    grid-template-columns: 1.35fr 0.8fr;
+    gap: var(--space-12);
+  }
+
+  .pillarRow {
+    grid-template-columns: 88px 1fr 1.15fr;
+    gap: var(--space-10);
+    align-items: start;
   }
 
   .showcaseFeature {
-    grid-template-columns: 1.1fr 1fr;
-    padding: var(--space-16) var(--space-12);
-    gap: var(--space-12);
+    grid-template-columns: 1.18fr 0.9fr;
+    gap: var(--space-16);
+  }
+
+  .mobileFrame {
+    width: 156px;
+  }
+}
+
+@media (max-width: 480px) {
+  .devicePlaceholder {
+    padding-right: 0;
+    padding-bottom: 0;
+  }
+
+  .mobileFrame {
+    display: none;
   }
 }

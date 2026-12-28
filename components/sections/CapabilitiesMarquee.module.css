@@ -1,69 +1,79 @@
 /* ============================================================
-   RAYVIX DIGITAL — Capabilities Ribbon / Marquee Styles
-   Continuous luxury ticker showcasing studio disciplines.
+   RAYVIX DIGITAL — Core Disciplines Static Index
+   Replaces scrolling marquee with a clean hairline-divided index.
    ============================================================ */
 
-.marqueeSection {
-  background-color: var(--color-burgundy);
-  color: var(--color-ivory);
-  padding-block: var(--space-4);
-  overflow: hidden;
-  position: relative;
-  border-top: 1px solid rgba(200, 173, 141, 0.25);
-  border-bottom: 1px solid rgba(200, 173, 141, 0.25);
-  user-select: none;
+.indexSection {
+  background-color: var(--dm-bg-deep);
+  border-top: 1px solid var(--dm-border);
+  border-bottom: 1px solid var(--dm-border);
+  padding-block: var(--space-10);
 }
 
-.track {
-  display: flex;
-  width: max-content;
-  animation: marqueeScroll 35s linear infinite;
+.inner {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
+  align-items: start;
 }
 
-.marqueeSection:hover .track {
-  animation-play-state: paused;
+.indexLabel {
+  font-size: 0.7rem;
+  font-weight: var(--font-semibold);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--dm-gold);
+  padding-top: 4px;
 }
 
 .list {
-  display: flex;
-  align-items: center;
-  gap: var(--space-8);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-3) var(--space-8);
   padding: 0;
   margin: 0;
   list-style: none;
-  flex-shrink: 0;
 }
 
 .item {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-8);
-  font-family: var(--font-heading);
-  font-size: var(--text-base);
-  font-weight: var(--font-medium);
-  letter-spacing: var(--tracking-wider);
-  text-transform: uppercase;
-  color: var(--color-ivory);
-  white-space: nowrap;
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  padding-block: var(--space-2);
+  border-bottom: 1px solid var(--dm-border);
 }
 
-.separator {
-  color: var(--color-champagne);
-  font-size: 0.85em;
-  opacity: 0.8;
+.itemNumber {
+  font-family: var(--dm-font-display);
+  font-size: 0.7rem;
+  font-weight: var(--font-semibold);
+  letter-spacing: 0.12em;
+  color: var(--dm-gold);
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
 }
 
-@keyframes marqueeScroll {
-  0% {
-    transform: translateX(0);
+.itemText {
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: var(--font-regular);
+  color: var(--dm-text-primary);
+  letter-spacing: 0.01em;
+}
+
+@media (min-width: 640px) {
+  .list {
+    grid-template-columns: repeat(2, 1fr);
   }
-  100% {
-    transform: translateX(-50%);
-  }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .track {
-    animation-duration: 90s;
+@media (min-width: 1024px) {
+  .inner {
+    grid-template-columns: 200px 1fr;
+    gap: var(--space-12);
+  }
+
+  .list {
+    grid-template-columns: repeat(3, 1fr);
   }
 }

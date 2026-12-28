@@ -189,3 +189,74 @@
 .button:hover .iconLeft {
   transform: translateX(-3px);
 }
+
+/* ──────────────────────────────────────────────────
+   DARK-MINIMAL HOMEPAGE OVERRIDES
+   Flat architectural buttons: no gradients, no shadows,
+   no lift animations. Muted gold solid CTA used sparingly.
+   ────────────────────────────────────────────────── */
+
+:global(html:has([data-theme="dark-minimal"])) .button {
+  border-radius: var(--radius-sm);
+  font-weight: var(--font-medium);
+  letter-spacing: 0.04em;
+  box-shadow: none;
+}
+
+:global(html:has([data-theme="dark-minimal"])) .button:hover,
+:global(html:has([data-theme="dark-minimal"])) .button:active {
+  transform: none;
+  box-shadow: none;
+}
+
+/* Primary & Secondary both resolve to flat muted gold on dark-minimal */
+:global(html:has([data-theme="dark-minimal"])) .variantPrimary,
+:global(html:has([data-theme="dark-minimal"])) .variantSecondary {
+  background-color: var(--dm-gold);
+  color: var(--dm-bg);
+  border-color: var(--dm-gold);
+}
+
+:global(html:has([data-theme="dark-minimal"])) .variantPrimary:hover,
+:global(html:has([data-theme="dark-minimal"])) .variantSecondary:hover {
+  background-color: var(--dm-gold-hover);
+  border-color: var(--dm-gold-hover);
+  color: var(--dm-bg);
+}
+
+:global(html:has([data-theme="dark-minimal"])) .variantOutline {
+  background-color: transparent;
+  color: var(--dm-text-primary);
+  border-color: var(--dm-border-strong);
+}
+
+:global(html:has([data-theme="dark-minimal"])) .variantOutline:hover {
+  background-color: var(--dm-surface-hover);
+  border-color: var(--dm-text-primary);
+  color: var(--dm-text-primary);
+}
+
+:global(html:has([data-theme="dark-minimal"])) .variantOutlineLight {
+  background-color: transparent;
+  color: var(--dm-text-primary);
+  border-color: var(--dm-border-strong);
+}
+
+:global(html:has([data-theme="dark-minimal"])) .variantOutlineLight:hover {
+  background-color: var(--dm-surface-hover);
+  border-color: var(--dm-gold);
+  color: var(--dm-gold);
+}
+
+:global(html:has([data-theme="dark-minimal"])) .variantGhost,
+:global(html:has([data-theme="dark-minimal"])) .variantGhostLight {
+  background-color: transparent;
+  color: var(--dm-text-body);
+  border-color: transparent;
+}
+
+:global(html:has([data-theme="dark-minimal"])) .variantGhost:hover,
+:global(html:has([data-theme="dark-minimal"])) .variantGhostLight:hover {
+  background-color: transparent;
+  color: var(--dm-text-primary);
+}

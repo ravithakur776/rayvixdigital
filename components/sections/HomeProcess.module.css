@@ -1,0 +1,106 @@
+.section {
+  background-color: var(--dm-bg-deep);
+  border-top: 1px solid var(--dm-border);
+  padding-block: clamp(5rem, 9vw, 8.5rem);
+}
+
+.header {
+  margin-bottom: clamp(3rem, 6vw, 4.5rem);
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: 0.72rem;
+  font-weight: var(--font-semibold);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--dm-gold);
+  margin: 0 0 var(--space-5) 0;
+}
+
+.eyebrowLine {
+  width: 24px;
+  height: 1px;
+  background-color: var(--dm-gold);
+}
+
+.heading {
+  font-family: var(--dm-font-display);
+  font-size: clamp(2.1rem, 4.4vw, 3.75rem);
+  font-weight: var(--font-bold);
+  color: var(--dm-text-primary);
+  line-height: 1.04;
+  letter-spacing: -0.032em;
+  max-width: 18ch;
+  margin: 0;
+  text-wrap: balance;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-8);
+  border-top: 1px solid var(--dm-border);
+  padding-top: var(--space-10);
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.number {
+  font-family: var(--dm-font-display);
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  font-weight: var(--font-bold);
+  color: var(--dm-gold);
+  line-height: 1;
+  margin-bottom: var(--space-5);
+  font-variant-numeric: tabular-nums;
+}
+
+.title {
+  font-family: var(--dm-font-display);
+  font-size: var(--text-xl);
+  font-weight: var(--font-semibold);
+  color: var(--dm-text-primary);
+  letter-spacing: -0.02em;
+  margin: 0 0 var(--space-3) 0;
+}
+
+.description {
+  font-size: var(--text-sm);
+  color: var(--dm-text-body);
+  line-height: 1.7;
+  max-width: 30ch;
+  margin: 0;
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-10) var(--space-8);
+  }
+}
+
+@media (min-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-8);
+  }
+
+  .step:not(:first-child) {
+    padding-left: var(--space-6);
+    border-left: 1px solid var(--dm-border);
+  }
+}
+
+@media (max-width: 639px) {
+  .step:not(:last-child) {
+    padding-bottom: var(--space-6);
+    border-bottom: 1px solid var(--dm-border);
+  }
+}

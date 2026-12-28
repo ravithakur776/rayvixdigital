@@ -7,29 +7,22 @@ import { DispatchForm } from "@/components/ui/DispatchForm";
 import styles from "./insights.module.css";
 
 export const metadata: Metadata = {
-  title: "Insights & Architecture Journal — Thought Leadership",
+  title: "Guides & Insights — Websites, Local SEO & Growth Notes",
   description:
-    "Architectural essays on Next.js 16 software engineering, editorial luxury typography, entity search graphs, and enterprise AI automation systems.",
-  keywords: [
-    "Rayvix Digital Insights",
-    "Software Architecture Blog",
-    "Next.js Engineering Journal",
-    "Luxury Web Design Essays",
-    "Entity SEO Guide",
-    "Enterprise AI Automation Systems"
-  ],
+    "Plain, practical guides on websites, fast mobile loading, local search visibility and design — written by the Rayvix Digital team in Mathura.",
   openGraph: {
-    title: "Insights & Architecture Journal — Thought Leadership",
+    title: "Guides & Insights | Rayvix Digital",
     description:
-      "Architectural essays on Next.js 16 software engineering, editorial luxury typography, entity search graphs, and enterprise AI automation systems.",
+      "Practical guides on websites, fast mobile loading, local search visibility and design from Rayvix Digital in Mathura.",
     url: "https://rayvixdigital.com/insights",
     siteName: "Rayvix Digital",
-    locale: "en_US",
-    type: "website"
+    locale: "en_IN",
+    type: "website",
+    images: [{ url: "https://rayvixdigital.com/opengraph-image", width: 1200, height: 630, alt: "Rayvix Digital" }],
   },
   alternates: {
-    canonical: "/insights",
-  }
+    canonical: "https://rayvixdigital.com/insights",
+  },
 };
 
 export default function InsightsPage() {

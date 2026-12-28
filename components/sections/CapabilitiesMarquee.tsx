@@ -15,31 +15,25 @@ const DISCIPLINES = [
 
 export function CapabilitiesMarquee() {
   return (
-    <div
-      className={styles.marqueeSection}
+    <section
+      className={styles.indexSection}
       aria-label="Studio Capabilities and Core Disciplines"
+      data-reveal=""
     >
-      <div className={styles.track}>
-        {/* Set 1 */}
-        <ul className={styles.list}>
-          {DISCIPLINES.map((discipline) => (
-            <li key={`first-${discipline}`} className={styles.item}>
-              <span>{discipline}</span>
-              <span className={styles.separator} aria-hidden="true">✦</span>
-            </li>
-          ))}
-        </ul>
+      <div className={`container ${styles.inner}`}>
+        <span className={styles.indexLabel}>Core Disciplines</span>
 
-        {/* Set 2 (for seamless loop) */}
-        <ul className={styles.list} aria-hidden="true">
-          {DISCIPLINES.map((discipline) => (
-            <li key={`second-${discipline}`} className={styles.item}>
-              <span>{discipline}</span>
-              <span className={styles.separator} aria-hidden="true">✦</span>
+        <ul className={styles.list}>
+          {DISCIPLINES.map((discipline, index) => (
+            <li key={discipline} className={styles.item}>
+              <span className={styles.itemNumber} aria-hidden="true">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <span className={styles.itemText}>{discipline}</span>
             </li>
           ))}
         </ul>
       </div>
-    </div>
+    </section>
   );
 }

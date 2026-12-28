@@ -12,6 +12,7 @@ import styles from "./Header.module.css";
 
 export function Header() {
   const pathname = usePathname();
+  const isHomeDark = pathname === "/";
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileOpen, setIsMobileOpen] = useState(false);
 
@@ -34,7 +35,12 @@ export function Header() {
       >
         <div className={cn("container", styles.inner)}>
           {/* Brand Logo */}
-          <Logo size="md" layout="horizontal" priority />
+          <Logo
+            variant={isHomeDark ? "dark" : "light"}
+            size="md"
+            layout="horizontal"
+            priority
+          />
 
           {/* Desktop Navigation */}
           <nav className={styles.desktopNav} aria-label="Main Navigation">
@@ -62,8 +68,12 @@ export function Header() {
           {/* Actions: CTA and Mobile Menu Trigger */}
           <div className={styles.actions}>
             <div className={styles.desktopCta}>
-              <Button href="/contact" variant="primary" size="sm">
-                Request a Consultation
+              <Button
+                href="/contact"
+                variant={isHomeDark ? "outlineLight" : "primary"}
+                size="sm"
+              >
+                Get My Free Check
               </Button>
             </div>
 

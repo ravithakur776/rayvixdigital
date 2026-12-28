@@ -78,6 +78,7 @@ export function PortfolioFilter({ initialProjects }: PortfolioFilterProps) {
                   alt={`${project.title} — ${project.tagline}`}
                   width={900}
                   height={600}
+                  loading="lazy"
                   className={styles.image}
                   sizes="(max-width: 768px) 100vw, 600px"
                 />
