@@ -132,15 +132,20 @@ export default function AboutPage() {
           <div className={styles.teamGrid}>
             {TEAM_MEMBERS.map((member) => (
               <article key={member.name} className={styles.teamCard}>
-                {member.initials === "RT" ? (
+                {member.photo ? (
                   <div className={styles.memberPhotoFrame}>
                     <Image
-                      src="/images/ravi-thakur-v2.jpg"
-                      alt="Ravi Thakur, Founder of Rayvix Digital, Mathura"
+                      src={member.photo}
+                      alt={member.photoAlt ?? `${member.name} — ${member.role}`}
                       fill
                       loading="lazy"
                       sizes="(max-width: 640px) 100vw, (max-width: 900px) 50vw, 380px"
                       className={styles.founderPhotoImg}
+                      style={
+                        member.objectPosition
+                          ? { objectPosition: member.objectPosition }
+                          : undefined
+                      }
                     />
                   </div>
                 ) : (

@@ -3,6 +3,9 @@ export interface TeamMember {
   role: string;
   initials: string;
   summary: string;
+  photo?: string;
+  photoAlt?: string;
+  objectPosition?: string;
 }
 
 export interface StudioPrinciple {
@@ -26,6 +29,9 @@ export const TEAM_MEMBERS: TeamMember[] = [
     name: "Ravi Thakur",
     role: "Founder & Creative Director",
     initials: "RT",
+    photo: "/images/ravi-thakur-v2.jpg",
+    photoAlt: "Ravi Thakur, Founder of Rayvix Digital, Mathura",
+    objectPosition: "center 16%",
     summary:
       "Leads project direction, client calls and the final quality check on every site.",
   },
@@ -38,8 +44,11 @@ export const TEAM_MEMBERS: TeamMember[] = [
   },
   {
     name: "Shivani Sharma",
-    role: "Video & Content",
+    role: "Video & Content Creator",
     initials: "SS",
+    photo: "/images/shivani-sharma.jpg",
+    photoAlt: "Shivani Sharma, Video and Content Creator at Rayvix Digital",
+    objectPosition: "center 28%",
     summary:
       "Plans and edits reels, videos and straightforward posts that explain what you offer.",
   },
