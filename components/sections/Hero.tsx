@@ -1,4 +1,5 @@
 import React from "react";
+import Image from "next/image";
 import { Button } from "@/components/ui/Button";
 import { FREE_CHECK_WHATSAPP_URL } from "@/lib/contact-data";
 import styles from "./Hero.module.css";
@@ -77,45 +78,38 @@ export function Hero() {
                 See Our Work
               </Button>
             </div>
+
+            <p className={styles.proofStrip}>
+              Live demo available • Mathura • Agra • Noida • Websites from ₹15,000
+            </p>
           </div>
 
-          {/* Right Typographic Brand Panel */}
+          {/* Right Phone Mockup Showing Live Pharmacy Demo */}
           <div className={styles.visualCol}>
-            <div
-              className={styles.placeholderFrame}
-              role="img"
-              aria-label="Rayvix Digital — Mathura, Agra and Noida"
+            <a
+              href="https://pharmacy-demo-lilac.vercel.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.phoneLink}
+              aria-label="Open the live Shree Krishna Medicos & Pharmacy demo website"
             >
-              <div className={styles.frameGrid} aria-hidden="true" />
-              <div className={styles.frameMonogram} aria-hidden="true">
-                RV
+              <div className={styles.phoneFrame}>
+                <div className={styles.phoneNotch} aria-hidden="true" />
+                <div className={styles.phoneScreen}>
+                  <Image
+                    src="/images/pharmacy-demo-phone.jpg"
+                    alt="Shree Krishna Medicos & Pharmacy live mobile website demo"
+                    fill
+                    priority
+                    sizes="(max-width: 1024px) 280px, 310px"
+                    className={styles.phoneImg}
+                  />
+                </div>
               </div>
-
-              <div className={styles.frameTopBar} aria-hidden="true">
-                <span className={styles.frameIndex}>RAYVIX DIGITAL</span>
-                <span className={styles.frameDots}>
-                  <span />
-                  <span />
-                  <span />
-                </span>
-              </div>
-
-              <div className={styles.frameCenter} aria-hidden="true">
-                <span className={styles.frameRule} />
-                <span className={styles.framePlaceholderLabel}>
-                  Mathura · Agra · Noida
-                </span>
-                <span className={styles.framePlaceholderHint}>
-                  Websites, Google profiles &amp; local growth built directly by our in-house team.
-                </span>
-                <span className={styles.frameRule} />
-              </div>
-
-              <div className={styles.frameWireframe} aria-hidden="true">
-                <span className={styles.wireBarWide} />
-                <span className={styles.wireBarShort} />
-              </div>
-            </div>
+              <span className={styles.phoneCaption}>
+                Live Pharmacy Demo · Tap to open ↗
+              </span>
+            </a>
           </div>
         </div>
 

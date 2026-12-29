@@ -143,7 +143,8 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
                   alt="Ravi Thakur, Founder of Rayvix Digital, Mathura"
                   width={44}
                   height={44}
-                  loading="lazy"
+                  priority
+                  sizes="44px"
                   className={styles.avatarImg}
                 />
               </div>
@@ -237,18 +238,21 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
                   alt="Ravi Thakur, Founder of Rayvix Digital, Mathura"
                   width={56}
                   height={56}
-                  loading="lazy"
+                  priority
+                  sizes="56px"
                   className={styles.avatarImg}
                 />
               </div>
               <div>
-                <h3 className={styles.bioName}>{article.author.name}</h3>
-                <div className={styles.bioRole}>{article.author.role} • Rayvix Digital</div>
+                <h3 className={styles.bioName}>Ravi Thakur, Founder of Rayvix Digital, Mathura</h3>
                 <p className={styles.bioDesc}>
-                  Based in Mathura, helping clinics, coaching institutes and local
-                  businesses across Mathura, Agra and Noida get found on Google
-                  and turn visits into calls.
+                  Helping clinics, coaching institutes and local businesses
+                  across Mathura, Agra and Noida get found on Google and turn
+                  visits into calls.
                 </p>
+                <Link href="/about" className={styles.bioLink}>
+                  About Ravi &amp; Rayvix Digital →
+                </Link>
               </div>
             </aside>
 

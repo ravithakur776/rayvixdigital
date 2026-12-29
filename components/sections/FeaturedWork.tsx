@@ -2,6 +2,7 @@
 
 import React, { useRef, useState, useEffect } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { Button } from "@/components/ui/Button";
 import styles from "./FeaturedWork.module.css";
 
@@ -15,6 +16,8 @@ interface WorkItem {
   category: string;
   summary: string;
   href: string;
+  image: string;
+  imagePosition?: string;
 }
 
 const WORK_ITEMS: WorkItem[] = [
@@ -29,6 +32,8 @@ const WORK_ITEMS: WorkItem[] = [
     summary:
       "A live sample pharmacy website with medicine enquiries, store hours and direct contact links.",
     href: "https://pharmacy-demo-lilac.vercel.app/",
+    image: "/images/pharmacy-demo-phone.jpg",
+    imagePosition: "center top",
   },
   {
     index: "02",
@@ -41,6 +46,7 @@ const WORK_ITEMS: WorkItem[] = [
     summary:
       "A sample coaching institute website built internally so parents can check courses, timings and location before calling.",
     href: "/portfolio/mathura-coaching-institute",
+    image: "",
   },
   {
     index: "03",
@@ -53,6 +59,7 @@ const WORK_ITEMS: WorkItem[] = [
     summary:
       "A sample restaurant website built internally with a clean mobile menu, Google Maps link and WhatsApp table enquiries.",
     href: "/portfolio/agra-family-restaurant",
+    image: "",
   },
 ];
 
@@ -150,35 +157,44 @@ export function FeaturedWork() {
 
           return (
             <article key={item.index} className={styles.slideCard}>
-              {/* Clean Dark Typographic Project Panel */}
-              <div
-                className={styles.visualSlot}
-                role="img"
-                aria-label={`${item.title} — ${item.label}`}
-              >
-                <div className={styles.placeholderChrome} aria-hidden="true">
-                  <span className={styles.chromeSlug}>
-                    {item.index} / {item.isConcept ? "STUDIO CONCEPT" : "LIVE DEMO"}
-                  </span>
-                  <span className={styles.chromeDots}>
-                    <span />
-                    <span />
-                    <span />
-                  </span>
+              {/* Bright Visible Project Preview */}
+              {item.image ? (
+                <div className={`${styles.visualSlot} ${styles.liveStage}`}>
+                  <div className={styles.thumbTop} aria-hidden="true">
+                    <span className={styles.thumbBadge}>LIVE DEMO</span>
+                    <span className={styles.thumbCategory}>{item.category}</span>
+                  </div>
+                  <div className={styles.miniPhoneWrap}>
+                    <Image
+                      src={item.image}
+                      alt={`${item.title} — ${item.label}`}
+                      width={240}
+                      height={492}
+                      loading="eager"
+                      sizes="240px"
+                      className={styles.miniPhoneImg}
+                    />
+                  </div>
                 </div>
-
-                <div className={styles.typePanelCenter} aria-hidden="true">
-                  <span className={styles.typePanelIndex}>{item.index}</span>
-                  <span className={styles.typePanelTitle}>{item.title}</span>
-                  <span className={styles.typePanelRule} />
+              ) : (
+                <div
+                  className={`${styles.visualSlot} ${styles.conceptStage}`}
+                  role="img"
+                  aria-label={`${item.title} — ${item.label}`}
+                >
+                  <div className={styles.thumbTop} aria-hidden="true">
+                    <span className={styles.thumbBadge}>
+                      STUDIO CONCEPT — NOT A CLIENT
+                    </span>
+                    <span className={styles.thumbCategory}>{item.index}</span>
+                  </div>
+                  <div className={styles.conceptCenter} aria-hidden="true">
+                    <span className={styles.conceptTitle}>{item.title}</span>
+                    <span className={styles.conceptRule} />
+                    <span className={styles.conceptMeta}>{item.category}</span>
+                  </div>
                 </div>
-
-                <div className={styles.placeholderFooter} aria-hidden="true">
-                  <span className={styles.placeholderLabel}>
-                    {item.category}
-                  </span>
-                </div>
-              </div>
+              )}
 
               {/* Project Details */}
               <div className={styles.slideBody}>

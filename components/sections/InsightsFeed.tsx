@@ -72,7 +72,8 @@ export function InsightsFeed() {
                       alt="Ravi Thakur, Founder of Rayvix Digital, Mathura"
                       width={32}
                       height={32}
-                      loading="lazy"
+                      priority
+                      sizes="32px"
                       className={styles.authorAvatarImg}
                     />
                   </div>

@@ -46,6 +46,18 @@ export default function ContactPage() {
             Share three quick details below or message us directly. You talk to
             Ravi in Hindi or English — no long forms, no sales team.
           </p>
+
+          <div className={styles.directStrip} aria-label="Direct phone and email">
+            <a href={`tel:${STUDIO_TOUCHPOINTS.phoneRaw}`} className={styles.directLink}>
+              <span className={styles.directTag}>Call</span>
+              <span>+91 95283 95833</span>
+            </a>
+            <span className={styles.directDivider} aria-hidden="true">•</span>
+            <a href={`mailto:${STUDIO_TOUCHPOINTS.email}`} className={styles.directLink}>
+              <span className={styles.directTag}>Email</span>
+              <span>{STUDIO_TOUCHPOINTS.email}</span>
+            </a>
+          </div>
         </div>
       </section>
 
