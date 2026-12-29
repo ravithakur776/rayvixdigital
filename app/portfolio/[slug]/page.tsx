@@ -3,8 +3,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { PORTFOLIO_DATA, getCaseStudyBySlug } from "@/lib/portfolio-data";
-import { Button } from "@/components/ui/Button";
+import {
+  CASE_STUDY_PROJECTS,
+  WHATSAPP_CONCEPT_URL,
+  getCaseStudyBySlug,
+} from "@/lib/portfolio-data";
 import { SITE_CONFIG } from "@/lib/constants";
 import styles from "./case-study.module.css";
 
@@ -13,8 +16,8 @@ interface PageProps {
 }
 
 export function generateStaticParams() {
-  return PORTFOLIO_DATA.map((item) => ({
-    slug: item.slug,
+  return CASE_STUDY_PROJECTS.map((item) => ({
+    slug: item.caseStudy.slug,
   }));
 }
 
@@ -25,25 +28,30 @@ export async function generateMetadata({
   const project = getCaseStudyBySlug(slug);
 
   if (!project) {
-    return {
-      title: "Case Study Not Found",
-    };
+    return { title: "Case Study Not Found" };
   }
 
   return {
-    title: `${project.title} — Studio Concept`,
-    description: project.overview,
+    title: `${project.name} — Case Study`,
+    description: project.description,
     openGraph: {
-      title: `${project.title} | Studio Concept`,
-      description: project.overview,
-      url: `${SITE_CONFIG.url}/portfolio/${project.slug}`,
+      title: `${project.name} | Rayvix Digital`,
+      description: project.description,
+      url: `${SITE_CONFIG.url}/portfolio/${project.caseStudy.slug}`,
       siteName: SITE_CONFIG.name,
       locale: SITE_CONFIG.locale,
       type: "website",
-      images: [{ url: `${SITE_CONFIG.url}/opengraph-image`, width: 1200, height: 630, alt: SITE_CONFIG.name }],
+      images: [
+        {
+          url: `${SITE_CONFIG.url}/opengraph-image`,
+          width: 1200,
+          height: 630,
+          alt: SITE_CONFIG.name,
+        },
+      ],
     },
     alternates: {
-      canonical: `${SITE_CONFIG.url}/portfolio/${project.slug}`,
+      canonical: `${SITE_CONFIG.url}/portfolio/${project.caseStudy.slug}`,
     },
   };
 }
@@ -56,175 +64,148 @@ export default async function CaseStudyPage({ params }: PageProps) {
     notFound();
   }
 
+  const cs = project.caseStudy;
+
   return (
-    <>
-      {/* ──────────────────────────────────────────────────
-          CASE STUDY HERO
-          ────────────────────────────────────────────────── */}
-      <section className={styles.heroSection} aria-label="Case Study Overview">
+    <div className={styles.page}>
+      <section className={styles.heroSection} aria-label={`${project.name} Case Study`}>
         <div className="container">
           <Link href="/portfolio" className={styles.backLink}>
-            <svg
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <line x1="19" y1="12" x2="5" y2="12" />
-              <polyline points="12 19 5 12 12 5" />
-            </svg>
-            <span>Back to All Concept Projects</span>
+            ← Back to Selected Work
           </Link>
 
           <div className={styles.metaRow}>
-            <span className={styles.categoryTag}>{project.category}</span>
-            <span className={styles.clientText}>{project.client}</span>
-            <span className={styles.clientText}>• {project.year}</span>
+            <span
+              className={
+                project.isLiveClient ? styles.badgeLive : styles.badgeConcept
+              }
+            >
+              {project.badge}
+            </span>
+            <span className={styles.metaText}>{project.metaLine}</span>
           </div>
 
-          <h1 className={styles.title}>{project.title}</h1>
-          <p className={styles.tagline}>{project.tagline}</p>
-          <p className={styles.overview}>{project.overview}</p>
+          <h1 className={styles.title}>{project.name}</h1>
+          <p className={styles.description}>{project.description}</p>
 
-          {/* Key Metrics Banner */}
-          <div className={styles.metricsBanner}>
-            <div className={styles.metricsGrid}>
-              {project.metrics.map((m) => (
-                <div key={m.label} className={styles.metricItem}>
-                  <span className={styles.metricValue}>{m.value}</span>
-                  <span className={styles.metricLabel}>{m.label}</span>
+          <div className={styles.heroActions}>
+            <a
+              href={project.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.primaryBtn}
+            >
+              View live site ↗
+            </a>
+            <span className={styles.proofChip}>{project.proofChip}</span>
+          </div>
+        </div>
+      </section>
+
+      {/* Browser Frame Screenshot */}
+      <section className={styles.previewSection} aria-label="Website preview">
+        <div className="container">
+          <div className={styles.browserFrame}>
+            <div className={styles.browserTop} aria-hidden="true">
+              <span className={styles.browserDots}>
+                <span />
+                <span />
+                <span />
+              </span>
+              <span className={styles.browserUrl}>{project.displayHost}</span>
+            </div>
+
+            <div className={styles.screenArea}>
+              {project.screenshot ? (
+                <Image
+                  src={project.screenshot}
+                  alt={project.screenshotAlt}
+                  fill
+                  sizes="(max-width: 1200px) 100vw, 1200px"
+                  className={styles.screenshotImg}
+                />
+              ) : (
+                <div className={styles.fallbackPanel}>
+                  <p className={styles.fallbackEyebrow}>{project.metaLine}</p>
+                  <p className={styles.fallbackTitle}>{project.name}</p>
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={styles.fallbackLink}
+                  >
+                    Open {project.displayHost} ↗
+                  </a>
                 </div>
+              )}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Problem -> What We Built -> Key Features */}
+      <section className={styles.bodySection} aria-label="Case study details">
+        <div className="container">
+          <div className={styles.storyGrid}>
+            <article className={styles.storyCard}>
+              <span className={styles.blockLabel}>01 — The Problem</span>
+              <h2 className={styles.blockHeading}>What needed solving</h2>
+              <p className={styles.blockText}>{cs.problem}</p>
+            </article>
+
+            <article className={styles.storyCard}>
+              <span className={styles.blockLabel}>02 — What We Built</span>
+              <h2 className={styles.blockHeading}>How the website works</h2>
+              <p className={styles.blockText}>{cs.whatWeBuilt}</p>
+            </article>
+          </div>
+
+          <div className={styles.featuresBlock}>
+            <span className={styles.blockLabel}>03 — Key Features</span>
+            <h2 className={styles.blockHeading}>Included in this build</h2>
+            <ul className={styles.featuresList}>
+              {cs.keyFeatures.map((feat) => (
+                <li key={feat} className={styles.featureItem}>
+                  <span className={styles.featureDash} aria-hidden="true">—</span>
+                  <span>{feat}</span>
+                </li>
               ))}
+            </ul>
+            <p className={styles.designNote}>{cs.designNotes}</p>
+          </div>
+
+          <div className={styles.bottomCta}>
+            <div>
+              <h2 className={styles.ctaHeading}>
+                Want to inspect the live build yourself?
+              </h2>
+              <p className={styles.ctaSub}>
+                Open {project.displayHost} or message us on WhatsApp for a free
+                homepage concept for your business.
+              </p>
+            </div>
+
+            <div className={styles.ctaButtons}>
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles.primaryBtn}
+              >
+                View live site ↗
+              </a>
+              <a
+                href={WHATSAPP_CONCEPT_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles.outlineBtn}
+              >
+                Get Free Concept
+              </a>
             </div>
           </div>
         </div>
       </section>
-
-      {/* ──────────────────────────────────────────────────
-          HERO SHOWCASE IMAGE
-          ────────────────────────────────────────────────── */}
-      <section className={styles.showcaseSection} aria-label="Project Visual Showcase">
-        <div className="container">
-          <div className={styles.imageFrame}>
-            <Image
-              src={project.heroImage}
-              alt={`${project.title} — Full Case Study Visual`}
-              width={1400}
-              height={1800}
-              priority
-              className={styles.showcaseImg}
-              sizes="(max-width: 1200px) 100vw, 1200px"
-            />
-          </div>
-        </div>
-      </section>
-
-      {/* ──────────────────────────────────────────────────
-          NARRATIVE: CHALLENGE & SOLUTION
-          ────────────────────────────────────────────────── */}
-      <section className={styles.narrativeSection} aria-label="Problem and solution">
-        <div className="container">
-          <div className={styles.narrativeGrid}>
-            <div className={styles.narrativeBlock}>
-              <span className={styles.blockLabel}>Common Problem</span>
-              <h2 className={styles.blockHeading}>What customers usually struggle with</h2>
-              <p className={styles.blockText}>{project.challenge}</p>
-            </div>
-
-            <div className={styles.narrativeBlock}>
-              <span className={styles.blockLabel}>Simple Fix</span>
-              <h2 className={styles.blockHeading}>What this concept includes</h2>
-              <p className={styles.blockText}>{project.solution}</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ──────────────────────────────────────────────────
-          WHAT IS INCLUDED
-          ────────────────────────────────────────────────── */}
-      <section className={styles.specsSection} aria-label="What is included">
-        <div className="container">
-          <div className={styles.specsGrid}>
-            <div className={styles.specCard}>
-              <h3 className={styles.specTitle}>Pages &amp; Sections</h3>
-              <div className={styles.chipsList}>
-                {project.deliverables.map((d) => (
-                  <span key={d} className={styles.chip}>
-                    — {d}
-                  </span>
-                ))}
-              </div>
-            </div>
-
-            <div className={styles.specCard}>
-              <h3 className={styles.specTitle}>What Customers Can Do</h3>
-              <div className={styles.chipsList}>
-                {project.technologies.map((t) => (
-                  <span key={t} className={styles.chip}>
-                    — {t}
-                  </span>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ──────────────────────────────────────────────────
-          STUDIO CONCEPT & TECHNICAL NOTE
-          ────────────────────────────────────────────────── */}
-      {project.studioNote && (
-        <section className={styles.testimonialSection} aria-label="Studio Concept Rationale">
-          <div className="container">
-            <div className={styles.testimonialCard}>
-              <div className={styles.quoteMark} aria-hidden="true">✦</div>
-              <blockquote className={styles.quoteText}>
-                {project.studioNote.summary}
-              </blockquote>
-              <div className={styles.quoteAuthor}>Rayvix Digital Team</div>
-              <div className={styles.quoteRole}>
-                {project.studioNote.category} • Studio Concept
-              </div>
-            </div>
-          </div>
-        </section>
-      )}
-
-      {/* ──────────────────────────────────────────────────
-          BOTTOM INQUIRY BAR
-          ────────────────────────────────────────────────── */}
-      <div className={styles.inquiryBar}>
-        <div className={`container ${styles.inquiryInner}`}>
-          <div>
-            <h3 style={{ fontFamily: "var(--dm-font-display)", fontSize: "1.5rem", color: "var(--dm-text-primary)", marginBottom: "4px" }}>
-              Ready to build something similar for your business?
-            </h3>
-            <p style={{ color: "var(--dm-text-body)", fontSize: "var(--text-sm)" }}>
-              Direct work with our Mathura-based team.
-            </p>
-          </div>
-
-          <Button
-            href={`/contact?project=${project.slug}`}
-            variant="primary"
-            size="md"
-            icon={
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <line x1="5" y1="12" x2="19" y2="12" />
-                <polyline points="12 5 19 12 12 19" />
-              </svg>
-            }
-          >
-            Get My Free Check
-          </Button>
-        </div>
-      </div>
-    </>
+    </div>
   );
 }

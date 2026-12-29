@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { SERVICE_CATEGORIES, SITE_CONFIG } from "@/lib/constants";
-import { PORTFOLIO_DATA } from "@/lib/portfolio-data";
+import { CASE_STUDY_PROJECTS } from "@/lib/portfolio-data";
 import { INSIGHT_ARTICLES } from "@/lib/insights-data";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -73,9 +73,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8
   }));
 
-  // Dynamic Portfolio entries
-  const portfolioRoutes: MetadataRoute.Sitemap = PORTFOLIO_DATA.map((study) => ({
-    url: `${baseUrl}/portfolio/${study.slug}`,
+  // Dynamic Portfolio mini case studies
+  const portfolioRoutes: MetadataRoute.Sitemap = CASE_STUDY_PROJECTS.map((study) => ({
+    url: `${baseUrl}/portfolio/${study.caseStudy.slug}`,
     lastModified: currentDate,
     changeFrequency: "monthly",
     priority: 0.85

@@ -1,0 +1,254 @@
+"use client";
+
+import React, { useState } from "react";
+import Link from "next/link";
+import Image from "next/image";
+import {
+  SELECTED_WORK,
+  WORK_CATEGORIES,
+  WHATSAPP_CONCEPT_URL,
+  type ProjectItem,
+} from "@/lib/portfolio-data";
+import styles from "./SelectedWorkShowcase.module.css";
+
+interface SelectedWorkShowcaseProps {
+  mode: "homepage" | "portfolio";
+}
+
+export function SelectedWorkShowcase({ mode }: SelectedWorkShowcaseProps) {
+  const [activeCategory, setActiveCategory] = useState<string>("All");
+  const isHomepage = mode === "homepage";
+
+  const baseItems = isHomepage ? SELECTED_WORK.slice(0, 4) : SELECTED_WORK;
+  const visibleItems =
+    activeCategory === "All"
+      ? baseItems
+      : baseItems.filter((item) => item.category === activeCategory);
+
+  return (
+    <section
+      id={isHomepage ? "work" : "selected-work"}
+      className={isHomepage ? styles.sectionHome : styles.sectionPortfolio}
+      aria-label="Selected Work"
+    >
+      <div className="container">
+        {/* Header */}
+        <div className={styles.header}>
+          <p className={styles.eyebrow}>
+            {isHomepage && <span className={styles.sectionNum} aria-hidden="true">05</span>}
+            <span className={styles.eyebrowLine} aria-hidden="true" />
+            <span>SELECTED WORK</span>
+          </p>
+
+          {isHomepage ? (
+            <h2 className={styles.heading}>Real websites. Real businesses.</h2>
+          ) : (
+            <h1 className={styles.headingPage}>Real websites. Real businesses.</h1>
+          )}
+
+          <p className={styles.sub}>
+            Live client work and studio concepts for coaching institutes,
+            clinics, gyms, resorts and online stores — built to bring calls,
+            bookings and orders, not just compliments.
+          </p>
+        </div>
+
+        {/* Category Filter Chips (interactive filtering) */}
+        <div
+          className={styles.filterBar}
+          role="tablist"
+          aria-label="Filter projects by category"
+        >
+          {WORK_CATEGORIES.map((category) => {
+            const isActive = activeCategory === category;
+            return (
+              <button
+                key={category}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                className={`${styles.filterChip} ${
+                  isActive ? styles.filterChipActive : ""
+                }`}
+                onClick={() => setActiveCategory(category)}
+              >
+                {category}
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Projects Grid */}
+        {visibleItems.length > 0 ? (
+          <div className={styles.grid}>
+            {visibleItems.map((project: ProjectItem) => {
+              const isFlagshipWide =
+                Boolean(project.isFlagship) && activeCategory === "All";
+              const caseHref = project.caseStudy
+                ? `/portfolio/${project.caseStudy.slug}`
+                : null;
+
+              return (
+                <article
+                  key={project.id}
+                  className={`${styles.card} ${
+                    isFlagshipWide ? styles.cardFlagship : ""
+                  }`}
+                >
+                  {/* Clean Browser Frame with Real Screenshot */}
+                  <div className={styles.browserFrame}>
+                    <div className={styles.browserTop} aria-hidden="true">
+                      <span className={styles.browserDots}>
+                        <span />
+                        <span />
+                        <span />
+                      </span>
+                      <span className={styles.browserUrl}>
+                        {project.displayHost}
+                      </span>
+                    </div>
+
+                    <div className={styles.screenArea}>
+                      {project.screenshot ? (
+                        <a
+                          href={project.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className={styles.screenLink}
+                          tabIndex={-1}
+                          aria-hidden="true"
+                        >
+                          <Image
+                            src={project.screenshot}
+                            alt={project.screenshotAlt}
+                            fill
+                            sizes={
+                              isFlagshipWide
+                                ? "(max-width: 900px) 100vw, 760px"
+                                : "(max-width: 900px) 100vw, 560px"
+                            }
+                            className={styles.screenshotImg}
+                          />
+                        </a>
+                      ) : (
+                        <a
+                          href={project.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className={styles.checkpointFallback}
+                        >
+                          <span className={styles.checkpointEyebrow}>
+                            {project.metaLine}
+                          </span>
+                          <span className={styles.checkpointName}>
+                            {project.name}
+                          </span>
+                          <span className={styles.checkpointNote}>
+                            {project.displayHost} · Open live site ↗
+                          </span>
+                        </a>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Card Details */}
+                  <div className={styles.cardBody}>
+                    <div className={styles.metaTop}>
+                      <span
+                        className={
+                          project.isLiveClient
+                            ? styles.badgeLive
+                            : styles.badgeConcept
+                        }
+                      >
+                        {project.badge}
+                      </span>
+                      <span className={styles.metaLine}>{project.metaLine}</span>
+                    </div>
+
+                    <h3 className={styles.cardTitle}>
+                      {caseHref ? (
+                        <Link href={caseHref} className={styles.titleLink}>
+                          {project.name}
+                        </Link>
+                      ) : (
+                        <a
+                          href={project.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className={styles.titleLink}
+                        >
+                          {project.name}
+                        </a>
+                      )}
+                    </h3>
+
+                    <p className={styles.description}>{project.description}</p>
+
+                    <div className={styles.proofChip}>{project.proofChip}</div>
+
+                    <div className={styles.actions}>
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={styles.liveLink}
+                      >
+                        View live site ↗
+                      </a>
+
+                      {caseHref && (
+                        <Link href={caseHref} className={styles.caseLink}>
+                          Read case study →
+                        </Link>
+                      )}
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        ) : (
+          <div className={styles.emptyState}>
+            <p>
+              No project in this category on the homepage preview.{" "}
+              {isHomepage && (
+                <Link href="/portfolio" className={styles.emptyLink}>
+                  See all work →
+                </Link>
+              )}
+            </p>
+          </div>
+        )}
+
+        {/* Homepage Link to Full Portfolio */}
+        {isHomepage && (
+          <div className={styles.seeAllRow}>
+            <Link href="/portfolio" className={styles.seeAllLink}>
+              See all work →
+            </Link>
+          </div>
+        )}
+
+        {/* Bottom CTA Strip */}
+        <div className={styles.ctaStrip}>
+          <div>
+            <p className={styles.ctaEyebrow}>Free Concept</p>
+            <h2 className={styles.ctaHeading}>
+              Your business next — get a free homepage concept on WhatsApp
+            </h2>
+          </div>
+
+          <a
+            href={WHATSAPP_CONCEPT_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={styles.ctaButton}
+          >
+            Get Free Concept on WhatsApp
+          </a>
+        </div>
+      </div>
+    </section>
+  );
+}

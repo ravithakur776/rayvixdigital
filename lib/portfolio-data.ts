@@ -1,205 +1,181 @@
 /* ============================================================
-   RAYVIX DIGITAL — Portfolio Live Demos & Studio Concepts
-   Single source of truth for live work and local concept demos.
+   RAYVIX DIGITAL — Selected Work Showcase & Mini Case Studies
+   Single source of truth for the six featured websites.
    ============================================================ */
 
-export interface CaseStudyMetric {
-  value: string;
-  label: string;
-}
+export type WorkCategory =
+  | "Coaching"
+  | "Clinics"
+  | "Gyms"
+  | "Hospitality"
+  | "E-commerce";
 
-export interface StudioConceptNote {
-  summary: string;
-  category: string;
-}
+export const WORK_CATEGORIES = [
+  "All",
+  "Coaching",
+  "Clinics",
+  "Gyms",
+  "Hospitality",
+  "E-commerce",
+] as const;
 
-export interface CaseStudyDetail {
+export interface CaseStudyContent {
   slug: string;
-  title: string;
-  client: string;
-  isConcept: boolean;
-  category:
-    | "Web Development"
-    | "Creative Direction"
-    | "Brand Identity"
-    | "Digital Systems"
-    | "AI Automation"
-    | "SEO & Marketing";
-  tags: string[];
-  year: string;
-  duration: string;
-  heroImage: string;
-  metricHighlight: string;
-  metrics: CaseStudyMetric[];
-  tagline: string;
-  overview: string;
-  challenge: string;
-  solution: string;
-  technologies: string[];
-  deliverables: string[];
-  studioNote: StudioConceptNote;
+  problem: string;
+  whatWeBuilt: string;
+  keyFeatures: string[];
+  designNotes: string;
 }
 
-export interface LiveProject {
+export interface ProjectItem {
   id: string;
-  businessName: string;
-  city: string;
-  category: string;
-  whatWeDid: string;
-  resultLine: string;
-  statusLabel: string;
+  name: string;
+  badge: "LIVE CLIENT WORK" | "STUDIO CONCEPT";
+  isLiveClient: boolean;
+  isFlagship?: boolean;
+  category: WorkCategory;
+  metaLine: string;
+  description: string;
+  proofChip: string;
   liveUrl: string;
+  screenshot?: string;
+  screenshotAlt: string;
+  displayHost: string;
+  caseStudy?: CaseStudyContent;
 }
 
-export const LIVE_PROJECTS: LiveProject[] = [
+export const WHATSAPP_CONCEPT_URL =
+  "https://wa.me/919528395833?text=Namaste,+mujhe+apne+business+ke+liye+free+homepage+concept+chahiye";
+
+export const SELECTED_WORK: ProjectItem[] = [
   {
-    id: "shree-krishna-medicos-pharmacy",
-    businessName: "Shree Krishna Medicos & Pharmacy",
-    city: "Mathura · Live Demo",
-    category: "Website",
-    whatWeDid:
-      "Fast, mobile-friendly pharmacy website with medicine enquiries, store info and direct contact links.",
-    resultLine: "Live working demo — open it below to test every screen yourself.",
-    statusLabel: "Live Demo",
-    liveUrl: "https://pharmacy-demo-lilac.vercel.app/",
+    id: "emprise-academy",
+    name: "Emprise Academy",
+    badge: "LIVE CLIENT WORK",
+    isLiveClient: true,
+    isFlagship: true,
+    category: "Coaching",
+    metaLine: "Coaching · Mathura",
+    description:
+      "A results-led admissions website for Mathura's IIT-JEE & NEET academy.",
+    proofChip: "Named student ranks + scholarship-test funnel",
+    liveUrl: "https://empriseacademy.com",
+    screenshotAlt: "Emprise Academy website by Rayvix Digital",
+    displayHost: "empriseacademy.com",
+    caseStudy: {
+      slug: "emprise-academy",
+      problem:
+        "Parents comparing IIT-JEE and NEET coaching institutes in Mathura need clear proof of student results, batch options and an easy way to register for a scholarship test — without digging through scattered pamphlets or WhatsApp forwards.",
+      whatWeBuilt:
+        "We built a results-led admissions website focused on named student ranks, clear course structure and a direct scholarship-test funnel built for fast mobile browsing.",
+      keyFeatures: [
+        "Named student ranks displayed prominently on the homepage",
+        "Dedicated scholarship-test registration funnel",
+        "Structured IIT-JEE & NEET course pages for parents and students",
+        "Mobile-first layout with clear admission enquiry paths",
+        "Direct contact flow for quick counselling follow-ups",
+      ],
+      designNotes:
+        "Every section puts proof and action first — parents see real named ranks early, understand the academic tracks cleanly and move straight toward scholarship-test registration.",
+    },
+  },
+  {
+    id: "vedanta-dental",
+    name: "Vedanta Dental",
+    badge: "STUDIO CONCEPT",
+    isLiveClient: false,
+    category: "Clinics",
+    metaLine: "Clinics · Mathura",
+    description:
+      "A scroll-driven 3D story that turns dental anxiety into booked appointments, with transparent treatment pricing.",
+    proofChip: "14 treatments with price ranges + WhatsApp booking",
+    liveUrl: "https://vedanta-dental-clinic.vercel.app",
+    screenshotAlt: "Vedanta Dental website by Rayvix Digital",
+    displayHost: "vedanta-dental-clinic.vercel.app",
+    caseStudy: {
+      slug: "vedanta-dental",
+      problem:
+        "Many patients delay dental visits because clinics feel intimidating and treatment pricing stays unclear until after a consultation.",
+      whatWeBuilt:
+        "We designed a calm, scroll-driven 3D clinic concept that walks visitors through painless care step by step, lists 14 treatments with transparent price ranges, and connects straight to WhatsApp booking.",
+      keyFeatures: [
+        "Scroll-driven 3D visual storytelling aimed at easing dental anxiety",
+        "14 treatments listed clearly with upfront price ranges",
+        "Direct WhatsApp appointment booking flow",
+        "Clinic details, timings and location laid out for local Mathura patients",
+        "Calm, reassuring typography and clear mobile navigation",
+      ],
+      designNotes:
+        "Instead of generic stock dental banners, the layout paces information calmly — reducing uncertainty about procedures and pricing before asking the patient to book.",
+    },
+  },
+  {
+    id: "lions-fitness",
+    name: "Lion's Fitness",
+    badge: "STUDIO CONCEPT",
+    isLiveClient: false,
+    category: "Gyms",
+    metaLine: "Gyms · Mathura",
+    description:
+      "A high-energy membership funnel: goal tools, pricing and a free-trial pass in two taps.",
+    proofChip: "Trial-pass + WhatsApp conversion flow",
+    liveUrl: "https://lions-fitness-gym.vercel.app",
+    screenshot: "/images/work-lions-fitness.jpg",
+    screenshotAlt: "Lion's Fitness website by Rayvix Digital",
+    displayHost: "lions-fitness-gym.vercel.app",
+  },
+  {
+    id: "xevoras",
+    name: "XEVORAS",
+    badge: "LIVE CLIENT WORK",
+    isLiveClient: true,
+    category: "E-commerce",
+    metaLine: "E-commerce · Fashion Tech",
+    description:
+      "A premium fashion store with AI try-on and a 3D fitting room.",
+    proofChip: "Working cart + AI try-on + 3D fitting room",
+    liveUrl: "https://www.xevoras.com",
+    screenshot: "/images/work-xevoras.jpg",
+    screenshotAlt: "XEVORAS website by Rayvix Digital",
+    displayHost: "xevoras.com",
+  },
+  {
+    id: "lakshya-academy",
+    name: "Lakshya Academy",
+    badge: "LIVE CLIENT WORK",
+    isLiveClient: true,
+    category: "Coaching",
+    metaLine: "Coaching · Mathura",
+    description:
+      "An admissions engine for an IIT-BHU-led academy: courses, results, scholarship test and WhatsApp enquiry in one flow.",
+    proofChip: "Courses, faculty, results + WhatsApp enquiry",
+    liveUrl: "https://www.lakshyaiit.com",
+    screenshot: "/images/work-lakshya-academy.jpg",
+    screenshotAlt: "Lakshya Academy website by Rayvix Digital",
+    displayHost: "lakshyaiit.com",
+  },
+  {
+    id: "amar-resort",
+    name: "Amar Resort",
+    badge: "STUDIO CONCEPT",
+    isLiveClient: false,
+    category: "Hospitality",
+    metaLine: "Hospitality & Weddings · Mathura",
+    description:
+      "A luxury stay-and-weddings website built to sell banquet enquiries, not just rooms.",
+    proofChip: "Rooms + wedding & banquet enquiry journey",
+    liveUrl: "https://amarresortmathura.vercel.app",
+    screenshot: "/images/work-amar-resort.jpg",
+    screenshotAlt: "Amar Resort website by Rayvix Digital",
+    displayHost: "amarresortmathura.vercel.app",
   },
 ];
 
-export const PORTFOLIO_DATA: CaseStudyDetail[] = [
-  {
-    slug: "aurora-health-clinic",
-    title: "Aurora Integrative Health",
-    client: "STUDIO CONCEPT — NOT A CLIENT",
-    isConcept: true,
-    category: "SEO & Marketing",
-    tags: ["Clinic Website", "Google Maps", "Doctor Timings", "Appointment Requests"],
-    year: "2026",
-    duration: "Studio Concept",
-    heroImage: "/images/case-study-bloom.webp",
-    metricHighlight: "Clinic Info • Google Maps",
-    metrics: [
-      { value: "Treatments", label: "Clear list of services offered" },
-      { value: "Timings", label: "Doctor hours & directions" },
-      { value: "Google Maps", label: "Easy local map connection" },
-      { value: "Booking", label: "Call or WhatsApp appointment button" },
-    ],
-    tagline: "Clinic website with treatment info, timings, Google Maps and easy booking",
-    overview:
-      "Aurora Integrative Health is a sample clinic website built internally to show how patients can quickly check treatments, doctor timings, clinic address and book an appointment from their phone.",
-    challenge:
-      "Patients searching nearby often find incomplete Google listings, old phone numbers or slow clinic websites where it is hard to tell what treatments are available.",
-    solution:
-      "This concept organizes treatments clearly, highlights doctor timings and clinic directions, and adds simple Call and WhatsApp buttons for faster appointment requests.",
-    technologies: [
-      "Treatment & services list",
-      "Doctor profile & timings",
-      "Google Maps directions",
-      "WhatsApp booking button",
-      "Mobile-friendly layout",
-    ],
-    deliverables: [
-      "Clinic homepage & services pages",
-      "Doctor timings & location details",
-      "Google Business Profile link",
-      "One-tap Call & WhatsApp booking",
-      "Basic local search setup",
-    ],
-    studioNote: {
-      summary:
-        "Built internally as a sample clinic site showing how clear treatment pages, accurate timings and easy booking buttons make calling your clinic effortless.",
-      category: "Clinic & Local Search Concept",
-    },
-  },
-  {
-    slug: "mathura-coaching-institute",
-    title: "Mathura Coaching Institute",
-    client: "STUDIO CONCEPT — NOT A CLIENT",
-    isConcept: true,
-    category: "Web Development",
-    tags: ["Coaching Website", "Batch Timings", "Course Details", "WhatsApp Enquiries"],
-    year: "2026",
-    duration: "Studio Concept",
-    heroImage: "/images/case-study-impact.webp",
-    metricHighlight: "Courses • Batch Timings",
-    metrics: [
-      { value: "Courses", label: "Class-wise list & subjects" },
-      { value: "Timings", label: "Batch schedule in plain view" },
-      { value: "WhatsApp", label: "One-tap fee & admission enquiry" },
-      { value: "Google Maps", label: "Easy directions for parents" },
-    ],
-    tagline: "Coaching institute website with courses, batch timings and parent enquiries",
-    overview:
-      "Mathura Coaching Institute is a sample website built internally for local coaching classes — showing parents and students clear course details, batch timings, teacher profiles and direct WhatsApp enquiry buttons.",
-    challenge:
-      "Parents looking for coaching classes in Mathura often have to message five numbers just to ask which classes are taught, what the batch timings are, and where the centre is located.",
-    solution:
-      "This concept lists every course and batch timing clearly on mobile, introduces faculty in plain words, embeds Google Maps directions, and adds a single WhatsApp button for fee and demo-class enquiries.",
-    technologies: [
-      "Class & course directory",
-      "Clear batch timings table",
-      "Faculty overview section",
-      "Demo-class WhatsApp button",
-      "Google Maps directions",
-    ],
-    deliverables: [
-      "Homepage with courses & highlights",
-      "Batch timings & subjects section",
-      "Teacher introduction block",
-      "Direct Call & WhatsApp admission buttons",
-      "Google Maps & local search setup",
-    ],
-    studioNote: {
-      summary:
-        "Built internally as a sample coaching class website so local institute owners can see how parents check courses, timings and location before calling.",
-      category: "Coaching Institute Concept",
-    },
-  },
-  {
-    slug: "agra-family-restaurant",
-    title: "Agra Family Restaurant",
-    client: "STUDIO CONCEPT — NOT A CLIENT",
-    isConcept: true,
-    category: "Brand Identity",
-    tags: ["Restaurant Website", "Menu & Prices", "Table Enquiries", "Google Maps"],
-    year: "2026",
-    duration: "Studio Concept",
-    heroImage: "/images/case-study-partner.webp",
-    metricHighlight: "Menu • Table Enquiries",
-    metrics: [
-      { value: "Menu", label: "Clear sections & item prices" },
-      { value: "Timings", label: "Opening hours & address" },
-      { value: "WhatsApp", label: "Table & party booking button" },
-      { value: "Directions", label: "One-tap Google Maps link" },
-    ],
-    tagline: "Restaurant website with clean menu, prices, hours and quick table enquiries",
-    overview:
-      "Agra Family Restaurant is a sample restaurant website built internally to show how diners can browse the menu with prices, check opening hours, find directions and book a table or party enquiry on WhatsApp.",
-    challenge:
-      "Hungry customers searching nearby often leave when a restaurant only has blurry menu photos on Instagram or no clear opening hours and address.",
-    solution:
-      "This concept puts a clean mobile-readable menu with categories and prices right up front, along with opening hours, parking/location info and direct Call and WhatsApp buttons for table and catering enquiries.",
-    technologies: [
-      "Mobile-readable menu & prices",
-      "Veg / category sections",
-      "Opening hours & address",
-      "Table & party WhatsApp button",
-      "One-tap Google Maps link",
-    ],
-    deliverables: [
-      "Restaurant homepage & story",
-      "Categorized menu with clear pricing",
-      "Hours, address & Google Maps link",
-      "Table & group booking WhatsApp button",
-      "Basic Google Business setup",
-    ],
-    studioNote: {
-      summary:
-        "Built internally as a sample restaurant website showing how a clear menu, accurate timings and easy WhatsApp booking help local diners choose you faster.",
-      category: "Restaurant Concept",
-    },
-  },
-];
+export const CASE_STUDY_PROJECTS = SELECTED_WORK.filter(
+  (item): item is ProjectItem & { caseStudy: CaseStudyContent } =>
+    Boolean(item.caseStudy)
+);
 
-export function getCaseStudyBySlug(slug: string): CaseStudyDetail | undefined {
-  return PORTFOLIO_DATA.find((study) => study.slug === slug);
+export function getCaseStudyBySlug(slug: string) {
+  return CASE_STUDY_PROJECTS.find((p) => p.caseStudy.slug === slug);
 }
