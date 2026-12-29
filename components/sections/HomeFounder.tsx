@@ -10,7 +10,7 @@ export function HomeFounder() {
           {/* Founder Photo */}
           <div className={styles.photoFrame}>
             <Image
-              src="/images/ravi-thakur.jpg"
+              src="/images/ravi-thakur-v2.jpg"
               alt="Ravi Thakur, Founder of Rayvix Digital, Mathura"
               fill
               loading="lazy"

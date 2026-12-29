@@ -139,7 +139,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
             <div className={styles.authorStrip}>
               <div className={styles.authorAvatar}>
                 <Image
-                  src="/images/ravi-thakur-avatar.jpg"
+                  src="/images/ravi-thakur-avatar-v2.jpg"
                   alt="Ravi Thakur, Founder of Rayvix Digital, Mathura"
                   width={44}
                   height={44}
@@ -233,7 +233,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
             <aside className={styles.authorBioCard} aria-label="Author Profile">
               <div className={styles.bioAvatar}>
                 <Image
-                  src="/images/ravi-thakur-avatar.jpg"
+                  src="/images/ravi-thakur-avatar-v2.jpg"
                   alt="Ravi Thakur, Founder of Rayvix Digital, Mathura"
                   width={56}
                   height={56}

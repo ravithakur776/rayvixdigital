@@ -89,7 +89,7 @@ export default function AboutPage() {
           <div className={styles.founderGrid}>
             <div className={styles.founderPhotoFrame}>
               <Image
-                src="/images/ravi-thakur.jpg"
+                src="/images/ravi-thakur-v2.jpg"
                 alt="Ravi Thakur, Founder of Rayvix Digital, Mathura"
                 fill
                 loading="lazy"
@@ -135,7 +135,7 @@ export default function AboutPage() {
                 {member.initials === "RT" ? (
                   <div className={styles.memberPhotoFrame}>
                     <Image
-                      src="/images/ravi-thakur.jpg"
+                      src="/images/ravi-thakur-v2.jpg"
                       alt="Ravi Thakur, Founder of Rayvix Digital, Mathura"
                       fill
                       loading="lazy"

@@ -68,7 +68,7 @@ export function InsightsFeed() {
                 <div className={styles.authorBlock}>
                   <div className={styles.authorAvatar}>
                     <Image
-                      src="/images/ravi-thakur-avatar.jpg"
+                      src="/images/ravi-thakur-avatar-v2.jpg"
                       alt="Ravi Thakur, Founder of Rayvix Digital, Mathura"
                       width={32}
                       height={32}

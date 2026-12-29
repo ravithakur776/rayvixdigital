@@ -24,7 +24,7 @@
 
 .photoImg {
   object-fit: cover;
-  object-position: center 22%;
+  object-position: center 16%;
 }
 
 .photoPlaceholder::before {
