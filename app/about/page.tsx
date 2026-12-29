@@ -92,9 +92,9 @@ export default function AboutPage() {
                 src="/images/ravi-thakur.jpg"
                 alt="Ravi Thakur, Founder of Rayvix Digital, Mathura"
                 fill
+                loading="lazy"
                 sizes="(max-width: 900px) 100vw, 380px"
                 className={styles.founderPhotoImg}
-                priority
               />
             </div>
 
@@ -138,6 +138,7 @@ export default function AboutPage() {
                       src="/images/ravi-thakur.jpg"
                       alt="Ravi Thakur, Founder of Rayvix Digital, Mathura"
                       fill
+                      loading="lazy"
                       sizes="(max-width: 640px) 100vw, (max-width: 900px) 50vw, 380px"
                       className={styles.founderPhotoImg}
                     />

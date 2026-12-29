@@ -13,6 +13,7 @@ export function HomeFounder() {
               src="/images/ravi-thakur.jpg"
               alt="Ravi Thakur, Founder of Rayvix Digital, Mathura"
               fill
+              loading="lazy"
               sizes="(max-width: 900px) 100vw, 420px"
               className={styles.photoImg}
             />

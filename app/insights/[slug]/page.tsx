@@ -1,6 +1,7 @@
 import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import { INSIGHT_ARTICLES, type InsightArticle } from "@/lib/insights-data";
 import { SITE_CONFIG } from "@/lib/constants";
@@ -128,7 +129,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
             <div className={styles.headerMeta}>
               <span className={styles.categoryBadge}>{article.category}</span>
               <span className={styles.readTime}>{article.readTime}</span>
-              <span style={{ color: "rgba(200, 173, 141, 0.4)" }}>•</span>
+              <span style={{ color: "var(--dm-border-gold)" }}>•</span>
               <span className={styles.readTime}>{article.publishedDate}</span>
             </div>
 
@@ -136,8 +137,15 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
             <p className={styles.subtitle}>{article.subtitle}</p>
 
             <div className={styles.authorStrip}>
-              <div className={styles.authorAvatar} aria-hidden="true">
-                {article.author.avatarInitials}
+              <div className={styles.authorAvatar}>
+                <Image
+                  src="/images/ravi-thakur-avatar.jpg"
+                  alt="Ravi Thakur, Founder of Rayvix Digital, Mathura"
+                  width={44}
+                  height={44}
+                  loading="lazy"
+                  className={styles.avatarImg}
+                />
               </div>
               <div className={styles.authorDetails}>
                 <span className={styles.authorName}>By {article.author.name}</span>
@@ -223,8 +231,15 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
 
             {/* Author Bio Card */}
             <aside className={styles.authorBioCard} aria-label="Author Profile">
-              <div className={styles.bioAvatar} aria-hidden="true">
-                {article.author.avatarInitials}
+              <div className={styles.bioAvatar}>
+                <Image
+                  src="/images/ravi-thakur-avatar.jpg"
+                  alt="Ravi Thakur, Founder of Rayvix Digital, Mathura"
+                  width={56}
+                  height={56}
+                  loading="lazy"
+                  className={styles.avatarImg}
+                />
               </div>
               <div>
                 <h3 className={styles.bioName}>{article.author.name}</h3>

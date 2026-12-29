@@ -67,50 +67,6 @@ export const LIVE_PROJECTS: LiveProject[] = [
 
 export const PORTFOLIO_DATA: CaseStudyDetail[] = [
   {
-    slug: "lumina-luxury-living",
-    title: "Lumina Luxury Living",
-    client: "STUDIO CONCEPT — NOT A CLIENT",
-    isConcept: true,
-    category: "Web Development",
-    tags: ["Property Listings", "Mobile-Friendly", "WhatsApp Enquiries", "Google Maps"],
-    year: "2026",
-    duration: "Studio Concept",
-    heroImage: "/images/case-study-stage.webp",
-    metricHighlight: "Property Listings • Enquiries",
-    metrics: [
-      { value: "Listings", label: "Clear property details & photos" },
-      { value: "WhatsApp", label: "One-tap site visit enquiry" },
-      { value: "Mobile-First", label: "Easy reading on phones" },
-      { value: "Full Ownership", label: "Domain & site in your name" },
-    ],
-    tagline: "Property showcase website with clear details and direct site-visit enquiries",
-    overview:
-      "Lumina Luxury Living is a sample real estate website built internally to show how property listings, photos, location details and enquiry buttons can sit cleanly in one place.",
-    challenge:
-      "Many property websites feel slow on phones, bury phone numbers inside menus, or rely on scattered PDFs that buyers never finish reading.",
-    solution:
-      "This concept puts clear property details, simple photo galleries, location info and one-tap Call and WhatsApp buttons front and centre so interested buyers can reach you quickly.",
-    technologies: [
-      "Mobile-friendly pages",
-      "Click-to-call button",
-      "WhatsApp enquiry link",
-      "Simple photo gallery",
-      "Google Maps location",
-    ],
-    deliverables: [
-      "Home & property overview pages",
-      "Floorplan & detail sections",
-      "Direct Call & WhatsApp enquiry buttons",
-      "Google Maps location section",
-      "Basic Google search setup",
-    ],
-    studioNote: {
-      summary:
-        "Built internally as a sample property website showing how clear photos, pricing details and WhatsApp enquiries help buyers reach you without friction.",
-      category: "Website Concept",
-    },
-  },
-  {
     slug: "aurora-health-clinic",
     title: "Aurora Integrative Health",
     client: "STUDIO CONCEPT — NOT A CLIENT",

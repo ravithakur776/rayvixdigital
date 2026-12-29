@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import {
   INSIGHT_CATEGORIES,
   INSIGHT_ARTICLES,
@@ -65,8 +66,15 @@ export function InsightsFeed() {
 
               <div className={styles.articleFooter}>
                 <div className={styles.authorBlock}>
-                  <div className={styles.authorAvatar} aria-hidden="true">
-                    {article.author.avatarInitials}
+                  <div className={styles.authorAvatar}>
+                    <Image
+                      src="/images/ravi-thakur-avatar.jpg"
+                      alt="Ravi Thakur, Founder of Rayvix Digital, Mathura"
+                      width={32}
+                      height={32}
+                      loading="lazy"
+                      className={styles.authorAvatarImg}
+                    />
                   </div>
                   <div className={styles.authorInfo}>
                     <span className={styles.authorName}>{article.author.name}</span>
