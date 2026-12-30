@@ -76,7 +76,7 @@ export default function InsightsPage() {
       {/* Featured Guide */}
       <section className={styles.featuredSection} aria-label="Featured guide">
         <div className={styles.container}>
-          <div className={styles.featuredCard}>
+          <div className={styles.featuredCard} data-cursor="OPEN">
             <div className={styles.featuredBody}>
               <div className={styles.featuredMeta}>
                 <span className={styles.featuredBadge}>Start Here</span>

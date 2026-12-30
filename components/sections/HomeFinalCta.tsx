@@ -1,19 +1,46 @@
-import React from "react";
+"use client";
+
+import React, { useEffect, useRef } from "react";
 import Image from "next/image";
 import { Button } from "@/components/ui/Button";
+import { MagneticButton } from "@/components/motion/MagneticButton";
 import { STUDIO_TOUCHPOINTS, FREE_CHECK_WHATSAPP_URL } from "@/lib/contact-data";
+import { isDesktopFinePointer, prefersReducedMotion } from "@/lib/motion";
 import styles from "./HomeFinalCta.module.css";
 
 const CTA_WORDS = ["Get", "your", "free", "check", "on", "WhatsApp."];
 
 export function HomeFinalCta() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const glowRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    const glow = glowRef.current;
+    if (!section || !glow || !isDesktopFinePointer() || prefersReducedMotion()) {
+      return;
+    }
+
+    const onMove = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse") return;
+      const rect = section.getBoundingClientRect();
+      const x = ((e.clientX - rect.left) / Math.max(rect.width, 1)) * 100;
+      const y = ((e.clientY - rect.top) / Math.max(rect.height, 1)) * 100;
+      glow.style.background = `radial-gradient(ellipse 52% 58% at ${x.toFixed(1)}% ${y.toFixed(1)}%, rgba(116, 26, 40, 0.5) 0%, rgba(74, 14, 23, 0.18) 45%, transparent 74%)`;
+    };
+
+    section.addEventListener("pointermove", onMove, { passive: true });
+    return () => section.removeEventListener("pointermove", onMove);
+  }, []);
+
   return (
     <section
+      ref={sectionRef}
       id="free-check"
       className={styles.section}
       aria-label="Get a free presence check on WhatsApp"
     >
-      <div className={styles.glow} aria-hidden="true" />
+      <div ref={glowRef} className={styles.glow} aria-hidden="true" />
       <div className="container">
         <div className={styles.inner} data-reveal="">
           <div className={styles.mascotWrap}>
@@ -33,7 +60,10 @@ export function HomeFinalCta() {
             <span>Free Presence Check</span>
           </p>
 
-          <h2 className={styles.heading}>
+          <h2
+            className={styles.heading}
+            aria-label="Get your free check on WhatsApp."
+          >
             {CTA_WORDS.map((word, idx) => (
               <React.Fragment key={word}>
                 <span
@@ -54,7 +84,7 @@ export function HomeFinalCta() {
           </p>
 
           <div className={styles.actions}>
-            <span className={styles.pulseWrap}>
+            <MagneticButton strength={12} className={styles.pulseWrap}>
               <Button
                 href={FREE_CHECK_WHATSAPP_URL}
                 variant="primary"
@@ -77,7 +107,7 @@ export function HomeFinalCta() {
               >
                 Get My Free Check
               </Button>
-            </span>
+            </MagneticButton>
 
             <Button href="/contact" variant="outline" size="lg">
               Or Send a Note by Email

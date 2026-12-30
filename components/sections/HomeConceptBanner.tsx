@@ -1,12 +1,70 @@
-import React from "react";
+"use client";
+
+import React, { useEffect, useRef } from "react";
 import Image from "next/image";
 import { Button } from "@/components/ui/Button";
 import { WHATSAPP_CONCEPT_URL } from "@/lib/portfolio-data";
+import { gsap, registerGsap, prefersReducedMotion, MOTION } from "@/lib/motion";
 import styles from "./HomeConceptBanner.module.css";
 
 export function HomeConceptBanner() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const phoneRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    const phone = phoneRef.current;
+    if (!section || prefersReducedMotion()) return;
+    registerGsap();
+
+    const ctx = gsap.context(() => {
+      // Subtle 3D phone tilt on desktop scroll (max 8 degrees)
+      if (phone && window.innerWidth >= 1024) {
+        gsap.fromTo(
+          phone,
+          { rotateY: -8, rotateX: 4, transformPerspective: 900 },
+          {
+            rotateY: 8,
+            rotateX: -3,
+            ease: "none",
+            scrollTrigger: {
+              trigger: section,
+              start: "top bottom",
+              end: "bottom top",
+              scrub: 0.6,
+            },
+          }
+        );
+      }
+
+      // Chat bubbles reveal sequentially when entering viewport
+      const bubbles = section.querySelectorAll("[data-chat-step]");
+      if (bubbles.length) {
+        gsap.fromTo(
+          bubbles,
+          { opacity: 0, y: 12 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.5,
+            ease: MOTION.easeEntrance,
+            stagger: 0.24,
+            scrollTrigger: {
+              trigger: section,
+              start: "top 75%",
+              once: true,
+            },
+          }
+        );
+      }
+    }, section);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
     <section
+      ref={sectionRef}
       className={styles.section}
       aria-label="Free homepage concept on WhatsApp"
     >
@@ -54,21 +112,21 @@ export function HomeConceptBanner() {
             </div>
           </div>
 
-          {/* Right Visual Peak: Mascot + Floating WhatsApp Concept Phone */}
+          {/* Right Visual Peak: Mascot + 3D Scroll-Tilting WhatsApp Concept Phone */}
           <div className={styles.visualCol}>
-            <div className={styles.phoneMock} aria-hidden="true">
+            <div ref={phoneRef} className={styles.phoneMock} aria-hidden="true">
               <div className={styles.phoneBar}>
                 <span className={styles.phoneDot} />
                 <span>WhatsApp Preview</span>
               </div>
               <div className={styles.chatArea}>
-                <div className={styles.chatIn}>
+                <div className={styles.chatIn} data-chat-step="1">
                   Namaste! Free homepage concept chahiye.
                 </div>
-                <div className={styles.chatOut}>
+                <div className={styles.chatOut} data-chat-step="2">
                   Sending your custom mobile layout preview shortly ✨
                 </div>
-                <div className={styles.previewCard}>
+                <div className={styles.previewCard} data-chat-step="3">
                   <span className={styles.previewLabel}>DRAFT</span>
                   <span className={styles.previewTitle}>Your Business</span>
                   <span className={styles.previewLine} />

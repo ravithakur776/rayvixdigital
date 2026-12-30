@@ -58,6 +58,7 @@ export function InsightsFeed({ excludeSlug }: InsightsFeedProps = {}) {
             <Link
               key={article.slug}
               href={`/insights/${article.slug}`}
+              data-cursor="OPEN"
               className={styles.articleCard}
             >
               <div className={styles.articleMeta}>

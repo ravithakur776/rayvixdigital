@@ -5,6 +5,7 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { INSIGHT_ARTICLES, type InsightArticle } from "@/lib/insights-data";
 import { SITE_CONFIG } from "@/lib/constants";
+import { ReadingProgressBar } from "@/components/motion/ReadingProgressBar";
 import styles from "./article.module.css";
 
 interface ArticlePageProps {
@@ -94,6 +95,9 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
 
   return (
     <div className={styles.pageWrapper}>
+      {/* Gold reading progress bar */}
+      <ReadingProgressBar />
+
       {/* Schema.org Article JSON-LD */}
       <script
         type="application/ld+json"

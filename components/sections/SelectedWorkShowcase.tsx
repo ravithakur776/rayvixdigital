@@ -1,8 +1,9 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useLayoutEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { Flip, registerGsap, prefersReducedMotion, MOTION } from "@/lib/motion";
 import {
   SELECTED_WORK,
   WORK_CATEGORIES,
@@ -17,7 +18,34 @@ interface SelectedWorkShowcaseProps {
 
 export function SelectedWorkShowcase({ mode }: SelectedWorkShowcaseProps) {
   const [activeCategory, setActiveCategory] = useState<string>("All");
+  const gridRef = useRef<HTMLDivElement>(null);
+  const flipStateRef = useRef<ReturnType<typeof Flip.getState> | null>(null);
   const isHomepage = mode === "homepage";
+
+  const handleCategoryChange = (category: string) => {
+    if (category === activeCategory) return;
+    if (gridRef.current && !prefersReducedMotion()) {
+      registerGsap();
+      flipStateRef.current = Flip.getState(
+        gridRef.current.querySelectorAll("[data-flip-card]")
+      );
+    }
+    setActiveCategory(category);
+  };
+
+  useLayoutEffect(() => {
+    const state = flipStateRef.current;
+    if (!state || !gridRef.current || prefersReducedMotion()) return;
+    registerGsap();
+    Flip.from(state, {
+      duration: 0.55,
+      ease: MOTION.easeMask,
+      stagger: 0.03,
+      scale: true,
+      absolute: false,
+    });
+    flipStateRef.current = null;
+  }, [activeCategory]);
 
   const visibleItems =
     activeCategory === "All"
@@ -71,7 +99,7 @@ export function SelectedWorkShowcase({ mode }: SelectedWorkShowcaseProps) {
                 className={`${styles.filterChip} ${
                   isActive ? styles.filterChipActive : ""
                 }`}
-                onClick={() => setActiveCategory(category)}
+                onClick={() => handleCategoryChange(category)}
               >
                 {category}
               </button>
@@ -81,7 +109,7 @@ export function SelectedWorkShowcase({ mode }: SelectedWorkShowcaseProps) {
 
         {/* Projects Grid */}
         {visibleItems.length > 0 ? (
-          <div key={activeCategory} className={styles.grid}>
+          <div ref={gridRef} className={styles.grid}>
             {visibleItems.map((project: ProjectItem) => {
               const isFlagshipWide =
                 Boolean(project.isFlagship) && activeCategory === "All";
@@ -92,6 +120,8 @@ export function SelectedWorkShowcase({ mode }: SelectedWorkShowcaseProps) {
               return (
                 <article
                   key={project.id}
+                  data-flip-card={project.id}
+                  data-cursor="VIEW"
                   className={`${styles.card} ${
                     isFlagshipWide ? styles.cardFlagship : ""
                   }`}

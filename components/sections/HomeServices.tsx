@@ -1,6 +1,9 @@
-import React from "react";
+"use client";
+
+import React, { useEffect, useRef } from "react";
 import { SERVICES_DATA } from "@/lib/services-data";
 import { ServiceGlowCard } from "@/components/sections/ServiceGlowCard";
+import { gsap, registerGsap, prefersReducedMotion, MOTION } from "@/lib/motion";
 import styles from "./HomeServices.module.css";
 
 function ServiceIcon({ slug }: { slug: string }) {
@@ -14,6 +17,7 @@ function ServiceIcon({ slug }: { slug: string }) {
     strokeLinecap: "round" as const,
     strokeLinejoin: "round" as const,
     "aria-hidden": true,
+    "data-draw-icon": "true",
   };
 
   switch (slug) {
@@ -62,8 +66,47 @@ function ServiceIcon({ slug }: { slug: string }) {
 }
 
 export function HomeServices() {
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section || prefersReducedMotion()) return;
+    registerGsap();
+
+    const ctx = gsap.context(() => {
+      // Stroke icons draw on scroll via stroke-dashoffset
+      const shapes = Array.from(
+        section.querySelectorAll<SVGGeometryElement>(
+          "svg[data-draw-icon] path, svg[data-draw-icon] rect, svg[data-draw-icon] line, svg[data-draw-icon] polyline, svg[data-draw-icon] polygon, svg[data-draw-icon] circle"
+        )
+      );
+
+      shapes.forEach((shape) => {
+        try {
+          const len = shape.getTotalLength();
+          if (!len || !Number.isFinite(len)) return;
+          gsap.set(shape, { strokeDasharray: len, strokeDashoffset: len });
+          gsap.to(shape, {
+            strokeDashoffset: 0,
+            duration: 0.9,
+            ease: MOTION.easeMask,
+            scrollTrigger: {
+              trigger: section,
+              start: "top 75%",
+              once: true,
+            },
+          });
+        } catch {
+          // Skip elements without getTotalLength support
+        }
+      });
+    }, section);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
-    <section className={styles.section} aria-label="What we do">
+    <section ref={sectionRef} className={styles.section} aria-label="What we do">
       <div className="container">
         <div className={styles.headerGrid} data-reveal="">
           <div>

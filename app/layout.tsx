@@ -7,6 +7,9 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { WhatsAppFloat } from "@/components/ui/WhatsAppFloat";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
+import { BrandFlash } from "@/components/motion/BrandFlash";
+import { PageTransitionCurtain } from "@/components/motion/PageTransitionCurtain";
+import { CustomCursor } from "@/components/motion/CustomCursor";
 import "@/styles/globals.css";
 import "@/styles/fonts.css";
 
@@ -156,6 +159,15 @@ export default function RootLayout({
 
         {/* Once-only scroll reveal observer */}
         <ScrollReveal />
+
+        {/* First-visit RV brand flash (max 600ms, skippable) */}
+        <BrandFlash />
+
+        {/* Route transition maroon curtain wipe (500ms) */}
+        <PageTransitionCurtain />
+
+        {/* Desktop custom cursor accent (native cursor stays visible) */}
+        <CustomCursor />
       </body>
     </html>
   );

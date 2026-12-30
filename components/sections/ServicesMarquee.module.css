@@ -72,14 +72,7 @@
   }
 
   .track {
-    animation: marquee-scroll 30s linear infinite;
     will-change: transform;
-  }
-
-  .strip:hover .track,
-  .strip:active .track,
-  .strip:focus-within .track {
-    animation-play-state: paused;
   }
 }
 

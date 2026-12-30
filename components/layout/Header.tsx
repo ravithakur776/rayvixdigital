@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { NAV_LINKS } from "@/lib/constants";
@@ -15,6 +15,8 @@ export function Header() {
   const pathname = usePathname();
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileOpen, setIsMobileOpen] = useState(false);
+  const navRef = useRef<HTMLElement>(null);
+  const indicatorRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -27,6 +29,32 @@ export function Header() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  // Sliding active-link gold underline
+  useEffect(() => {
+    const nav = navRef.current;
+    const indicator = indicatorRef.current;
+    if (!nav || !indicator) return;
+
+    const moveTo = (el: HTMLElement | null) => {
+      if (!el) {
+        indicator.style.opacity = "0";
+        return;
+      }
+      const navRect = nav.getBoundingClientRect();
+      const elRect = el.getBoundingClientRect();
+      indicator.style.opacity = "1";
+      indicator.style.width = `${elRect.width}px`;
+      indicator.style.transform = `translate3d(${elRect.left - navRect.left}px, 0, 0)`;
+    };
+
+    const activeEl = nav.querySelector<HTMLElement>("[aria-current='page']");
+    moveTo(activeEl);
+
+    const onResize = () => moveTo(nav.querySelector<HTMLElement>("[aria-current='page']"));
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
+  }, [pathname]);
+
   return (
     <>
       <header
@@ -35,7 +63,11 @@ export function Header() {
         <div className={cn("container", styles.inner)}>
           <Logo variant="dark" size="md" layout="horizontal" priority />
 
-          <nav className={styles.desktopNav} aria-label="Main Navigation">
+          <nav
+            ref={navRef}
+            className={styles.desktopNav}
+            aria-label="Main Navigation"
+          >
             {NAV_LINKS.map((item) => {
               const isActive =
                 pathname === item.href ||
@@ -55,6 +87,11 @@ export function Header() {
                 </Link>
               );
             })}
+            <span
+              ref={indicatorRef}
+              className={styles.slidingUnderline}
+              aria-hidden="true"
+            />
           </nav>
 
           <div className={styles.actions}>

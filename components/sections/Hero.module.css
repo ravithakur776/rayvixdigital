@@ -117,6 +117,18 @@
   }
 }
 
+.lineMask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.lineInner {
+  display: inline-block;
+}
+
 .maskLine {
   display: inline-block;
   overflow: visible;

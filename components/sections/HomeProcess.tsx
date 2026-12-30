@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef } from "react";
+import { gsap, ScrollTrigger, registerGsap, prefersReducedMotion } from "@/lib/motion";
 import styles from "./HomeProcess.module.css";
 
 const STEPS = [
@@ -30,101 +31,118 @@ const STEPS = [
   },
 ];
 
+/**
+ * Desktop: horizontal pinned scroll across the 4 steps with gold progress line
+ * and oversized numeral parallax.
+ * Mobile: clean vertical stack with vertical gold line drawing downward (no pin).
+ */
 export function HomeProcess() {
-  const timelineRef = useRef<HTMLDivElement>(null);
-  const lineFillRef = useRef<HTMLDivElement>(null);
+  const sectionRef = useRef<HTMLElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const horizProgressRef = useRef<HTMLDivElement>(null);
+  const vertFillRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const timeline = timelineRef.current;
-    const fill = lineFillRef.current;
-    if (!timeline || !fill) return;
+    const section = sectionRef.current;
+    const track = trackRef.current;
+    const hProgress = horizProgressRef.current;
+    const vFill = vertFillRef.current;
+    if (!section || !track) return;
 
-    const rows = Array.from(
-      timeline.querySelectorAll<HTMLElement>("[data-step-idx]")
-    );
-
-    const prefersReduced = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-
-    if (prefersReduced) {
-      fill.style.transform = "scaleY(1)";
-      rows.forEach((r) => r.setAttribute("data-lit", "true"));
+    if (prefersReducedMotion()) {
+      if (hProgress) hProgress.style.transform = "scaleX(1)";
+      if (vFill) vFill.style.transform = "scaleY(1)";
       return;
     }
 
-    let rafId = 0;
+    registerGsap();
+    const mm = gsap.matchMedia();
 
-    const updateProgress = () => {
-      rafId = 0;
-      const rect = timeline.getBoundingClientRect();
-      const trigger = window.innerHeight * 0.72;
-      const raw = (trigger - rect.top) / Math.max(rect.height, 1);
-      const clamped = Math.max(0.08, Math.min(1, raw));
-      fill.style.transform = `scaleY(${clamped.toFixed(3)})`;
+    // Desktop horizontal pin
+    mm.add("(min-width: 1024px)", () => {
+      const getScrollDist = () =>
+        Math.max(0, track.scrollWidth - window.innerWidth + 120);
 
-      rows.forEach((row, i) => {
-        row.setAttribute(
-          "data-lit",
-          clamped >= i / STEPS.length + 0.08 ? "true" : "false"
-        );
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: section,
+          start: "top top",
+          end: () => `+=${getScrollDist()}`,
+          pin: true,
+          scrub: 0.6,
+          invalidateOnRefresh: true,
+        },
       });
-    };
 
-    const onScroll = () => {
-      if (!rafId) rafId = window.requestAnimationFrame(updateProgress);
-    };
+      tl.to(track, { x: () => -getScrollDist(), ease: "none" }, 0);
 
-    updateProgress();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => {
-      if (rafId) window.cancelAnimationFrame(rafId);
-      window.removeEventListener("scroll", onScroll);
-    };
+      if (hProgress) {
+        tl.fromTo(
+          hProgress,
+          { scaleX: 0.12 },
+          { scaleX: 1, ease: "none" },
+          0
+        );
+      }
+
+      const numerals = track.querySelectorAll("[data-numeral]");
+      numerals.forEach((num) => {
+        tl.fromTo(num, { yPercent: -10 }, { yPercent: 12, ease: "none" }, 0);
+      });
+    });
+
+    // Mobile vertical gold line draw
+    mm.add("(max-width: 1023px)", () => {
+      if (!vFill) return;
+      ScrollTrigger.create({
+        trigger: section,
+        start: "top 75%",
+        end: "bottom 75%",
+        scrub: 0.4,
+        onUpdate: (self) => {
+          vFill.style.transform = `scaleY(${Math.max(0.08, self.progress).toFixed(3)})`;
+        },
+      });
+    });
+
+    return () => mm.revert();
   }, []);
 
   return (
-    <section className={styles.section} aria-label="How it works">
+    <section ref={sectionRef} className={styles.section} aria-label="How it works">
       <div className="container">
-        <div className={styles.header} data-reveal="">
+        <div className={styles.header}>
           <p className={styles.eyebrow}>
             <span aria-hidden="true">04</span>
             <span className={styles.eyebrowLine} aria-hidden="true" />
             <span>How It Works</span>
           </p>
           <h2 className={styles.heading}>Four clear steps. No surprises.</h2>
+
+          {/* Desktop horizontal gold progress line */}
+          <div className={styles.horizTrack} aria-hidden="true">
+            <div ref={horizProgressRef} className={styles.horizFill} />
+          </div>
+        </div>
+      </div>
+
+      {/* Horizontal track on desktop, vertical timeline on mobile */}
+      <div className={styles.trackViewport}>
+        <div className={styles.vertRail} aria-hidden="true">
+          <div ref={vertFillRef} className={styles.vertFill} />
         </div>
 
-        <div ref={timelineRef} className={styles.timeline}>
-          {/* Static subtle rail + self-drawing gold progress line */}
-          <div className={styles.rail} aria-hidden="true">
-            <div ref={lineFillRef} className={styles.railFill} />
-          </div>
-
-          {STEPS.map((step, idx) => {
-            const isRight = idx % 2 === 1;
-            return (
-              <div
-                key={step.number}
-                data-step-idx={idx}
-                data-lit={idx === 0 ? "true" : "false"}
-                className={`${styles.row} ${
-                  isRight ? styles.rowRight : styles.rowLeft
-                }`}
-                data-reveal=""
-              >
-                <div className={styles.node} aria-hidden="true">
-                  <span>{step.number}</span>
-                </div>
-
-                <article className={styles.card}>
-                  <span className={styles.stepTag}>Step {step.number}</span>
-                  <h3 className={styles.title}>{step.title}</h3>
-                  <p className={styles.description}>{step.description}</p>
-                </article>
-              </div>
-            );
-          })}
+        <div ref={trackRef} className={styles.track}>
+          {STEPS.map((step) => (
+            <article key={step.number} className={styles.card}>
+              <span className={styles.bigNumeral} data-numeral="true" aria-hidden="true">
+                {step.number}
+              </span>
+              <span className={styles.stepTag}>Step {step.number}</span>
+              <h3 className={styles.title}>{step.title}</h3>
+              <p className={styles.description}>{step.description}</p>
+            </article>
+          ))}
         </div>
       </div>
     </section>
