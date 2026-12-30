@@ -30,7 +30,7 @@ export function Hero() {
                 <React.Fragment key={word}>
                   <span
                     className={styles.revealWord}
-                    style={{ animationDelay: `${idx * 55}ms` }}
+                    style={{ animationDelay: `${idx * 20}ms` }}
                   >
                     {word}
                   </span>{" "}
@@ -38,7 +38,7 @@ export function Hero() {
               ))}
               <span
                 className={styles.revealWord}
-                style={{ animationDelay: `${WORDS_BEFORE.length * 55}ms` }}
+                style={{ animationDelay: `${WORDS_BEFORE.length * 20}ms` }}
               >
                 <span className={styles.goldUnderlineWord}>
                   <span className={styles.accent}>calls</span>
@@ -51,7 +51,7 @@ export function Hero() {
                   <span
                     className={styles.revealWord}
                     style={{
-                      animationDelay: `${(WORDS_BEFORE.length + 1 + idx) * 55}ms`,
+                      animationDelay: `${(WORDS_BEFORE.length + 1 + idx) * 20}ms`,
                     }}
                   >
                     {word}

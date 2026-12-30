@@ -211,11 +211,11 @@ main[tabindex="-1"]:focus {
   background: var(--dm-gold);
 }
 
-/* Quick route fade transition */
+/* Quick route fade transition (no blank flash) */
 @keyframes page-fade-in {
   from {
-    opacity: 0.001;
-    transform: translate3d(0, 6px, 0);
+    opacity: 0.72;
+    transform: translate3d(0, 4px, 0);
   }
   to {
     opacity: 1;
@@ -224,7 +224,7 @@ main[tabindex="-1"]:focus {
 }
 
 .page-transition {
-  animation: page-fade-in 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: page-fade-in 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 /* Subtle scroll fade-rise once (driven by ScrollReveal IntersectionObserver) */

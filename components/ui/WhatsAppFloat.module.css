@@ -14,7 +14,7 @@
   pointer-events: auto;
 }
 
-/* Speech bubble */
+/* Speech bubble — sits cleanly above the full peeking mascot head */
 .bubbleWrap {
   position: relative;
   display: inline-flex;
@@ -22,9 +22,9 @@
   background-color: #141012;
   border: 1px solid var(--dm-gold);
   border-radius: var(--radius-sm);
-  box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.72);
-  margin-bottom: 44px;
-  max-width: min(72vw, 220px);
+  box-shadow: 0 12px 28px -10px rgba(0, 0, 0, 0.78);
+  margin-bottom: 58px;
+  max-width: min(68vw, 198px);
 }
 
 .bubbleWrap::after {
@@ -42,9 +42,9 @@
 
 .bubble {
   display: inline-block;
-  padding: 8px 10px 8px 12px;
+  padding: 7px 8px 7px 11px;
   font-family: var(--font-body);
-  font-size: 0.78rem;
+  font-size: 0.75rem;
   font-weight: var(--font-semibold);
   color: var(--dm-text-primary);
   text-decoration: none;
@@ -56,7 +56,7 @@
 }
 
 .bubbleClose {
-  padding: 4px 10px 4px 2px;
+  padding: 4px 9px 4px 2px;
   font-size: 0.95rem;
   line-height: 1;
   color: var(--dm-text-muted);
@@ -67,7 +67,7 @@
   color: var(--dm-text-primary);
 }
 
-/* Button + peeking mascot */
+/* Button + full-head peeking mascot completely above it */
 .buttonWrap {
   position: relative;
   display: inline-flex;
@@ -76,15 +76,15 @@
 
 .mascotPeek {
   position: absolute;
-  right: 3px;
-  bottom: 42px;
-  width: 44px;
-  height: 44px;
+  right: 0;
+  bottom: 52px;
+  width: 52px;
+  height: 52px;
   border-radius: 50%;
   overflow: hidden;
   background-color: #0b090a;
   border: 1px solid var(--dm-gold);
-  box-shadow: 0 8px 20px -6px rgba(0, 0, 0, 0.7);
+  box-shadow: 0 8px 20px -6px rgba(0, 0, 0, 0.72);
   z-index: 0;
   pointer-events: none;
 }
@@ -93,8 +93,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 62% 28%;
-  transform: scale(1.28);
+  object-position: center center;
 }
 
 .floatButton {
@@ -149,8 +148,8 @@
 @media (prefers-reduced-motion: no-preference) {
   @keyframes wa-bubble-in {
     from {
-      opacity: 0;
-      transform: translate3d(0, 8px, 0) scale(0.96);
+      opacity: 0.35;
+      transform: translate3d(0, 6px, 0) scale(0.97);
     }
     to {
       opacity: 1;
@@ -169,7 +168,7 @@
   }
 
   .bubbleWrap {
-    animation: wa-bubble-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: wa-bubble-in 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 
   .mascotPeek {
@@ -184,14 +183,14 @@
   }
 
   .bubbleWrap {
-    margin-bottom: 50px;
+    margin-bottom: 66px;
   }
 
   .mascotPeek {
-    right: 12px;
-    bottom: 46px;
-    width: 52px;
-    height: 52px;
+    right: 6px;
+    bottom: 58px;
+    width: 60px;
+    height: 60px;
   }
 
   .floatButton {

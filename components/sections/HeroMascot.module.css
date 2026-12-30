@@ -46,14 +46,16 @@
   object-fit: contain;
   mix-blend-mode: lighten;
   -webkit-mask-image: radial-gradient(
-    ellipse 58% 60% at 50% 50%,
-    #000 54%,
-    transparent 94%
+    ellipse 48% 49% at 50% 51%,
+    #000 44%,
+    rgba(0, 0, 0, 0.55) 70%,
+    transparent 93%
   );
   mask-image: radial-gradient(
-    ellipse 58% 60% at 50% 50%,
-    #000 54%,
-    transparent 94%
+    ellipse 48% 49% at 50% 51%,
+    #000 44%,
+    rgba(0, 0, 0, 0.55) 70%,
+    transparent 93%
   );
   user-select: none;
   pointer-events: none;
@@ -82,9 +84,22 @@
     }
   }
 
+  @keyframes mascot-enter {
+    from {
+      opacity: 0.72;
+      transform: scale(0.985);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
   .floatLayer {
-    animation: mascot-float 5.6s ease-in-out infinite;
-    will-change: transform;
+    animation:
+      mascot-enter 0.24s cubic-bezier(0.22, 1, 0.36, 1) both,
+      mascot-float 5.6s ease-in-out 0.24s infinite;
+    will-change: transform, opacity;
   }
 
   .glow {

@@ -6,26 +6,34 @@ import styles from "./WhatsAppFloat.module.css";
 
 const WHATSAPP_URL =
   "https://wa.me/919528395833?text=Namaste,+mujhe+free+online+presence+check+chahiye";
+const BUBBLE_SESSION_KEY = "rayvix_wa_bubble_shown";
 
 export function WhatsAppFloat() {
   const [bubbleOpen, setBubbleOpen] = useState(false);
 
   useEffect(() => {
+    try {
+      if (window.sessionStorage.getItem(BUBBLE_SESSION_KEY) === "1") {
+        return;
+      }
+    } catch {
+      // Ignore storage access errors in private browsing
+    }
+
     let hideTimer: number | undefined;
 
-    const showBubble = () => {
+    const showTimer = window.setTimeout(() => {
       setBubbleOpen(true);
-      if (hideTimer) window.clearTimeout(hideTimer);
+      try {
+        window.sessionStorage.setItem(BUBBLE_SESSION_KEY, "1");
+      } catch {
+        // Ignore storage access errors
+      }
       hideTimer = window.setTimeout(() => setBubbleOpen(false), 5500);
-    };
-
-    // First gentle nudge after 6s, then repeat every 20s
-    const firstTimer = window.setTimeout(showBubble, 6000);
-    const interval = window.setInterval(showBubble, 20000);
+    }, 4000);
 
     return () => {
-      window.clearTimeout(firstTimer);
-      window.clearInterval(interval);
+      window.clearTimeout(showTimer);
       if (hideTimer) window.clearTimeout(hideTimer);
     };
   }, []);
@@ -54,14 +62,14 @@ export function WhatsAppFloat() {
       )}
 
       <div className={styles.buttonWrap}>
-        {/* Peeking mascot badge behind the button */}
+        {/* Full peacock head badge sitting cleanly above the button */}
         <span className={styles.mascotPeek} aria-hidden="true">
           <Image
-            src="/images/mascot-peek.webp"
+            src="/images/mascot-peek-v2.webp"
             alt="Rayvix Digital mascot"
             width={120}
-            height={224}
-            sizes="54px"
+            height={120}
+            sizes="60px"
             className={styles.mascotImg}
           />
         </span>

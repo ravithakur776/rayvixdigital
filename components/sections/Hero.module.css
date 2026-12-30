@@ -143,8 +143,8 @@
 @media (prefers-reduced-motion: no-preference) {
   @keyframes dm-mask-rise {
     from {
-      transform: translate3d(0, 14px, 0);
-      opacity: 0.001;
+      transform: translate3d(0, 8px, 0);
+      opacity: 0.35;
     }
     to {
       transform: translate3d(0, 0, 0);
@@ -162,11 +162,11 @@
   }
 
   .revealWord {
-    animation: dm-mask-rise 0.62s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: dm-mask-rise 0.16s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 
   .underlineDraw {
-    animation: dm-underline-draw 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.42s both;
+    animation: dm-underline-draw 0.22s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both;
   }
 }
 
