@@ -1,68 +1,135 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { Button } from "@/components/ui/Button";
 import { WhatsAppQualifier } from "@/components/sections/WhatsAppQualifier";
 import { WHATSAPP_CONCEPT_URL } from "@/lib/portfolio-data";
-import { gsap, registerGsap, prefersReducedMotion, MOTION } from "@/lib/motion";
+import { gsap, ScrollTrigger, registerGsap, isDesktopFinePointer, prefersReducedMotion } from "@/lib/motion";
 import styles from "./HomeConceptBanner.module.css";
 
+/**
+ * Phases for sequential WhatsApp typing bubbles:
+ * 0: nothing shown yet
+ * 1: typing dots before bubble 1
+ * 2: bubble 1 visible
+ * 3: typing dots before bubble 2
+ * 4: bubble 2 visible
+ * 5: typing dots before bubble 3 (draft card)
+ * 6: all 3 bubbles visible
+ */
 export function HomeConceptBanner() {
   const sectionRef = useRef<HTMLElement>(null);
-  const phoneRef = useRef<HTMLDivElement>(null);
+  const phoneScrollRef = useRef<HTMLDivElement>(null);
+  const phoneHoverRef = useRef<HTMLDivElement>(null);
+  const [phase, setPhase] = useState<number>(0);
 
   useEffect(() => {
     const section = sectionRef.current;
-    const phone = phoneRef.current;
-    if (!section || prefersReducedMotion()) return;
+    const phoneScroll = phoneScrollRef.current;
+    const phoneHover = phoneHoverRef.current;
+    if (!section) return;
+
+    const timers: number[] = [];
+
+    if (prefersReducedMotion()) {
+      timers.push(window.setTimeout(() => setPhase(6), 0));
+      return () => {
+        timers.forEach((t) => window.clearTimeout(t));
+      };
+    }
+
     registerGsap();
+    const isDesktop = window.innerWidth >= 1024;
+
+    const startBubbleSequence = () => {
+      if (!isDesktop) {
+        // Mobile: clean sequential fade-ins without typing delay jump
+        setPhase(2);
+        timers.push(window.setTimeout(() => setPhase(4), 380));
+        timers.push(window.setTimeout(() => setPhase(6), 760));
+        return;
+      }
+
+      // Desktop: 700ms 3-dot typing indicator before each bubble
+      setPhase(1);
+      timers.push(window.setTimeout(() => setPhase(2), 700));
+      timers.push(window.setTimeout(() => setPhase(3), 980));
+      timers.push(window.setTimeout(() => setPhase(4), 1680));
+      timers.push(window.setTimeout(() => setPhase(5), 1960));
+      timers.push(window.setTimeout(() => setPhase(6), 2660));
+    };
 
     const ctx = gsap.context(() => {
-      // Subtle 3D phone tilt on desktop scroll (max 8 degrees)
-      if (phone && window.innerWidth >= 1024) {
+      // 1. Trigger bubble typing sequence once when section enters viewport
+      ScrollTrigger.create({
+        trigger: section,
+        start: "top 80%",
+        once: true,
+        onEnter: startBubbleSequence,
+      });
+
+      // 2. Desktop ScrollTrigger scrub 3D tilt: rotateY -18deg -> -6deg, rotateX 6deg -> 2deg
+      if (phoneScroll && isDesktop) {
+        gsap.set(phoneScroll, {
+          transformPerspective: 1000,
+          transformStyle: "preserve-3d",
+        });
+
         gsap.fromTo(
-          phone,
-          { rotateY: -8, rotateX: 5, transformPerspective: 900 },
+          phoneScroll,
+          { rotateY: -18, rotateX: 6 },
           {
-            rotateY: 8,
-            rotateX: -4,
+            rotateY: -6,
+            rotateX: 2,
             ease: "none",
             scrollTrigger: {
               trigger: section,
               start: "top 95%",
-              end: "bottom 5%",
+              end: "bottom 20%",
               scrub: 0.45,
             },
           }
         );
       }
 
-      // Chat bubbles type/reveal sequentially when entering viewport
-      const bubbles = section.querySelectorAll("[data-chat-step]");
-      if (bubbles.length) {
-        gsap.fromTo(
-          bubbles,
-          { opacity: 0, y: 14, scale: 0.96 },
-          {
-            opacity: 1,
-            y: 0,
-            scale: 1,
-            duration: 0.45,
-            ease: MOTION.easeSpring,
-            stagger: 0.28,
-            scrollTrigger: {
-              trigger: section,
-              start: "top 78%",
-              once: true,
-            },
-          }
-        );
+      // 3. Desktop hover adds slight extra tilt toward cursor (separate inner wrapper)
+      if (phoneHover && isDesktop && isDesktopFinePointer()) {
+        gsap.set(phoneHover, { transformPerspective: 1000, transformStyle: "preserve-3d" });
+        const qRY = gsap.quickTo(phoneHover, "rotateY", { duration: 0.35, ease: "power3.out" });
+        const qRX = gsap.quickTo(phoneHover, "rotateX", { duration: 0.35, ease: "power3.out" });
+
+        const onMove = (e: PointerEvent) => {
+          if (e.pointerType !== "mouse") return;
+          const rect = phoneHover.getBoundingClientRect();
+          const nx = Math.max(-1, Math.min(1, ((e.clientX - rect.left) / Math.max(rect.width, 1) - 0.5) * 2));
+          const ny = Math.max(-1, Math.min(1, ((e.clientY - rect.top) / Math.max(rect.height, 1) - 0.5) * 2));
+          qRY(nx * 6);
+          qRX(-ny * 6);
+        };
+
+        const onLeave = () => {
+          qRY(0);
+          qRX(0);
+        };
+
+        phoneHover.addEventListener("pointermove", onMove, { passive: true });
+        phoneHover.addEventListener("pointerleave", onLeave);
+
+        return () => {
+          phoneHover.removeEventListener("pointermove", onMove);
+          phoneHover.removeEventListener("pointerleave", onLeave);
+        };
       }
     }, section);
 
-    return () => ctx.revert();
+    return () => {
+      timers.forEach((t) => window.clearTimeout(t));
+      ctx.revert();
+    };
   }, []);
+
+  const showTypingIn = phase === 1;
 
   return (
     <section
@@ -114,24 +181,61 @@ export function HomeConceptBanner() {
             </div>
           </div>
 
-          {/* Right Visual Peak: Mascot + 3D Scroll-Tilting WhatsApp Concept Phone */}
+          {/* Right Visual Peak: 3D Scroll-Tilting + Hover-Tilting Phone + Mascot */}
           <div className={styles.visualCol}>
-            <div ref={phoneRef} className={styles.phoneMock} aria-hidden="true">
-              <div className={styles.phoneBar}>
-                <span className={styles.phoneDot} />
-                <span>WhatsApp Preview</span>
-              </div>
-              <div className={styles.chatArea}>
-                <div className={styles.chatIn} data-chat-step="1">
-                  Namaste! Free homepage concept chahiye.
+            <div ref={phoneScrollRef} className={styles.phoneScrollWrap} data-concept-phone="">
+              <div ref={phoneHoverRef} className={styles.phoneMock} aria-hidden="true">
+                <div className={styles.phoneBar}>
+                  <span className={styles.phoneDot} />
+                  <span>WhatsApp Preview</span>
                 </div>
-                <div className={styles.chatOut} data-chat-step="2">
-                  Sending your custom mobile layout preview shortly ✨
-                </div>
-                <div className={styles.previewCard} data-chat-step="3">
-                  <span className={styles.previewLabel}>DRAFT</span>
-                  <span className={styles.previewTitle}>Your Business</span>
-                  <span className={styles.previewLine} />
+                <div className={styles.chatArea}>
+                  {showTypingIn && (
+                    <div className={`${styles.typingBubble} ${styles.typingIn}`} data-typing="1">
+                      <span />
+                      <span />
+                      <span />
+                    </div>
+                  )}
+
+                  {phase >= 2 && (
+                    <div className={`${styles.chatIn} ${styles.bubblePop}`} data-chat-step="1">
+                      Namaste! Free homepage concept chahiye.
+                    </div>
+                  )}
+
+                  {phase === 3 && (
+                    <div className={`${styles.typingBubble} ${styles.typingOut}`} data-typing="2">
+                      <span />
+                      <span />
+                      <span />
+                    </div>
+                  )}
+
+                  {phase >= 4 && (
+                    <div className={`${styles.chatOut} ${styles.bubblePop}`} data-chat-step="2">
+                      Sending your custom mobile layout preview shortly ✨
+                    </div>
+                  )}
+
+                  {phase === 5 && (
+                    <div className={`${styles.typingBubble} ${styles.typingOut}`} data-typing="3">
+                      <span />
+                      <span />
+                      <span />
+                    </div>
+                  )}
+
+                  {phase >= 6 && (
+                    <div className={`${styles.previewCard} ${styles.bubblePop}`} data-chat-step="3">
+                      <span className={styles.previewLabel}>DRAFT</span>
+                      <span className={styles.previewTitle}>Your Business</span>
+                      <span className={styles.previewLine} />
+                    </div>
+                  )}
+
+                  {/* Reserve hidden height when not all shown so layout never shifts */}
+                  {phase < 6 && <div className={styles.heightReserve} />}
                 </div>
               </div>
             </div>

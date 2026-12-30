@@ -44,8 +44,7 @@ export function Hero() {
                         data-hero="underline"
                         aria-hidden="true"
                       />
-                    </span>
-                    , not
+                    </span>{", not"}
                   </span>
                 </span>{" "}
                 <span className={styles.lineMask}>

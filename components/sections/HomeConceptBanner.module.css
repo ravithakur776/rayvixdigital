@@ -98,8 +98,15 @@
   min-height: 260px;
 }
 
+.phoneScrollWrap {
+  position: relative;
+  z-index: 2;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
 .phoneMock {
-  width: 224px;
+  width: 232px;
   padding: 12px;
   border-radius: 22px;
   background-color: #131012;
@@ -107,6 +114,7 @@
   box-shadow: 0 24px 50px -18px rgba(0, 0, 0, 0.8);
   position: relative;
   z-index: 2;
+  min-height: 248px;
 }
 
 .phoneBar {
@@ -132,6 +140,82 @@
   display: flex;
   flex-direction: column;
   gap: 8px;
+  min-height: 186px;
+}
+
+.heightReserve {
+  flex-grow: 1;
+}
+
+/* 3-dot WhatsApp typing indicator */
+.typingBubble {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  width: fit-content;
+}
+
+.typingIn {
+  background-color: rgba(244, 239, 230, 0.08);
+  align-self: flex-start;
+}
+
+.typingOut {
+  background-color: rgba(223, 201, 171, 0.14);
+  border: 1px solid rgba(223, 201, 171, 0.25);
+  align-self: flex-end;
+}
+
+.typingBubble span {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: var(--dm-gold);
+  opacity: 0.35;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes typing-dot {
+    0%,
+    60%,
+    100% {
+      transform: translateY(0);
+      opacity: 0.35;
+    }
+    30% {
+      transform: translateY(-4px);
+      opacity: 1;
+    }
+  }
+
+  @keyframes bubble-in {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 10px, 0) scale(0.96);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+  }
+
+  .typingBubble span:nth-child(1) {
+    animation: typing-dot 0.9s ease-in-out infinite;
+  }
+
+  .typingBubble span:nth-child(2) {
+    animation: typing-dot 0.9s ease-in-out 0.15s infinite;
+  }
+
+  .typingBubble span:nth-child(3) {
+    animation: typing-dot 0.9s ease-in-out 0.3s infinite;
+  }
+
+  .bubblePop {
+    animation: bubble-in 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
 }
 
 .chatIn,
