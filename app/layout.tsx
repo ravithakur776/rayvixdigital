@@ -6,6 +6,7 @@ import { STUDIO_TOUCHPOINTS } from "@/lib/contact-data";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { WhatsAppFloat } from "@/components/ui/WhatsAppFloat";
+import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import "@/styles/globals.css";
 import "@/styles/fonts.css";
 
@@ -152,6 +153,9 @@ export default function RootLayout({
 
         {/* Sticky WhatsApp Action (mobile-safe, all pages) */}
         <WhatsAppFloat />
+
+        {/* Once-only scroll reveal observer */}
+        <ScrollReveal />
       </body>
     </html>
   );

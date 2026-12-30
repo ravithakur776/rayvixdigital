@@ -211,25 +211,35 @@ main[tabindex="-1"]:focus {
   background: var(--dm-gold);
 }
 
-/* Subtle scroll fade/slide only */
-@media (prefers-reduced-motion: no-preference) {
-  @supports ((animation-timeline: view()) and (animation-range: entry)) {
-    @keyframes dm-scroll-reveal {
-      from {
-        opacity: 0.001;
-        transform: translateY(20px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
+/* Quick route fade transition */
+@keyframes page-fade-in {
+  from {
+    opacity: 0.001;
+    transform: translate3d(0, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
 
-    [data-reveal] {
-      animation: dm-scroll-reveal auto linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 24%;
-    }
+.page-transition {
+  animation: page-fade-in 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Subtle scroll fade-rise once (driven by ScrollReveal IntersectionObserver) */
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal][data-reveal-state="hidden"] {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+
+  [data-reveal][data-reveal-state="visible"] {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    transition:
+      opacity 0.62s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
   }
 }
 

@@ -1,0 +1,105 @@
+.stage {
+  --mx: 0px;
+  --my: 0px;
+  --mr: 0deg;
+  position: relative;
+  width: min(72vw, 250px);
+  aspect-ratio: 720 / 821;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  isolation: isolate;
+}
+
+.glow {
+  position: absolute;
+  inset: -14%;
+  background: radial-gradient(
+    ellipse 58% 58% at 52% 48%,
+    rgba(116, 26, 40, 0.52) 0%,
+    rgba(74, 14, 23, 0.24) 44%,
+    transparent 74%
+  );
+  filter: blur(28px);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.leanLayer {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  transform: translate3d(var(--mx), var(--my), 0) rotate(var(--mr));
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.floatLayer {
+  width: 100%;
+  height: 100%;
+}
+
+.img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  mix-blend-mode: lighten;
+  -webkit-mask-image: radial-gradient(
+    ellipse 58% 60% at 50% 50%,
+    #000 54%,
+    transparent 94%
+  );
+  mask-image: radial-gradient(
+    ellipse 58% 60% at 50% 50%,
+    #000 54%,
+    transparent 94%
+  );
+  user-select: none;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes mascot-float {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0) rotate(-1.1deg);
+    }
+    50% {
+      transform: translate3d(0, -10px, 0) rotate(1.1deg);
+    }
+  }
+
+  @keyframes glow-pulse {
+    0%,
+    100% {
+      transform: scale(0.96);
+      opacity: 0.78;
+    }
+    50% {
+      transform: scale(1.06);
+      opacity: 1;
+    }
+  }
+
+  .floatLayer {
+    animation: mascot-float 5.6s ease-in-out infinite;
+    will-change: transform;
+  }
+
+  .glow {
+    animation: glow-pulse 7.5s ease-in-out infinite;
+  }
+}
+
+@media (min-width: 640px) {
+  .stage {
+    width: 290px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .stage {
+    width: clamp(320px, 30vw, 390px);
+  }
+}

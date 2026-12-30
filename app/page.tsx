@@ -1,6 +1,7 @@
 import React from "react";
 import type { Metadata } from "next";
 import { Hero } from "@/components/sections/Hero";
+import { ServicesMarquee } from "@/components/sections/ServicesMarquee";
 import { HomeProblem } from "@/components/sections/HomeProblem";
 import { HomeServices } from "@/components/sections/HomeServices";
 import { HomeProcess } from "@/components/sections/HomeProcess";
@@ -58,6 +59,9 @@ export default function Home() {
 
       {/* 1. Hero */}
       <Hero />
+
+      {/* Slow Services Marquee Strip */}
+      <ServicesMarquee />
 
       {/* 2. The Problem */}
       <HomeProblem />

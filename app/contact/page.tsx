@@ -1,6 +1,7 @@
 import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { QuickEnquiryForm } from "@/components/sections/QuickEnquiryForm";
 import { STUDIO_TOUCHPOINTS } from "@/lib/contact-data";
 import { SITE_CONFIG, SOCIAL_LINKS } from "@/lib/constants";
@@ -36,27 +37,48 @@ export default function ContactPage() {
             <span>Contact</span>
           </nav>
 
-          <p className={styles.eyebrow}>
-            <span className={styles.eyebrowLine} aria-hidden="true" />
-            <span>Contact</span>
-          </p>
+          <div className={styles.heroGrid}>
+            <div>
+              <p className={styles.eyebrow}>
+                <span className={styles.eyebrowLine} aria-hidden="true" />
+                <span>Contact</span>
+              </p>
 
-          <h1 className={styles.title}>Get your free check on WhatsApp.</h1>
-          <p className={styles.lead}>
-            Share three quick details below or message us directly. You talk to
-            Ravi in Hindi or English — no long forms, no sales team.
-          </p>
+              <h1 className={styles.title}>Get your free check on WhatsApp.</h1>
+              <p className={styles.lead}>
+                Share three quick details below or message us directly. You talk to
+                Ravi in Hindi or English — no long forms, no sales team.
+              </p>
 
-          <div className={styles.directStrip} aria-label="Direct phone and email">
-            <a href={`tel:${STUDIO_TOUCHPOINTS.phoneRaw}`} className={styles.directLink}>
-              <span className={styles.directTag}>Call</span>
-              <span>+91 95283 95833</span>
-            </a>
-            <span className={styles.directDivider} aria-hidden="true">•</span>
-            <a href={`mailto:${STUDIO_TOUCHPOINTS.email}`} className={styles.directLink}>
-              <span className={styles.directTag}>Email</span>
-              <span>{STUDIO_TOUCHPOINTS.email}</span>
-            </a>
+              <div className={styles.directStrip} aria-label="Direct phone and email">
+                <a href={`tel:${STUDIO_TOUCHPOINTS.phoneRaw}`} className={styles.directLink}>
+                  <span className={styles.directTag}>Call</span>
+                  <span>+91 95283 95833</span>
+                </a>
+                <span className={styles.directDivider} aria-hidden="true">•</span>
+                <a href={`mailto:${STUDIO_TOUCHPOINTS.email}`} className={styles.directLink}>
+                  <span className={styles.directTag}>Email</span>
+                  <span>{STUDIO_TOUCHPOINTS.email}</span>
+                </a>
+              </div>
+            </div>
+
+            <div className={styles.mascotBox}>
+              <div className={styles.mascotImgWrap}>
+                <Image
+                  src="/images/mascot-contact.webp"
+                  alt="Rayvix Digital mascot"
+                  width={640}
+                  height={734}
+                  priority
+                  sizes="(max-width: 767px) 180px, 260px"
+                  className={styles.mascotImg}
+                />
+              </div>
+              <p className={styles.mascotLine}>
+                Say hi on WhatsApp — Ravi replies directly.
+              </p>
+            </div>
           </div>
         </div>
       </section>

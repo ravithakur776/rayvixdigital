@@ -1,15 +1,112 @@
-.floatButton {
+.dock {
   position: fixed;
-  right: max(16px, env(safe-area-inset-right));
-  bottom: max(16px, env(safe-area-inset-bottom));
+  right: max(14px, env(safe-area-inset-right));
+  bottom: max(14px, env(safe-area-inset-bottom));
   z-index: var(--z-sticky);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.dock > * {
+  pointer-events: auto;
+}
+
+/* Speech bubble */
+.bubbleWrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  background-color: #141012;
+  border: 1px solid var(--dm-gold);
+  border-radius: var(--radius-sm);
+  box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.72);
+  margin-bottom: 44px;
+  max-width: min(72vw, 220px);
+}
+
+.bubbleWrap::after {
+  content: "";
+  position: absolute;
+  right: 22px;
+  bottom: -6px;
+  width: 10px;
+  height: 10px;
+  background-color: #141012;
+  border-right: 1px solid var(--dm-gold);
+  border-bottom: 1px solid var(--dm-gold);
+  transform: rotate(45deg);
+}
+
+.bubble {
+  display: inline-block;
+  padding: 8px 10px 8px 12px;
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: var(--font-semibold);
+  color: var(--dm-text-primary);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.bubble:hover {
+  color: var(--dm-gold);
+}
+
+.bubbleClose {
+  padding: 4px 10px 4px 2px;
+  font-size: 0.95rem;
+  line-height: 1;
+  color: var(--dm-text-muted);
+  cursor: pointer;
+}
+
+.bubbleClose:hover {
+  color: var(--dm-text-primary);
+}
+
+/* Button + peeking mascot */
+.buttonWrap {
+  position: relative;
+  display: inline-flex;
+  align-items: flex-end;
+}
+
+.mascotPeek {
+  position: absolute;
+  right: 3px;
+  bottom: 42px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  overflow: hidden;
+  background-color: #0b090a;
+  border: 1px solid var(--dm-gold);
+  box-shadow: 0 8px 20px -6px rgba(0, 0, 0, 0.7);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.mascotImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 62% 28%;
+  transform: scale(1.28);
+}
+
+.floatButton {
+  position: relative;
+  z-index: 1;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--space-2);
-  height: 52px;
-  min-width: 52px;
-  padding: 0 var(--space-4);
+  height: 48px;
+  min-width: 48px;
+  padding: 0 var(--space-3);
   background-color: var(--dm-gold);
   color: var(--dm-bg);
   border: 1px solid var(--dm-gold);
@@ -20,15 +117,20 @@
   letter-spacing: 0.08em;
   text-transform: uppercase;
   text-decoration: none;
+  box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.65);
   transition:
     background-color var(--duration-fast) var(--ease-out),
-    border-color var(--duration-fast) var(--ease-out);
+    border-color var(--duration-fast) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out);
 }
 
 .floatButton:hover {
   background-color: var(--dm-gold-hover);
   border-color: var(--dm-gold-hover);
   color: var(--dm-bg);
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 14px 30px -10px rgba(223, 201, 171, 0.4);
 }
 
 .floatButton:focus-visible {
@@ -44,10 +146,57 @@
   display: none;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes wa-bubble-in {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 8px, 0) scale(0.96);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+  }
+
+  @keyframes wa-peek-bob {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0);
+    }
+    50% {
+      transform: translate3d(0, -3px, 0);
+    }
+  }
+
+  .bubbleWrap {
+    animation: wa-bubble-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .mascotPeek {
+    animation: wa-peek-bob 4.5s ease-in-out infinite;
+  }
+}
+
 @media (min-width: 640px) {
-  .floatButton {
+  .dock {
     right: max(24px, env(safe-area-inset-right));
     bottom: max(24px, env(safe-area-inset-bottom));
+  }
+
+  .bubbleWrap {
+    margin-bottom: 50px;
+  }
+
+  .mascotPeek {
+    right: 12px;
+    bottom: 46px;
+    width: 52px;
+    height: 52px;
+  }
+
+  .floatButton {
+    height: 52px;
+    min-width: 52px;
     padding: 0 var(--space-5);
   }
 

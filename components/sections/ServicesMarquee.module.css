@@ -1,0 +1,94 @@
+.strip {
+  position: relative;
+  width: 100%;
+  background-color: var(--dm-bg-deep);
+  border-top: 1px solid var(--dm-border);
+  border-bottom: 1px solid var(--dm-border);
+  overflow: hidden;
+  padding-block: 16px;
+}
+
+.viewport {
+  width: 100%;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 8%,
+    #000 92%,
+    transparent
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 8%,
+    #000 92%,
+    transparent
+  );
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  align-items: center;
+}
+
+.group {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.item {
+  font-family: var(--dm-font-display);
+  font-size: clamp(0.8rem, 1.15vw, 0.92rem);
+  font-weight: var(--font-semibold);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--dm-text-primary);
+  white-space: nowrap;
+  padding-inline: clamp(1rem, 2.2vw, 1.75rem);
+}
+
+.dot {
+  color: var(--dm-gold);
+  font-size: 0.85rem;
+  user-select: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes marquee-scroll {
+    from {
+      transform: translate3d(0, 0, 0);
+    }
+    to {
+      transform: translate3d(-50%, 0, 0);
+    }
+  }
+
+  .track {
+    animation: marquee-scroll 28s linear infinite;
+    will-change: transform;
+  }
+
+  .strip:hover .track {
+    animation-play-state: paused;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .viewport {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .track {
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .group[aria-hidden="true"] {
+    display: none;
+  }
+}

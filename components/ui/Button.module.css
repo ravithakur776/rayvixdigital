@@ -18,7 +18,9 @@
   transition:
     color var(--duration-fast) var(--ease-out),
     background-color var(--duration-fast) var(--ease-out),
-    border-color var(--duration-fast) var(--ease-out);
+    border-color var(--duration-fast) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out);
   position: relative;
   white-space: nowrap;
   user-select: none;
@@ -70,6 +72,12 @@
   background-color: var(--dm-gold-hover);
   border-color: var(--dm-gold-hover);
   color: var(--dm-bg);
+  transform: translateY(-1px) scale(1.015);
+  box-shadow: 0 10px 26px -10px rgba(223, 201, 171, 0.45);
+}
+
+.button:active {
+  transform: scale(0.99);
 }
 
 /* Outline: hairline border, warm white text */
@@ -85,6 +93,8 @@
   background-color: var(--dm-surface-hover);
   border-color: var(--dm-gold);
   color: var(--dm-gold);
+  transform: translateY(-1px) scale(1.015);
+  box-shadow: 0 10px 26px -14px rgba(223, 201, 171, 0.25);
 }
 
 /* Ghost */

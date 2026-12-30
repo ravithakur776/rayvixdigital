@@ -1,8 +1,11 @@
 import React from "react";
-import Image from "next/image";
 import { Button } from "@/components/ui/Button";
+import { HeroMascot } from "@/components/sections/HeroMascot";
 import { FREE_CHECK_WHATSAPP_URL } from "@/lib/contact-data";
 import styles from "./Hero.module.css";
+
+const WORDS_BEFORE = ["Websites", "that", "bring", "you"];
+const WORDS_AFTER = ["not", "just", "compliments."];
 
 export function Hero() {
   return (
@@ -10,6 +13,7 @@ export function Hero() {
       className={styles.heroSection}
       aria-label="Rayvix Digital Overview"
     >
+      <div className={styles.breathingGlow} aria-hidden="true" />
       <div className={`container ${styles.inner}`}>
         <div className={styles.heroGrid}>
           {/* Left Editorial Column */}
@@ -20,28 +24,41 @@ export function Hero() {
               <span>WEBSITES • BRANDING • GOOGLE • ADS</span>
             </p>
 
-            {/* Masked word/line reveal with self-drawing gold underline */}
+            {/* Word-by-word fade + rise reveal with self-drawing gold underline */}
             <h1 className={styles.title}>
-              <span className={styles.maskLine}>
-                <span className={styles.revealWord} style={{ animationDelay: "0ms" }}>
-                  Websites that bring
+              {WORDS_BEFORE.map((word, idx) => (
+                <React.Fragment key={word}>
+                  <span
+                    className={styles.revealWord}
+                    style={{ animationDelay: `${idx * 55}ms` }}
+                  >
+                    {word}
+                  </span>{" "}
+                </React.Fragment>
+              ))}
+              <span
+                className={styles.revealWord}
+                style={{ animationDelay: `${WORDS_BEFORE.length * 55}ms` }}
+              >
+                <span className={styles.goldUnderlineWord}>
+                  <span className={styles.accent}>calls</span>
+                  <span className={styles.underlineDraw} aria-hidden="true" />
                 </span>
+                ,
               </span>{" "}
-              <span className={styles.maskLine}>
-                <span className={styles.revealWord} style={{ animationDelay: "90ms" }}>
-                  you{" "}
-                  <span className={styles.goldUnderlineWord}>
-                    <span className={styles.accent}>calls</span>
-                    <span className={styles.underlineDraw} aria-hidden="true" />
+              {WORDS_AFTER.map((word, idx) => (
+                <React.Fragment key={word}>
+                  <span
+                    className={styles.revealWord}
+                    style={{
+                      animationDelay: `${(WORDS_BEFORE.length + 1 + idx) * 55}ms`,
+                    }}
+                  >
+                    {word}
                   </span>
-                  ,
-                </span>
-              </span>{" "}
-              <span className={styles.maskLine}>
-                <span className={styles.revealWord} style={{ animationDelay: "180ms" }}>
-                  not just compliments.
-                </span>
-              </span>
+                  {idx < WORDS_AFTER.length - 1 ? " " : ""}
+                </React.Fragment>
+              ))}
             </h1>
 
             <p className={styles.description}>
@@ -84,36 +101,13 @@ export function Hero() {
             </p>
           </div>
 
-          {/* Right Phone Mockup Showing Live XEVORAS Store */}
+          {/* Right Peacock Mascot with breathing glow, float/tilt & desktop cursor lean */}
           <div className={styles.visualCol}>
-            <a
-              href="https://www.xevoras.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className={styles.phoneLink}
-              aria-label="Open the live XEVORAS fashion store built by Rayvix Digital"
-            >
-              <div className={styles.phoneFrame}>
-                <div className={styles.phoneNotch} aria-hidden="true" />
-                <div className={styles.phoneScreen}>
-                  <Image
-                    src="/images/xevoras-hero-phone.jpg"
-                    alt="XEVORAS website by Rayvix Digital"
-                    fill
-                    priority
-                    sizes="(max-width: 1024px) 280px, 310px"
-                    className={styles.phoneImg}
-                  />
-                </div>
-              </div>
-              <span className={styles.phoneCaption}>
-                XEVORAS · Live Client Store ↗
-              </span>
-            </a>
+            <HeroMascot />
           </div>
         </div>
 
-        {/* Simple Local Info Strip (No fake numbers or badges) */}
+        {/* Simple Local Info Strip */}
         <div className={styles.metaStrip}>
           <div className={styles.metaItem}>
             <span className={styles.metaDot} aria-hidden="true" />

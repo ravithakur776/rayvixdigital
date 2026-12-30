@@ -1,5 +1,6 @@
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import styles from "./not-found.module.css";
 
 export default function NotFound() {
@@ -12,6 +13,21 @@ export default function NotFound() {
           <span className={styles.badgeDot} aria-hidden="true" />
           <span>404 • Page Not Found</span>
         </div>
+
+        <div className={styles.mascotWrap}>
+          <Image
+            src="/images/mascot-404.webp"
+            alt="Rayvix Digital mascot"
+            width={640}
+            height={702}
+            priority
+            sizes="(max-width: 639px) 180px, 240px"
+            className={styles.mascotImg}
+          />
+        </div>
+        <p className={styles.mascotLine}>
+          Looks like this page wandered off — let&apos;s get you back.
+        </p>
 
         <div className={styles.errorNumber}>404</div>
 
