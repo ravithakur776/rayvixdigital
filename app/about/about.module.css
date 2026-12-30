@@ -1,29 +1,21 @@
 /* ============================================================
-   ABOUT PAGE — People-First Editorial Styles
-   Clean light ivory system matching inner pages, 1px borders,
-   clearly marked photo placeholders, no stock faces.
+   ABOUT PAGE — Founder-Led Studio (Dark-Minimal)
+   Matte near-black, subtle maroon glow, gold labels, hairline borders.
    ============================================================ */
 
 .pageWrapper {
-  background-color: var(--color-bg-primary);
-  color: var(--color-text-primary);
-}
-
-.container {
-  max-width: var(--container-xl);
-  margin: 0 auto;
-  padding: 0 var(--content-padding);
-}
-
-/* ──────────────────────────────────────────────────
-   1. HEADER
-   ────────────────────────────────────────────────── */
-
-.heroSection {
-  padding-top: var(--space-16);
-  padding-bottom: var(--space-16);
   background-color: var(--dm-bg);
-  border-bottom: 1px solid var(--color-border);
+  color: var(--dm-text-body);
+  overflow-x: clip;
+}
+
+/* 1. Header */
+.heroSection {
+  padding-top: clamp(3.5rem, 6vw, 5.5rem);
+  padding-bottom: clamp(2.5rem, 4.5vw, 3.75rem);
+  background-color: var(--dm-bg);
+  background-image: var(--dm-maroon-glow-top);
+  border-bottom: 1px solid var(--dm-border);
 }
 
 .breadcrumbs {
@@ -31,9 +23,9 @@
   align-items: center;
   gap: var(--space-2);
   font-size: var(--text-xs);
-  letter-spacing: var(--tracking-wider);
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--color-warm-gray);
+  color: var(--dm-text-muted);
   margin-bottom: var(--space-8);
 }
 
@@ -42,159 +34,106 @@
   text-decoration: none;
 }
 
+.breadcrumbLink:hover {
+  color: var(--dm-gold);
+}
+
 .breadcrumbSeparator {
   color: var(--dm-gold);
 }
 
 .breadcrumbCurrent {
-  color: var(--color-warm-gray);
+  color: var(--dm-text-muted);
 }
 
 .heroContent {
-  max-width: 780px;
+  max-width: 820px;
 }
 
-.eyebrow,
-.sectionEyebrow {
-  display: inline-block;
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
   font-size: var(--text-xs);
   font-weight: var(--font-semibold);
-  letter-spacing: var(--tracking-widest);
+  letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--dm-gold);
-  margin-bottom: var(--space-3);
+  margin: 0 0 var(--space-5) 0;
+}
+
+.eyebrowLine {
+  width: 24px;
+  height: 1px;
+  background-color: var(--dm-gold);
 }
 
 .heroTitle {
-  font-family: var(--font-heading);
-  font-size: clamp(2.25rem, 4.8vw, 3.75rem);
+  font-family: var(--dm-font-display);
+  font-size: clamp(2.35rem, 5.2vw, 4.25rem);
   font-weight: var(--font-bold);
   color: var(--dm-text-primary);
-  line-height: 1.08;
-  letter-spacing: var(--tracking-tight);
-  margin-bottom: var(--space-5);
+  line-height: 1.04;
+  letter-spacing: -0.032em;
+  margin: 0;
   text-wrap: balance;
 }
 
-.heroLead {
-  font-size: var(--text-lg);
-  color: var(--color-warm-gray);
-  line-height: var(--leading-relaxed);
-  max-width: 60ch;
-}
-
-/* ──────────────────────────────────────────────────
-   2. FOUNDER SECTION
-   ────────────────────────────────────────────────── */
-
+/* 2. Founder Story */
 .founderSection {
-  padding-block: var(--space-20);
-  background-color: var(--color-white);
-  border-bottom: 1px solid var(--color-border);
+  padding-block: clamp(3.5rem, 7vw, 6rem);
+  background-color: var(--dm-bg);
+  background-image: var(--dm-maroon-glow-section);
+  border-bottom: 1px solid var(--dm-border);
 }
 
 .founderGrid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: var(--space-12);
+  gap: clamp(2rem, 4vw, 4rem);
   align-items: center;
 }
 
 .founderPhotoFrame {
   position: relative;
-  aspect-ratio: 4 / 5;
-  max-width: 380px;
   width: 100%;
+  max-width: 480px;
+  aspect-ratio: 3 / 4;
   background-color: var(--dm-surface);
   border: 1px solid var(--dm-border-gold);
   border-radius: var(--radius-sm);
   overflow: hidden;
 }
 
-.memberPhotoFrame {
-  position: relative;
-  aspect-ratio: 4 / 3;
-  width: 100%;
-  background-color: var(--dm-surface);
-  border-bottom: 1px solid var(--dm-border-gold);
-  overflow: hidden;
-}
-
 .founderPhotoImg {
   object-fit: cover;
-  object-position: center 16%;
-}
-
-.photoMeta,
-.photoFooter {
-  display: flex;
-  justify-content: space-between;
-  font-size: 0.65rem;
-  font-weight: var(--font-semibold);
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: #A9A29B;
-}
-
-.photoMeta {
-  padding-bottom: var(--space-3);
-  border-bottom: 1px solid rgba(244, 239, 230, 0.12);
-}
-
-.photoFooter {
-  padding-top: var(--space-3);
-  border-top: 1px solid rgba(244, 239, 230, 0.12);
-}
-
-.photoCenter {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--space-2);
-}
-
-.initials {
-  font-family: var(--font-heading);
-  font-size: clamp(3.5rem, 6.5vw, 5rem);
-  font-weight: var(--font-bold);
-  color: #C8AD8D;
-  line-height: 1;
-  margin-bottom: var(--space-2);
-}
-
-.photoRule {
-  width: 28px;
-  height: 1px;
-  background-color: #C8AD8D;
-}
-
-.photoLabel {
-  font-size: 0.72rem;
-  font-weight: var(--font-semibold);
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: #F4EFE6;
-}
-
-.photoHint {
-  font-size: var(--text-xs);
-  color: var(--color-warm-gray);
-  max-width: 26ch;
+  object-position: center top;
 }
 
 .founderCopy {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+  max-width: 58ch;
 }
 
-.founderHeading {
-  font-family: var(--font-heading);
-  font-size: clamp(1.85rem, 3.5vw, 2.75rem);
+.sectionEyebrow {
+  font-size: var(--text-xs);
+  font-weight: var(--font-semibold);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--dm-gold);
+  margin: 0 0 var(--space-3) 0;
+}
+
+.founderName {
+  font-family: var(--dm-font-display);
+  font-size: clamp(1.75rem, 3.2vw, 2.5rem);
   font-weight: var(--font-bold);
   color: var(--dm-text-primary);
   line-height: 1.15;
-  margin-bottom: var(--space-2);
+  letter-spacing: -0.025em;
+  margin: 0 0 var(--space-3) 0;
 }
 
 .founderLocation {
@@ -203,191 +142,81 @@
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--dm-gold);
-  margin-bottom: var(--space-6);
+  margin: 0 0 var(--space-6) 0;
 }
 
-.storyParagraphs {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
-  max-width: 56ch;
-}
-
-.storyParagraphs p {
-  font-size: var(--text-base);
-  color: var(--color-charcoal);
-  line-height: var(--leading-relaxed);
+.storyText {
+  font-size: clamp(1.02rem, 1.35vw, 1.15rem);
+  line-height: 1.75;
+  color: var(--dm-text-body);
   margin: 0;
 }
 
-/* ──────────────────────────────────────────────────
-   3. TEAM SECTION
-   ────────────────────────────────────────────────── */
-
-.teamSection {
-  padding-block: var(--space-20);
+/* 3. Three Principle Cards */
+.principlesSection {
+  padding-block: clamp(3.5rem, 6vw, 5.5rem);
   background-color: var(--dm-bg);
-  border-bottom: 1px solid var(--color-border);
 }
 
-.sectionHeader {
-  max-width: 720px;
-  margin-bottom: var(--space-12);
-}
-
-.sectionTitle {
-  font-family: var(--font-heading);
-  font-size: clamp(1.85rem, 3.5vw, 2.75rem);
-  font-weight: var(--font-bold);
-  color: var(--dm-text-primary);
-  line-height: 1.15;
-  letter-spacing: var(--tracking-tight);
-  margin-bottom: var(--space-3);
-}
-
-.sectionLead {
-  font-size: var(--text-base);
-  color: var(--color-warm-gray);
-  line-height: var(--leading-relaxed);
-  margin: 0;
-}
-
-.teamGrid {
+.principlesGrid {
   display: grid;
   grid-template-columns: 1fr;
   gap: var(--space-6);
 }
 
-.teamCard {
-  background-color: var(--color-white);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  overflow: hidden;
+.principleCard {
+  background-color: var(--dm-surface);
+  border: 1px solid var(--dm-border);
+  border-radius: var(--radius-sm);
+  padding: clamp(1.5rem, 3vw, 2.25rem);
   display: flex;
   flex-direction: column;
-}
-
-.memberPhotoPlaceholder {
-  aspect-ratio: 4 / 3;
-  background-color: #0B090A;
-  background-image: radial-gradient(
-    ellipse 70% 60% at 50% 30%,
-    rgba(74, 14, 23, 0.32) 0%,
-    transparent 70%
-  );
-  border-bottom: 1px solid rgba(200, 173, 141, 0.25);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: var(--space-6);
-  text-align: center;
-}
-
-.memberInitials {
-  font-family: var(--font-heading);
-  font-size: var(--text-5xl);
-  font-weight: var(--font-bold);
-  color: var(--dm-gold);
-  line-height: 1;
-}
-
-.memberPlaceholderLabel {
-  font-size: 0.65rem;
-  font-weight: var(--font-semibold);
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--color-warm-gray);
-}
-
-.memberBody {
-  padding: var(--space-6);
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
-}
-
-.memberName {
-  font-family: var(--font-heading);
-  font-size: var(--text-xl);
-  font-weight: var(--font-bold);
-  color: var(--dm-text-primary);
-  margin: 0;
-}
-
-.memberRole {
-  font-size: var(--text-xs);
-  font-weight: var(--font-semibold);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--dm-gold);
-  margin: 0 0 var(--space-3) 0;
-}
-
-.memberSummary {
-  font-size: var(--text-sm);
-  color: var(--color-warm-gray);
-  line-height: var(--leading-relaxed);
-  margin: 0;
-}
-
-/* ──────────────────────────────────────────────────
-   4. PRINCIPLES SECTION
-   ────────────────────────────────────────────────── */
-
-.principlesSection {
-  padding-block: var(--space-20);
-  background-color: var(--color-white);
-  border-bottom: 1px solid var(--color-border);
-}
-
-.principlesList {
-  border-top: 1px solid var(--color-border);
-}
-
-.principleRow {
-  display: grid;
-  grid-template-columns: 1fr;
   gap: var(--space-3);
-  padding-block: var(--space-8);
-  border-bottom: 1px solid var(--color-border);
-  align-items: baseline;
+  transition: border-color var(--duration-normal) var(--ease-out);
+}
+
+.principleCard:hover {
+  border-color: var(--dm-border-gold);
 }
 
 .principleNumber {
-  font-family: var(--font-heading);
-  font-size: var(--text-lg);
-  font-weight: var(--font-bold);
+  font-family: var(--dm-font-display);
+  font-size: var(--text-xs);
+  font-weight: var(--font-semibold);
+  letter-spacing: 0.16em;
   color: var(--dm-gold);
   font-variant-numeric: tabular-nums;
 }
 
 .principleTitle {
-  font-family: var(--font-heading);
-  font-size: var(--text-2xl);
-  font-weight: var(--font-semibold);
+  font-family: var(--dm-font-display);
+  font-size: clamp(1.35rem, 2vw, 1.65rem);
+  font-weight: var(--font-bold);
   color: var(--dm-text-primary);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
   margin: 0;
 }
 
 .principleDescription {
-  font-size: var(--text-base);
-  color: var(--color-warm-gray);
-  line-height: var(--leading-relaxed);
-  max-width: 54ch;
+  font-size: var(--text-sm);
+  line-height: 1.7;
+  color: var(--dm-text-body);
   margin: 0;
 }
 
-/* ──────────────────────────────────────────────────
-   5. CTA SECTION
-   ────────────────────────────────────────────────── */
-
+/* 4. Direct WhatsApp CTA Strip */
 .ctaSection {
-  padding-block: var(--space-16);
+  padding-bottom: clamp(4.5rem, 8vw, 6.5rem);
   background-color: var(--dm-bg);
 }
 
-.ctaInner {
+.ctaStrip {
+  padding: clamp(1.75rem, 3.5vw, 2.75rem);
+  background-color: var(--dm-bg-deep);
+  background-image: var(--dm-maroon-glow-section);
+  border: 1px solid var(--dm-border-gold);
+  border-radius: var(--radius-sm);
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -395,53 +224,73 @@
   gap: var(--space-6);
 }
 
-.ctaTitle {
-  font-family: var(--font-heading);
-  font-size: clamp(1.5rem, 3vw, 2.25rem);
-  color: var(--dm-text-primary);
-  margin-bottom: var(--space-2);
+.ctaEyebrow {
+  font-size: var(--text-xs);
+  font-weight: var(--font-semibold);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--dm-gold);
+  margin: 0 0 var(--space-2) 0;
 }
 
-.ctaLead {
-  font-size: var(--text-base);
-  color: var(--color-warm-gray);
-  max-width: 52ch;
+.ctaTitle {
+  font-family: var(--dm-font-display);
+  font-size: clamp(1.5rem, 2.8vw, 2.15rem);
+  font-weight: var(--font-bold);
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: var(--dm-text-primary);
   margin: 0;
 }
 
-.ctaActions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-4);
+.ctaButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 var(--space-6);
+  background-color: var(--dm-gold);
+  color: var(--dm-bg);
+  border: 1px solid var(--dm-gold);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+  font-weight: var(--font-semibold);
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out);
 }
 
-/* ──────────────────────────────────────────────────
-   RESPONSIVE
-   ────────────────────────────────────────────────── */
+.ctaButton:hover {
+  background-color: var(--dm-gold-hover);
+  border-color: var(--dm-gold-hover);
+  color: var(--dm-bg);
+}
 
-@media (min-width: 640px) {
-  .teamGrid {
-    grid-template-columns: repeat(2, 1fr);
+@media (min-width: 768px) {
+  .principlesGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .ctaStrip {
+    flex-direction: row;
+    align-items: center;
   }
 }
 
 @media (min-width: 900px) {
   .founderGrid {
-    grid-template-columns: 0.78fr 1.22fr;
-    gap: var(--space-16);
+    grid-template-columns: 0.88fr 1.12fr;
+    gap: clamp(3rem, 5vw, 5rem);
   }
+}
 
-  .teamGrid {
-    grid-template-columns: repeat(3, 1fr);
-  }
-
-  .principleRow {
-    grid-template-columns: 64px 1fr 1.25fr;
-    gap: var(--space-8);
-  }
-
-  .ctaInner {
-    flex-direction: row;
-    align-items: center;
+@media (max-width: 639px) {
+  .ctaButton {
+    width: 100%;
+    white-space: normal;
+    text-align: center;
   }
 }

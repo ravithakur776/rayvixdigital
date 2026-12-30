@@ -4,25 +4,32 @@ import Link from "next/link";
 import Image from "next/image";
 import {
   FOUNDER_PROFILE,
-  TEAM_MEMBERS,
+  FOUNDER_WHATSAPP_URL,
   STUDIO_PRINCIPLES,
 } from "@/lib/about-data";
 import { SITE_CONFIG } from "@/lib/constants";
 import styles from "./about.module.css";
 
 export const metadata: Metadata = {
-  title: "About the Founder — Based in Mathura, Serving Agra & Noida",
+  title: "About Ravi Thakur — Founder, Rayvix Digital | Mathura",
   description:
-    "Meet Ravi Thakur, Prakunj Sharma, Shivani Sharma, Sonia and Yashi Agrawal — the Mathura-based team behind Rayvix Digital serving Mathura, Agra and Noida.",
+    "Founder-led digital studio in Mathura. Work directly with Ravi Thakur on websites, Google profiles and campaigns for businesses in Mathura, Agra and Noida.",
   openGraph: {
-    title: "About the Founder | Rayvix Digital",
+    title: "About Ravi Thakur | Rayvix Digital",
     description:
-      "Meet Ravi Thakur and the Rayvix Digital team based in Mathura, serving local businesses in Mathura, Agra and Noida.",
+      "One founder. Full accountability. Work directly with Ravi Thakur at Rayvix Digital in Mathura, serving Agra and Noida.",
     url: `${SITE_CONFIG.url}/about`,
     siteName: SITE_CONFIG.name,
     locale: SITE_CONFIG.locale,
     type: "website",
-    images: [{ url: `${SITE_CONFIG.url}/opengraph-image`, width: 1200, height: 630, alt: SITE_CONFIG.name }],
+    images: [
+      {
+        url: `${SITE_CONFIG.url}/opengraph-image`,
+        width: 1200,
+        height: 630,
+        alt: SITE_CONFIG.name,
+      },
+    ],
   },
   alternates: {
     canonical: `${SITE_CONFIG.url}/about`,
@@ -35,11 +42,16 @@ export default function AboutPage() {
     "@type": "AboutPage",
     name: "About Rayvix Digital",
     description:
-      "Meet Ravi Thakur and the Rayvix Digital team based in Mathura, serving Mathura, Agra and Noida.",
-    publisher: {
-      "@type": "Organization",
-      name: SITE_CONFIG.name,
-      url: SITE_CONFIG.url,
+      "Founder-led digital studio in Mathura run directly by Ravi Thakur, serving local businesses across Mathura, Agra and Noida.",
+    mainEntity: {
+      "@type": "Person",
+      name: "Ravi Thakur",
+      jobTitle: "Founder",
+      worksFor: {
+        "@type": "Organization",
+        name: SITE_CONFIG.name,
+        url: SITE_CONFIG.url,
+      },
     },
   };
 
@@ -50,11 +62,9 @@ export default function AboutPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      {/* ──────────────────────────────────────────────────
-          1. PAGE HEADER
-          ────────────────────────────────────────────────── */}
+      {/* 1. Header */}
       <section className={styles.heroSection} aria-label="About Rayvix Digital">
-        <div className={styles.container}>
+        <div className="container">
           <nav className={styles.breadcrumbs} aria-label="Breadcrumb navigation">
             <Link href="/" className={styles.breadcrumbLink}>
               Home
@@ -68,136 +78,83 @@ export default function AboutPage() {
           </nav>
 
           <div className={styles.heroContent}>
-            <span className={styles.eyebrow}>About Rayvix Digital</span>
-            <h1 className={styles.heroTitle}>
-              Real people in Mathura helping local businesses show up online.
-            </h1>
-            <p className={styles.heroLead}>
-              No big agency layers, no confusing jargon, and no passing your
-              business around. You know the exact five people working on your
-              website, design, content and Google profile.
+            <p className={styles.eyebrow}>
+              <span className={styles.eyebrowLine} aria-hidden="true" />
+              <span>{FOUNDER_PROFILE.eyebrow}</span>
             </p>
+            <h1 className={styles.heroTitle}>{FOUNDER_PROFILE.headline}</h1>
           </div>
         </div>
       </section>
 
-      {/* ──────────────────────────────────────────────────
-          2. FOUNDER SECTION
-          ────────────────────────────────────────────────── */}
+      {/* 2. Founder Story */}
       <section className={styles.founderSection} aria-label="Founder story">
-        <div className={styles.container}>
+        <div className="container">
           <div className={styles.founderGrid}>
             <div className={styles.founderPhotoFrame}>
               <Image
-                src="/images/ravi-thakur-v2.jpg"
-                alt="Ravi Thakur, Founder of Rayvix Digital, Mathura"
+                src={FOUNDER_PROFILE.photo}
+                alt={FOUNDER_PROFILE.photoAlt}
                 fill
-                loading="lazy"
-                sizes="(max-width: 900px) 100vw, 380px"
+                priority
+                sizes="(max-width: 900px) 100vw, 480px"
                 className={styles.founderPhotoImg}
               />
             </div>
 
             <div className={styles.founderCopy}>
-              <span className={styles.sectionEyebrow}>Founder</span>
-              <h2 className={styles.founderHeading}>{FOUNDER_PROFILE.heading}</h2>
-              <p className={styles.founderLocation}>{FOUNDER_PROFILE.location}</p>
-
-              <div className={styles.storyParagraphs}>
-                {FOUNDER_PROFILE.story.map((paragraph, idx) => (
-                  <p key={idx}>{paragraph}</p>
-                ))}
-              </div>
+              <p className={styles.sectionEyebrow}>FOUNDER</p>
+              <h2 className={styles.founderName}>{FOUNDER_PROFILE.name}</h2>
+              <p className={styles.founderLocation}>
+                {FOUNDER_PROFILE.location}
+              </p>
+              <p className={styles.storyText}>{FOUNDER_PROFILE.story}</p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* ──────────────────────────────────────────────────
-          3. TEAM SECTION (5 MEMBERS)
-          ────────────────────────────────────────────────── */}
-      <section className={styles.teamSection} aria-label="Our Team">
-        <div className={styles.container}>
-          <div className={styles.sectionHeader}>
-            <span className={styles.sectionEyebrow}>The Team</span>
-            <h2 className={styles.sectionTitle}>
-              Five people. Every project stays in-house.
-            </h2>
-            <p className={styles.sectionLead}>
-              Design, video, development and local marketing under one roof — so
-              nothing gets lost in handoffs.
-            </p>
-          </div>
-
-          <div className={styles.teamGrid}>
-            {TEAM_MEMBERS.map((member) => (
-              <article key={member.name} className={styles.teamCard}>
-                {member.photo ? (
-                  <div className={styles.memberPhotoFrame}>
-                    <Image
-                      src={member.photo}
-                      alt={member.photoAlt ?? `${member.name} — ${member.role}`}
-                      fill
-                      loading="lazy"
-                      sizes="(max-width: 640px) 100vw, (max-width: 900px) 50vw, 380px"
-                      className={styles.founderPhotoImg}
-                      style={
-                        member.objectPosition
-                          ? { objectPosition: member.objectPosition }
-                          : undefined
-                      }
-                    />
-                  </div>
-                ) : (
-                  <div
-                    className={styles.memberPhotoPlaceholder}
-                    role="img"
-                    aria-label={`${member.name} — ${member.role}`}
-                  >
-                    <span className={styles.memberInitials} aria-hidden="true">
-                      {member.initials}
-                    </span>
-                  </div>
-                )}
-
-                <div className={styles.memberBody}>
-                  <h3 className={styles.memberName}>{member.name}</h3>
-                  <p className={styles.memberRole}>{member.role}</p>
-                  <p className={styles.memberSummary}>{member.summary}</p>
-                </div>
+      {/* 3. Three Principle Cards */}
+      <section
+        className={styles.principlesSection}
+        aria-label="How I work"
+      >
+        <div className="container">
+          <div className={styles.principlesGrid}>
+            {STUDIO_PRINCIPLES.map((principle) => (
+              <article key={principle.number} className={styles.principleCard}>
+                <span className={styles.principleNumber} aria-hidden="true">
+                  {principle.number}
+                </span>
+                <h2 className={styles.principleTitle}>{principle.title}</h2>
+                <p className={styles.principleDescription}>
+                  {principle.description}
+                </p>
               </article>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ──────────────────────────────────────────────────
-          4. HOW WE WORK — PLAIN PRINCIPLES
-          ────────────────────────────────────────────────── */}
-      <section
-        className={styles.principlesSection}
-        aria-label="Our Working Principles"
-      >
-        <div className={styles.container}>
-          <div className={styles.sectionHeader}>
-            <span className={styles.sectionEyebrow}>What We Stand By</span>
-            <h2 className={styles.sectionTitle}>
-              Four simple rules we follow on every project.
-            </h2>
-          </div>
+      {/* 4. Direct WhatsApp CTA Strip */}
+      <section className={styles.ctaSection} aria-label="Contact Ravi Thakur">
+        <div className="container">
+          <div className={styles.ctaStrip}>
+            <div>
+              <p className={styles.ctaEyebrow}>DIRECT LINE</p>
+              <h2 className={styles.ctaTitle}>
+                Talk to me directly on WhatsApp
+              </h2>
+            </div>
 
-          <div className={styles.principlesList}>
-            {STUDIO_PRINCIPLES.map((principle) => (
-              <article key={principle.number} className={styles.principleRow}>
-                <span className={styles.principleNumber} aria-hidden="true">
-                  {principle.number}
-                </span>
-                <h3 className={styles.principleTitle}>{principle.title}</h3>
-                <p className={styles.principleDescription}>
-                  {principle.description}
-                </p>
-              </article>
-            ))}
+            <a
+              href={FOUNDER_WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.ctaButton}
+            >
+              Chat on WhatsApp ↗
+            </a>
           </div>
         </div>
       </section>

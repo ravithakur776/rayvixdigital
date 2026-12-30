@@ -37,9 +37,9 @@ export function HomeFounder() {
                 look hard to find or outdated online.
               </p>
               <p>
-                When you message us, you talk directly with me from day one to
-                launch — no sales team, no junior handoffs and no confusing
-                technical talk.
+                When you message Rayvix Digital, you talk directly to me from
+                day one to launch — strategy, design and delivery, with no
+                hand-offs and no junior team learning on your budget.
               </p>
               <p>
                 I work with owners in Mathura, Agra and Noida who want straight

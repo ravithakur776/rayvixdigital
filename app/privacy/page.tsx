@@ -62,7 +62,7 @@ export default function PrivacyPolicyPage() {
             <h2 className={styles.sectionHeading}>3. Project confidentiality</h2>
             <p className={styles.body}>
               Any photos, pricing lists, login details or business plans shared
-              with our team are treated confidentially. We are happy to sign a
+              with Rayvix Digital are treated confidentially. We are happy to sign a
               simple mutual non-disclosure agreement if requested.
             </p>
           </section>
