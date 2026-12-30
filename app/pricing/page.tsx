@@ -56,6 +56,9 @@ export default function PricingPage() {
 
       {/* Hero */}
       <section className={styles.heroSection} aria-label="Pricing introduction">
+        <span className={styles.heroBgWord} aria-hidden="true">
+          ₹15,000
+        </span>
         <div className={styles.container}>
           <nav className={styles.breadcrumbs} aria-label="Breadcrumb navigation">
             <Link href="/" className={styles.breadcrumbLink}>Home</Link>

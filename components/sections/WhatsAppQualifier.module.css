@@ -1,0 +1,120 @@
+.wrap {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  width: 100%;
+  padding: clamp(1.25rem, 2.5vw, 1.85rem);
+  background-color: rgba(16, 12, 14, 0.92);
+  border: 1px solid var(--dm-border-gold);
+  border-radius: var(--radius-sm);
+}
+
+.compact {
+  padding: clamp(1rem, 2vw, 1.4rem);
+  gap: var(--space-4);
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--dm-gold);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  min-height: 36px;
+  padding: 6px 13px;
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--dm-text-body);
+  background-color: rgba(244, 239, 230, 0.04);
+  border: 1px solid rgba(244, 239, 230, 0.16);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.15s ease;
+}
+
+.chip:hover {
+  border-color: var(--dm-gold);
+  color: var(--dm-text-primary);
+}
+
+.chipActive {
+  background-color: var(--dm-gold);
+  border-color: var(--dm-gold);
+  color: var(--dm-bg);
+  font-weight: 600;
+}
+
+.chipActive:hover {
+  background-color: var(--dm-gold-hover);
+  color: var(--dm-bg);
+}
+
+.actionRow {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: var(--space-2);
+}
+
+.sendBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 var(--space-5);
+  background-color: var(--dm-gold);
+  color: var(--dm-bg);
+  border: 1px solid var(--dm-gold);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+  text-align: center;
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.sendBtn:hover {
+  background-color: var(--dm-gold-hover);
+  color: var(--dm-bg);
+  transform: translateY(-1px);
+  box-shadow: 0 12px 26px -10px rgba(223, 201, 171, 0.45);
+}
+
+.sendPulse {
+  transform: scale(1.015);
+  box-shadow: 0 0 0 3px rgba(223, 201, 171, 0.28);
+}
+
+.promise {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  color: var(--dm-text-muted);
+  margin: 0;
+}

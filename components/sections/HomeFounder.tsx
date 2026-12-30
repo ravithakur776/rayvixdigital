@@ -77,6 +77,13 @@ export function HomeFounder() {
       className={styles.section}
       aria-label="About the founder"
     >
+      {/* Oversized outlined background type with slow parallax */}
+      <ScrollParallax speed={-0.06} className={styles.bgWordWrap}>
+        <span className={styles.bgWord} aria-hidden="true">
+          MATHURA
+        </span>
+      </ScrollParallax>
+
       <div className="container">
         <div className={styles.grid}>
           {/* Founder Photo with clip-path mask reveal & slow parallax */}

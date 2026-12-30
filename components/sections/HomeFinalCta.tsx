@@ -1,8 +1,8 @@
 "use client";
 
 import React, { useEffect, useRef } from "react";
-import Image from "next/image";
 import { Button } from "@/components/ui/Button";
+import { Logo } from "@/components/ui/Logo";
 import { MagneticButton } from "@/components/motion/MagneticButton";
 import { STUDIO_TOUCHPOINTS, FREE_CHECK_WHATSAPP_URL } from "@/lib/contact-data";
 import { isDesktopFinePointer, prefersReducedMotion } from "@/lib/motion";
@@ -43,15 +43,9 @@ export function HomeFinalCta() {
       <div ref={glowRef} className={styles.glow} aria-hidden="true" />
       <div className="container">
         <div className={styles.inner} data-reveal="">
-          <div className={styles.mascotWrap}>
-            <Image
-              src="/images/mascot-hero.webp"
-              alt="Rayvix Digital mascot"
-              width={720}
-              height={821}
-              sizes="(max-width: 639px) 170px, 240px"
-              className={styles.mascotImg}
-            />
+          <div className={styles.crestWrap} aria-hidden="true">
+            <span className={styles.crestRing} />
+            <Logo layout="monogram" variant="dark" size="lg" withLink={false} />
           </div>
 
           <p className={styles.eyebrow}>
@@ -89,6 +83,7 @@ export function HomeFinalCta() {
                 href={FREE_CHECK_WHATSAPP_URL}
                 variant="primary"
                 size="lg"
+                className={styles.goldFloodBtn}
                 icon={
                   <svg
                     width="16"
@@ -113,6 +108,10 @@ export function HomeFinalCta() {
               Or Send a Note by Email
             </Button>
           </div>
+
+          <p className={styles.responsePromise}>
+            Replies on WhatsApp · 9am–9pm · Hindi &amp; English
+          </p>
 
           <div className={styles.contactLine}>
             <a href={`tel:${STUDIO_TOUCHPOINTS.phoneRaw}`}>

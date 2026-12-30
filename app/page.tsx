@@ -8,6 +8,7 @@ import { HomeServices } from "@/components/sections/HomeServices";
 import { HomeProcess } from "@/components/sections/HomeProcess";
 import { FeaturedWork } from "@/components/sections/FeaturedWork";
 import { HomeConceptBanner } from "@/components/sections/HomeConceptBanner";
+import { ProofArtefacts } from "@/components/sections/ProofArtefacts";
 import { HomeFounder } from "@/components/sections/HomeFounder";
 import { HomePricing } from "@/components/sections/HomePricing";
 import { HomeFaq } from "@/components/sections/HomeFaq";
@@ -82,6 +83,9 @@ export default function Home() {
 
       {/* Mid-page visual peak: Free Concept Banner */}
       <HomeConceptBanner />
+
+      {/* Honest Proof Artefacts: Sample 3-point check & service area map strip */}
+      <ProofArtefacts />
 
       {/* 6. Founder */}
       <HomeFounder />

@@ -312,6 +312,76 @@
   margin: 0;
 }
 
+.metricPlaceholder {
+  margin-top: var(--space-6);
+  padding: var(--space-5);
+  border: 1px dashed var(--dm-border-gold);
+  border-radius: var(--radius-sm);
+  background-color: rgba(223, 201, 171, 0.04);
+}
+
+.metricText {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--dm-text-primary);
+  margin: 0;
+}
+
+/* Next Project Footer Card */
+.nextProject {
+  margin-top: var(--space-8);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
+  align-items: center;
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  background-color: #120d0f;
+  border: 1px solid var(--dm-border-gold);
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  color: inherit;
+  overflow: hidden;
+  transition:
+    border-color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.nextProject:hover {
+  border-color: var(--dm-gold);
+  transform: translateY(-3px);
+}
+
+.nextTitle {
+  font-family: var(--dm-font-display);
+  font-size: clamp(1.9rem, 3.6vw, 3rem);
+  color: var(--dm-text-primary);
+  margin: 0 0 6px 0;
+}
+
+.nextMeta {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--dm-text-muted);
+  margin: 0;
+}
+
+.nextThumb {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 1px solid var(--dm-border);
+  background-color: #ffffff;
+}
+
+.nextThumb img {
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nextProject:hover .nextThumb img {
+  transform: scale(1.05);
+}
+
 .bottomCta {
   margin-top: var(--space-8);
   padding: clamp(1.75rem, 3vw, 2.5rem);
@@ -352,6 +422,10 @@
 
   .featuresList {
     grid-template-columns: repeat(2, 1fr);
+  }
+
+  .nextProject {
+    grid-template-columns: 1fr 380px;
   }
 
   .bottomCta {

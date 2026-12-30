@@ -126,8 +126,24 @@ export function Footer() {
             className={styles.backToTopButton}
             aria-label="Back to top of page"
           >
+            <svg
+              className={styles.featherIcon}
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M12 21c0-5 0-9 5-14 2-2 3-4 3-5-2 0-5 1-8 4-3 3-4 7-4 11" />
+              <circle cx="15" cy="9" r="1.5" fill="currentColor" stroke="none" />
+              <path d="M8 21l4-4" />
+            </svg>
             <span>Back to top</span>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <line x1="12" y1="19" x2="12" y2="5" />
               <polyline points="5 12 12 5 19 12" />
             </svg>

@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { QuickEnquiryForm } from "@/components/sections/QuickEnquiryForm";
+import { WhatsAppQualifier } from "@/components/sections/WhatsAppQualifier";
 import { STUDIO_TOUCHPOINTS } from "@/lib/contact-data";
 import { SITE_CONFIG, SOCIAL_LINKS } from "@/lib/constants";
 import styles from "./contact.module.css";
@@ -85,6 +86,19 @@ export default function ContactPage() {
 
       <section className={styles.main} aria-label="Quick contact form and studio details">
         <div className="container">
+          <div className={styles.qualifierWrap}>
+            <div className={styles.qualifierHeader}>
+              <p className={styles.eyebrow}>
+                <span className={styles.eyebrowLine} aria-hidden="true" />
+                <span>2-Tap WhatsApp Qualifier</span>
+              </p>
+              <h2 className={styles.qualifierTitle}>
+                Pick your business type and what you need
+              </h2>
+            </div>
+            <WhatsAppQualifier />
+          </div>
+
           <div className={styles.grid}>
             <QuickEnquiryForm />
 

@@ -89,7 +89,10 @@ export default function AboutPage() {
 
       {/* 2. Founder Story */}
       <section className={styles.founderSection} aria-label="Founder story">
-        <div className="container">
+        <span className={styles.bgWord} aria-hidden="true">
+          RAVI
+        </span>
+        <div className={`container ${styles.innerContainer}`}>
           <div className={styles.founderGrid}>
             <div className={styles.founderPhotoFrame}>
               <Image

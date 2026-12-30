@@ -3,6 +3,7 @@
 import React, { useEffect, useRef } from "react";
 import Image from "next/image";
 import { Button } from "@/components/ui/Button";
+import { WhatsAppQualifier } from "@/components/sections/WhatsAppQualifier";
 import { WHATSAPP_CONCEPT_URL } from "@/lib/portfolio-data";
 import { gsap, registerGsap, prefersReducedMotion, MOTION } from "@/lib/motion";
 import styles from "./HomeConceptBanner.module.css";
@@ -145,6 +146,11 @@ export function HomeConceptBanner() {
                 className={styles.mascotImg}
               />
             </div>
+          </div>
+
+          {/* Bottom band inside panel: Zero-backend qualifying WhatsApp chip micro-form */}
+          <div className={styles.qualifierBand}>
+            <WhatsAppQualifier compact />
           </div>
         </div>
       </div>

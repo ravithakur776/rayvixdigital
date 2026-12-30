@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { SERVICES_DATA, getServiceBySlug } from "@/lib/services-data";
 import { STUDIO_TOUCHPOINTS } from "@/lib/contact-data";
 import { Button } from "@/components/ui/Button";
+import { ServiceHeroVisual } from "@/components/services/ServiceHeroVisual";
 import { SITE_CONFIG } from "@/lib/constants";
 import styles from "./service-detail.module.css";
 
@@ -77,6 +78,18 @@ export default async function ServiceDetailPage({ params }: PageProps) {
               <h1 className={styles.title}>{service.title}</h1>
               <p className={styles.intro}>{service.intro}</p>
 
+              <p
+                style={{
+                  fontFamily: "var(--font-mono)",
+                  fontSize: "0.78rem",
+                  color: "var(--dm-gold)",
+                  marginBottom: "var(--space-6)",
+                  letterSpacing: "0.06em",
+                }}
+              >
+                {service.startingPrice} · Timeline: {service.timeline} · Replies 9am–9pm
+              </p>
+
               <div className={styles.heroActions}>
                 <Button href={whatsappHref} variant="primary" size="lg">
                   Get My Free Check on WhatsApp
@@ -87,24 +100,10 @@ export default async function ServiceDetailPage({ params }: PageProps) {
               </div>
             </div>
 
-            {/* Right Key Facts Card */}
-            <aside className={styles.factsCard} aria-label="Service key facts">
-              <div className={styles.factItem}>
-                <span className={styles.factLabel}>Timeline</span>
-                <span className={styles.factValue}>{service.timeline}</span>
-              </div>
-              <div className={styles.factItem}>
-                <span className={styles.factLabel}>Starting Price</span>
-                <span className={styles.factValue}>{service.startingPrice}</span>
-                <span className={styles.factNote}>{service.priceNote}</span>
-              </div>
-              <div className={styles.factItem}>
-                <span className={styles.factLabel}>Deliverables</span>
-                <span className={styles.factNote}>
-                  {service.included.length} items clearly listed below
-                </span>
-              </div>
-            </aside>
+            {/* Distinct visual identity unique to this service */}
+            <div>
+              <ServiceHeroVisual slug={service.slug} />
+            </div>
           </div>
         </div>
       </section>

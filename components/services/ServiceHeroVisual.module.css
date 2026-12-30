@@ -1,0 +1,425 @@
+/* Distinct Visual Identities for All 6 Service Pages */
+
+.sampleTag {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--dm-bg);
+  background-color: var(--dm-gold);
+  padding: 3px 8px;
+  border-radius: var(--radius-sm);
+  width: fit-content;
+}
+
+/* 1. Websites: Layered Mockups */
+.webStack {
+  position: relative;
+  min-height: 280px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.webCard {
+  position: relative;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 1px solid var(--dm-border-gold);
+  background-color: #141012;
+  box-shadow: 0 24px 54px -20px rgba(0, 0, 0, 0.8);
+}
+
+.webBack {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 72%;
+  aspect-ratio: 16 / 10;
+  opacity: 0.52;
+  transform: translate(6px, -10px) rotate(2deg);
+}
+
+.webFront {
+  width: 90%;
+  margin-top: 38px;
+  margin-right: auto;
+  z-index: 2;
+}
+
+.miniBar {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 10px;
+  background-color: #0e0b0c;
+  border-bottom: 1px solid var(--dm-border);
+}
+
+.miniBar span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: rgba(244, 239, 230, 0.25);
+}
+
+.miniBar small {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--dm-text-muted);
+  margin-left: 6px;
+}
+
+.miniScreen {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background-color: #ffffff;
+}
+
+.coverImg {
+  object-fit: cover;
+  object-position: center top;
+}
+
+.containTop {
+  object-fit: contain;
+  object-position: center top;
+}
+
+/* 2. Google Profile & Local SEO: Stylised Map */
+.mapPanel {
+  padding: 20px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--dm-border-gold);
+  background: radial-gradient(circle at 50% 40%, rgba(74, 14, 23, 0.45) 0%, #100d0e 76%);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.mapGrid {
+  position: relative;
+  height: 155px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(223, 201, 171, 0.16);
+  background-image:
+    linear-gradient(rgba(244, 239, 230, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(244, 239, 230, 0.05) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.pinMain {
+  position: absolute;
+  top: 44%;
+  left: 44%;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background-color: var(--dm-gold);
+  color: var(--dm-bg);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  box-shadow: 0 0 24px rgba(223, 201, 171, 0.5);
+}
+
+.pinMain i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: #4a0e17;
+}
+
+.pinOther {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: rgba(244, 239, 230, 0.25);
+  border: 1px solid rgba(244, 239, 230, 0.4);
+}
+
+.rankCard {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-top: 10px;
+  border-top: 1px solid var(--dm-border);
+}
+
+.rankCard strong {
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  color: var(--dm-text-primary);
+}
+
+.rankCard span {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--dm-text-muted);
+}
+
+/* 3. Reels & Content: Vertical Frames Arc */
+.reelArc {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding-block: 18px;
+}
+
+.reelFrame {
+  width: 105px;
+  aspect-ratio: 9 / 16;
+  border-radius: 14px;
+  border: 1px solid var(--dm-border-gold);
+  background: linear-gradient(160deg, #3c121b 0%, #110d0f 75%);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 4px;
+  box-shadow: 0 20px 38px -16px rgba(0, 0, 0, 0.85);
+}
+
+.reelFrame span {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--dm-gold);
+  letter-spacing: 0.1em;
+}
+
+.reelFrame small {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  color: var(--dm-text-muted);
+}
+
+.reelFrame strong {
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  color: var(--dm-text-primary);
+}
+
+.reelLeft {
+  transform: rotate(-7deg) translateY(10px);
+  opacity: 0.78;
+}
+
+.reelCenter {
+  width: 122px;
+  z-index: 2;
+  border-color: var(--dm-gold);
+}
+
+.reelRight {
+  transform: rotate(7deg) translateY(10px);
+  opacity: 0.78;
+}
+
+.playDot {
+  align-self: center;
+  margin-bottom: auto;
+  margin-top: 28px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--dm-gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--dm-gold);
+}
+
+/* 4. Branding: Specimen Board */
+.brandBoard {
+  padding: 22px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--dm-border-gold);
+  background-color: #120e10;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.brandTop {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.brandMono {
+  font-family: var(--dm-font-display);
+  font-size: 2.6rem;
+  font-weight: 700;
+  color: var(--dm-gold);
+  width: 68px;
+  height: 68px;
+  border: 1px solid var(--dm-gold);
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.brandTop strong {
+  display: block;
+  font-family: var(--dm-font-display);
+  font-size: 1.25rem;
+  color: var(--dm-text-primary);
+}
+
+.brandTop small {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--dm-text-muted);
+}
+
+.swatches {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.swatches span {
+  height: 66px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(244, 239, 230, 0.14);
+  padding: 6px;
+  display: flex;
+  align-items: flex-end;
+  color: var(--dm-text-primary);
+}
+
+.swatches small {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+}
+
+/* 5. Ads: Dashboard Chart */
+.adsCard {
+  padding: 22px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--dm-border-gold);
+  background-color: #120e10;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.adsHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.adsHead small {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--dm-text-muted);
+}
+
+.adsChart {
+  width: 100%;
+  height: auto;
+}
+
+.chartPath {
+  stroke-dasharray: 420;
+  stroke-dashoffset: 420;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes draw-chart {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  .chartPath {
+    animation: draw-chart 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0.25s forwards;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chartPath {
+    stroke-dashoffset: 0;
+  }
+}
+
+.adsFoot {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--dm-text-muted);
+  margin: 0;
+}
+
+/* 6. WhatsApp Automation: Chat Thread */
+.waThread {
+  padding: 20px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--dm-border-gold);
+  background-color: #120e10;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.waHead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--dm-border);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  color: var(--dm-text-primary);
+}
+
+.waDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #34d399;
+}
+
+.waIn,
+.waOut {
+  font-size: 0.85rem;
+  line-height: 1.45;
+  padding: 9px 12px;
+  border-radius: 10px;
+  max-width: 88%;
+}
+
+.waIn {
+  background-color: rgba(244, 239, 230, 0.08);
+  color: var(--dm-text-primary);
+  align-self: flex-start;
+}
+
+.waOut {
+  background-color: rgba(223, 201, 171, 0.14);
+  border: 1px solid rgba(223, 201, 171, 0.35);
+  color: #f8f1e6;
+  align-self: flex-end;
+}
+
+.waChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.waChips span {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--dm-gold);
+  border: 1px solid var(--dm-border-gold);
+  padding: 4px 10px;
+  border-radius: 999px;
+}

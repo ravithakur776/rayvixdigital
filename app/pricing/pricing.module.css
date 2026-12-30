@@ -5,6 +5,8 @@
 }
 
 .container {
+  position: relative;
+  z-index: 1;
   max-width: var(--container-2xl);
   margin: 0 auto;
   padding: 0 var(--content-padding);
@@ -32,10 +34,30 @@
 
 /* Hero */
 .heroSection {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
   background-color: var(--dm-bg);
   background-image: var(--dm-maroon-glow-top);
   padding: clamp(4.5rem, 8vw, 7rem) 0 clamp(3.5rem, 6vw, 5rem);
   border-bottom: 1px solid var(--dm-border);
+}
+
+.heroBgWord {
+  position: absolute;
+  bottom: -0.14em;
+  right: -2vw;
+  font-family: var(--dm-font-display);
+  font-size: clamp(6.5rem, 22vw, 19rem);
+  font-weight: var(--font-bold);
+  letter-spacing: -0.02em;
+  line-height: 0.85;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(223, 201, 171, 0.1);
+  pointer-events: none;
+  user-select: none;
+  white-space: nowrap;
+  z-index: 0;
 }
 
 .breadcrumbs {

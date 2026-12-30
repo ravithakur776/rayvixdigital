@@ -65,9 +65,13 @@ export default async function CaseStudyPage({ params }: PageProps) {
   }
 
   const cs = project.caseStudy;
+  const nextProject =
+    CASE_STUDY_PROJECTS.find((p) => p.caseStudy.slug !== cs.slug) ||
+    CASE_STUDY_PROJECTS[0];
 
   return (
     <div className={styles.page}>
+      {/* Oversized Story Hero */}
       <section className={styles.heroSection} aria-label={`${project.name} Case Study`}>
         <div className="container">
           <Link href="/portfolio" className={styles.backLink}>
@@ -102,10 +106,13 @@ export default async function CaseStudyPage({ params }: PageProps) {
         </div>
       </section>
 
-      {/* Browser Frame Screenshot */}
+      {/* Full-Width Browser Chrome Screenshot with Scroll Mask Parallax */}
       <section className={styles.previewSection} aria-label="Website preview">
         <div className="container">
-          <div className={styles.browserFrame}>
+          <div
+            className={styles.browserFrame}
+            {...(project.screenshotFit !== "contain" ? { "data-mask-img": "" } : {})}
+          >
             <div className={styles.browserTop} aria-hidden="true">
               <span className={styles.browserDots}>
                 <span />
@@ -128,7 +135,8 @@ export default async function CaseStudyPage({ params }: PageProps) {
                   src={project.screenshot}
                   alt={project.screenshotAlt}
                   fill
-                  sizes="(max-width: 1200px) 100vw, 1200px"
+                  priority
+                  sizes="(max-width: 1400px) 100vw, 1400px"
                   className={
                     project.screenshotFit === "contain"
                       ? styles.screenshotImgContain
@@ -139,14 +147,6 @@ export default async function CaseStudyPage({ params }: PageProps) {
                 <div className={styles.fallbackPanel}>
                   <p className={styles.fallbackEyebrow}>{project.metaLine}</p>
                   <p className={styles.fallbackTitle}>{project.name}</p>
-                  <a
-                    href={project.liveUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={styles.fallbackLink}
-                  >
-                    Open {project.displayHost} ↗
-                  </a>
                 </div>
               )}
             </div>
@@ -154,26 +154,26 @@ export default async function CaseStudyPage({ params }: PageProps) {
         </div>
       </section>
 
-      {/* Problem -> What We Built -> Key Features */}
-      <section className={styles.bodySection} aria-label="Case study details">
+      {/* Story Flow: The Problem -> What Was Built -> The Result */}
+      <section className={styles.bodySection} aria-label="Case study story">
         <div className="container">
           <div className={styles.storyGrid}>
-            <article className={styles.storyCard}>
+            <article className={styles.storyCard} data-reveal="">
               <span className={styles.blockLabel}>01 — The Problem</span>
               <h2 className={styles.blockHeading}>What needed solving</h2>
               <p className={styles.blockText}>{cs.problem}</p>
             </article>
 
-            <article className={styles.storyCard}>
-              <span className={styles.blockLabel}>02 — What We Built</span>
+            <article className={styles.storyCard} data-reveal="">
+              <span className={styles.blockLabel}>02 — What Was Built</span>
               <h2 className={styles.blockHeading}>How the website works</h2>
               <p className={styles.blockText}>{cs.whatWeBuilt}</p>
             </article>
           </div>
 
-          <div className={styles.featuresBlock}>
-            <span className={styles.blockLabel}>03 — Key Features</span>
-            <h2 className={styles.blockHeading}>Included in this build</h2>
+          <div className={styles.featuresBlock} data-reveal="">
+            <span className={styles.blockLabel}>03 — The Result &amp; Verified Build</span>
+            <h2 className={styles.blockHeading}>What is live right now</h2>
             <ul className={styles.featuresList}>
               {cs.keyFeatures.map((feat) => (
                 <li key={feat} className={styles.featureItem}>
@@ -183,16 +183,53 @@ export default async function CaseStudyPage({ params }: PageProps) {
               ))}
             </ul>
             <p className={styles.designNote}>{cs.designNotes}</p>
+
+            {/* Honest Result Placeholder — never invent metrics */}
+            <div className={styles.metricPlaceholder}>
+              <span className={styles.blockLabel}>Verified Outcome Metric</span>
+              <p className={styles.metricText}>
+                {project.isLiveClient
+                  ? `Live publicly at ${project.displayHost}. [RESULT — add real number]`
+                  : `Interactive studio concept live at ${project.displayHost} — not a client engagement.`}
+              </p>
+            </div>
           </div>
+
+          {/* Next Project Footer with Big Imagery & Hover Reveal */}
+          <Link
+            href={`/portfolio/${nextProject.caseStudy.slug}`}
+            className={styles.nextProject}
+            data-cursor="VIEW"
+          >
+            <div className={styles.nextCopy}>
+              <span className={styles.blockLabel}>Next Case Study →</span>
+              <h2 className={styles.nextTitle}>{nextProject.name}</h2>
+              <p className={styles.nextMeta}>{nextProject.metaLine}</p>
+            </div>
+            {nextProject.screenshot && (
+              <div className={styles.nextThumb}>
+                <Image
+                  src={nextProject.screenshot}
+                  alt={nextProject.screenshotAlt}
+                  fill
+                  sizes="(max-width: 768px) 100vw, 480px"
+                  className={
+                    nextProject.screenshotFit === "contain"
+                      ? styles.screenshotImgContain
+                      : styles.screenshotImg
+                  }
+                />
+              </div>
+            )}
+          </Link>
 
           <div className={styles.bottomCta}>
             <div>
               <h2 className={styles.ctaHeading}>
-                Want to inspect the live build yourself?
+                Want something similar for your business?
               </h2>
               <p className={styles.ctaSub}>
-                Open {project.displayHost} or message us on WhatsApp for a free
-                homepage concept for your business.
+                Replies on WhatsApp · 9am–9pm · Hindi &amp; English.
               </p>
             </div>
 

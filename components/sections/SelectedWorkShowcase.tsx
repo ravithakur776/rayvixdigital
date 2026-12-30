@@ -60,7 +60,12 @@ export function SelectedWorkShowcase({ mode }: SelectedWorkShowcaseProps) {
       className={isHomepage ? styles.sectionHome : styles.sectionPortfolio}
       aria-label="Selected Work"
     >
-      <div className="container">
+      {!isHomepage && (
+        <span className={styles.bgWord} aria-hidden="true">
+          WORK
+        </span>
+      )}
+      <div className={`container ${styles.innerContainer}`}>
         {/* Header */}
         <div className={styles.header}>
           <p className={styles.eyebrow}>

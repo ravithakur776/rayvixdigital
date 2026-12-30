@@ -81,10 +81,35 @@
 
 /* 2. Founder Story */
 .founderSection {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
   padding-block: clamp(3.5rem, 7vw, 6rem);
   background-color: var(--dm-bg);
   background-image: var(--dm-maroon-glow-section);
   border-bottom: 1px solid var(--dm-border);
+}
+
+.bgWord {
+  position: absolute;
+  top: clamp(0.5rem, 3vw, 2rem);
+  right: -2vw;
+  font-family: var(--dm-font-display);
+  font-size: clamp(7rem, 26vw, 22rem);
+  font-weight: var(--font-bold);
+  letter-spacing: 0.05em;
+  line-height: 0.85;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(223, 201, 171, 0.1);
+  pointer-events: none;
+  user-select: none;
+  white-space: nowrap;
+  z-index: 0;
+}
+
+.innerContainer {
+  position: relative;
+  z-index: 1;
 }
 
 .founderGrid {
