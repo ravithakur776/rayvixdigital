@@ -67,34 +67,44 @@ export default async function ServiceDetailPage({ params }: PageProps) {
             ← Back to all six services
           </Link>
 
-          <p className={styles.eyebrow}>
-            <span className={styles.eyebrowLine} aria-hidden="true" />
-            <span>SERVICES — {service.number}</span>
-          </p>
+          <div className={styles.heroGrid}>
+            <div>
+              <p className={styles.eyebrow}>
+                <span className={styles.eyebrowLine} aria-hidden="true" />
+                <span>SERVICES — {service.number}</span>
+              </p>
 
-          <h1 className={styles.title}>{service.title}</h1>
-          <p className={styles.intro}>{service.intro}</p>
+              <h1 className={styles.title}>{service.title}</h1>
+              <p className={styles.intro}>{service.intro}</p>
 
-          {/* Key Facts Strip: Timeline + Starting Price */}
-          <div className={styles.factsStrip}>
-            <div className={styles.factItem}>
-              <span className={styles.factLabel}>Timeline</span>
-              <span className={styles.factValue}>{service.timeline}</span>
+              <div className={styles.heroActions}>
+                <Button href={whatsappHref} variant="primary" size="lg">
+                  Get My Free Check on WhatsApp
+                </Button>
+                <Button href={`/contact?service=${service.slug}`} variant="outline" size="lg">
+                  Use Contact Form
+                </Button>
+              </div>
             </div>
-            <div className={styles.factItem}>
-              <span className={styles.factLabel}>Starting Price</span>
-              <span className={styles.factValue}>{service.startingPrice}</span>
-              <span className={styles.factNote}>{service.priceNote}</span>
-            </div>
-          </div>
 
-          <div className={styles.heroActions}>
-            <Button href={whatsappHref} variant="primary" size="lg">
-              Get My Free Check on WhatsApp
-            </Button>
-            <Button href={`/contact?service=${service.slug}`} variant="outline" size="lg">
-              Use Contact Form
-            </Button>
+            {/* Right Key Facts Card */}
+            <aside className={styles.factsCard} aria-label="Service key facts">
+              <div className={styles.factItem}>
+                <span className={styles.factLabel}>Timeline</span>
+                <span className={styles.factValue}>{service.timeline}</span>
+              </div>
+              <div className={styles.factItem}>
+                <span className={styles.factLabel}>Starting Price</span>
+                <span className={styles.factValue}>{service.startingPrice}</span>
+                <span className={styles.factNote}>{service.priceNote}</span>
+              </div>
+              <div className={styles.factItem}>
+                <span className={styles.factLabel}>Deliverables</span>
+                <span className={styles.factNote}>
+                  {service.included.length} items clearly listed below
+                </span>
+              </div>
+            </aside>
           </div>
         </div>
       </section>

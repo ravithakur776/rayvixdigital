@@ -62,21 +62,41 @@
   margin: 0 0 var(--space-8) 0;
 }
 
-.factsStrip {
+.heroGrid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: var(--space-6);
-  padding-block: var(--space-6);
-  border-top: 1px solid var(--dm-border);
-  border-bottom: 1px solid var(--dm-border);
-  margin-bottom: var(--space-8);
-  max-width: 680px;
+  gap: var(--space-10);
+  align-items: center;
+}
+
+.factsCard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  background-color: rgba(20, 14, 17, 0.92);
+  border: 1px solid var(--dm-border-gold);
+  border-radius: var(--radius-sm);
 }
 
 .factItem {
   display: flex;
   flex-direction: column;
   gap: 4px;
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--dm-border);
+}
+
+.factItem:first-child {
+  padding-top: 0;
+  border-top: none;
+}
+
+@media (min-width: 1024px) {
+  .heroGrid {
+    grid-template-columns: 1.25fr 0.75fr;
+    gap: var(--space-12);
+  }
 }
 
 .factLabel {

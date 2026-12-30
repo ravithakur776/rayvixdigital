@@ -25,41 +25,49 @@ export function Hero() {
               <span>WEBSITES • BRANDING • GOOGLE • ADS</span>
             </p>
 
-            {/* Word-by-word fade + rise reveal with self-drawing gold underline */}
-            <h1 className={styles.title}>
-              {WORDS_BEFORE.map((word, idx) => (
-                <React.Fragment key={word}>
-                  <span
-                    className={styles.revealWord}
-                    style={{ animationDelay: `${idx * 20}ms` }}
-                  >
-                    {word}
-                  </span>{" "}
-                </React.Fragment>
-              ))}
-              <span
-                className={styles.revealWord}
-                style={{ animationDelay: `${WORDS_BEFORE.length * 20}ms` }}
-              >
-                <span className={styles.goldUnderlineWord}>
-                  <span className={styles.accent}>calls</span>
-                  <span className={styles.underlineDraw} aria-hidden="true" />
-                </span>
-                ,
-              </span>{" "}
-              {WORDS_AFTER.map((word, idx) => (
-                <React.Fragment key={word}>
-                  <span
-                    className={styles.revealWord}
-                    style={{
-                      animationDelay: `${(WORDS_BEFORE.length + 1 + idx) * 20}ms`,
-                    }}
-                  >
-                    {word}
+            {/* Accessible full text + staggered animated word reveal */}
+            <h1
+              className={styles.title}
+              aria-label="Websites that bring you calls, not just compliments."
+            >
+              <span className="visually-hidden">
+                Websites that bring you calls, not just compliments.
+              </span>
+              <span aria-hidden="true">
+                {WORDS_BEFORE.map((word, idx) => (
+                  <React.Fragment key={word}>
+                    <span
+                      className={styles.revealWord}
+                      style={{ animationDelay: `${idx * 20}ms` }}
+                    >
+                      {word}
+                    </span>{" "}
+                  </React.Fragment>
+                ))}
+                <span
+                  className={styles.revealWord}
+                  style={{ animationDelay: `${WORDS_BEFORE.length * 20}ms` }}
+                >
+                  <span className={styles.goldUnderlineWord}>
+                    <span className={styles.accent}>calls</span>
+                    <span className={styles.underlineDraw} aria-hidden="true" />
                   </span>
-                  {idx < WORDS_AFTER.length - 1 ? " " : ""}
-                </React.Fragment>
-              ))}
+                  ,
+                </span>{" "}
+                {WORDS_AFTER.map((word, idx) => (
+                  <React.Fragment key={word}>
+                    <span
+                      className={styles.revealWord}
+                      style={{
+                        animationDelay: `${(WORDS_BEFORE.length + 1 + idx) * 20}ms`,
+                      }}
+                    >
+                      {word}
+                    </span>
+                    {idx < WORDS_AFTER.length - 1 ? " " : ""}
+                  </React.Fragment>
+                ))}
+              </span>
             </h1>
 
             <p className={styles.description}>

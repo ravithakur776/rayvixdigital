@@ -63,37 +63,58 @@ export default function PricingPage() {
             <span className={styles.breadcrumbCurrent} aria-current="page">Pricing</span>
           </nav>
 
-          <div className={styles.heroContent}>
-            <p className={styles.eyebrow}>
-              <span className={styles.eyebrowLine} aria-hidden="true" />
-              <span>Pricing</span>
-            </p>
+          <div className={styles.heroGrid}>
+            <div className={styles.heroContent}>
+              <p className={styles.eyebrow}>
+                <span className={styles.eyebrowLine} aria-hidden="true" />
+                <span>Pricing</span>
+              </p>
 
-            <h1 className={styles.heroTitle}>
-              Simple pricing.{" "}
-              <span className={styles.heroHighlight}>No hidden charges.</span>
-            </h1>
+              <h1 className={styles.heroTitle}>
+                Simple pricing.{" "}
+                <span className={styles.heroHighlight}>No hidden charges.</span>
+              </h1>
 
-            <p className={styles.heroLead}>
-              One website package to get your business online properly, and two
-              monthly plans if you want us to keep it updated. You always get a
-              written quote before work starts.
-            </p>
+              <p className={styles.heroLead}>
+                One website package to get your business online properly, and two
+                monthly plans if you want us to keep it updated. You always get a
+                written quote before work starts.
+              </p>
 
-            <div className={styles.factsRow}>
-              <span className={styles.factItem}>
-                <span className={styles.factDot} aria-hidden="true" />
-                First month of Care free with a website
-              </span>
-              <span className={styles.factItem}>
-                <span className={styles.factDot} aria-hidden="true" />
-                50% advance, balance on launch
-              </span>
-              <span className={styles.factItem}>
-                <span className={styles.factDot} aria-hidden="true" />
-                Cancel monthly plans anytime
-              </span>
+              <div className={styles.factsRow}>
+                <span className={styles.factItem}>
+                  <span className={styles.factDot} aria-hidden="true" />
+                  First month of Care free with a website
+                </span>
+                <span className={styles.factItem}>
+                  <span className={styles.factDot} aria-hidden="true" />
+                  50% advance, balance on launch
+                </span>
+                <span className={styles.factItem}>
+                  <span className={styles.factDot} aria-hidden="true" />
+                  Cancel monthly plans anytime
+                </span>
+              </div>
             </div>
+
+            <aside className={styles.snapshotCard} aria-label="Starting prices snapshot">
+              <p className={styles.snapshotLabel}>Starting Prices</p>
+              <div className={styles.snapshotRow}>
+                <span>Website Build</span>
+                <strong>From ₹15,000</strong>
+              </div>
+              <div className={styles.snapshotRow}>
+                <span>Care Plan</span>
+                <strong>₹2,999/month</strong>
+              </div>
+              <div className={styles.snapshotRow}>
+                <span>Growth Plan</span>
+                <strong>₹7,999/month</strong>
+              </div>
+              <p className={styles.snapshotNote}>
+                UPI or bank transfer · Fixed written quote before starting.
+              </p>
+            </aside>
           </div>
         </div>
       </section>

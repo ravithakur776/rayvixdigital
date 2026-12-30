@@ -41,21 +41,35 @@ export default function InsightsPage() {
             <span className={styles.breadcrumbCurrent} aria-current="page">Guides</span>
           </nav>
 
-          <div className={styles.heroContent}>
-            <div className={styles.badge}>
-              <span className={styles.badgeDot} aria-hidden="true" />
-              <span>Plain-English Guides</span>
+          <div className={styles.heroGrid}>
+            <div className={styles.heroContent}>
+              <div className={styles.badge}>
+                <span className={styles.badgeDot} aria-hidden="true" />
+                <span>Plain-English Guides</span>
+              </div>
+
+              <h1 className={styles.heroTitle}>
+                Helpful guides for{" "}
+                <span className={styles.heroHighlight}>local business owners.</span>
+              </h1>
+
+              <p className={styles.heroLead}>
+                Short, practical notes on Google Maps, reviews, website pricing in
+                Mathura and WhatsApp orders — written without confusing tech words.
+              </p>
             </div>
 
-            <h1 className={styles.heroTitle}>
-              Helpful guides for{" "}
-              <span className={styles.heroHighlight}>local business owners.</span>
-            </h1>
-
-            <p className={styles.heroLead}>
-              Short, practical notes on Google Maps, reviews, website pricing in
-              Mathura and WhatsApp orders — written without confusing tech words.
-            </p>
+            <aside className={styles.topicsCard} aria-label="Guide topics">
+              <p className={styles.topicsLabel}>Inside This Library</p>
+              <ul className={styles.topicsList}>
+                <li>Google Maps 5-step setup</li>
+                <li>Getting genuine Google reviews</li>
+                <li>Website pricing in Mathura</li>
+                <li>WhatsApp catalogue orders</li>
+                <li>Why competitors rank higher</li>
+              </ul>
+              <p className={styles.topicsNote}>Written by Ravi Thakur · 4–5 min reads</p>
+            </aside>
           </div>
         </div>
       </section>
@@ -103,10 +117,10 @@ export default function InsightsPage() {
         <div className={styles.container}>
           <div className={styles.sectionHeader}>
             <span className={styles.sectionEyebrow}>Browse By Topic</span>
-            <h2 className={styles.sectionTitle}>All five guides</h2>
+            <h2 className={styles.sectionTitle}>More guides</h2>
           </div>
 
-          <InsightsFeed />
+          <InsightsFeed excludeSlug={featuredArticle.slug} />
         </div>
       </section>
 

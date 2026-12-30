@@ -106,55 +106,66 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
       <header className={styles.articleHeader} aria-label="Guide Overview">
         <div className={styles.headerGlow} aria-hidden="true" />
         <div className={styles.container}>
-          <div className={styles.readingContainer}>
-            {/* Breadcrumb Navigation */}
-            <nav className={styles.breadcrumbs} aria-label="Breadcrumb navigation">
-              <Link href="/" className={styles.breadcrumbLink}>
-                Home
-              </Link>
-              <span className={styles.breadcrumbSeparator} aria-hidden="true">
-                /
-              </span>
-              <Link href="/insights" className={styles.breadcrumbLink}>
-                Guides
-              </Link>
-              <span className={styles.breadcrumbSeparator} aria-hidden="true">
-                /
-              </span>
-              <span className={styles.breadcrumbCurrent} aria-current="page">
-                {article.title}
-              </span>
-            </nav>
-
-            <div className={styles.headerMeta}>
-              <span className={styles.categoryBadge}>{article.category}</span>
-              <span className={styles.readTime}>{article.readTime}</span>
-              <span style={{ color: "var(--dm-border-gold)" }}>•</span>
-              <span className={styles.readTime}>{article.publishedDate}</span>
-            </div>
-
-            <h1 className={styles.title}>{article.title}</h1>
-            <p className={styles.subtitle}>{article.subtitle}</p>
-
-            <div className={styles.authorStrip}>
-              <div className={styles.authorAvatar}>
-                <Image
-                  src="/images/ravi-thakur-avatar-v2.jpg"
-                  alt="Ravi Thakur, Founder of Rayvix Digital, Mathura"
-                  width={44}
-                  height={44}
-                  priority
-                  sizes="44px"
-                  className={styles.avatarImg}
-                />
-              </div>
-              <div className={styles.authorDetails}>
-                <span className={styles.authorName}>By {article.author.name}</span>
-                <span className={styles.authorRole}>
-                  {article.author.role} · {article.publishedDate}
+          <div className={styles.articleHeroGrid}>
+            <div>
+              {/* Breadcrumb Navigation */}
+              <nav className={styles.breadcrumbs} aria-label="Breadcrumb navigation">
+                <Link href="/" className={styles.breadcrumbLink}>
+                  Home
+                </Link>
+                <span className={styles.breadcrumbSeparator} aria-hidden="true">
+                  /
                 </span>
+                <Link href="/insights" className={styles.breadcrumbLink}>
+                  Guides
+                </Link>
+                <span className={styles.breadcrumbSeparator} aria-hidden="true">
+                  /
+                </span>
+                <span className={styles.breadcrumbCurrent} aria-current="page">
+                  {article.title}
+                </span>
+              </nav>
+
+              <div className={styles.headerMeta}>
+                <span className={styles.categoryBadge}>{article.category}</span>
+                <span className={styles.readTime}>{article.readTime}</span>
+                <span style={{ color: "var(--dm-border-gold)" }}>•</span>
+                <span className={styles.readTime}>{article.publishedDate}</span>
+              </div>
+
+              <h1 className={styles.title}>{article.title}</h1>
+              <p className={styles.subtitle}>{article.subtitle}</p>
+
+              <div className={styles.authorStrip}>
+                <div className={styles.authorAvatar}>
+                  <Image
+                    src="/images/ravi-thakur-avatar-v2.jpg"
+                    alt="Ravi Thakur, Founder of Rayvix Digital, Mathura"
+                    width={44}
+                    height={44}
+                    priority
+                    sizes="44px"
+                    className={styles.avatarImg}
+                  />
+                </div>
+                <div className={styles.authorDetails}>
+                  <span className={styles.authorName}>By {article.author.name}</span>
+                  <span className={styles.authorRole}>
+                    {article.author.role} · {article.publishedDate}
+                  </span>
+                </div>
               </div>
             </div>
+
+            <aside className={styles.heroSummaryCard} aria-label="Sections in this guide">
+              <p className={styles.summaryLabel}>In This Guide</p>
+              <ul className={styles.summaryList}>
+                {article.sections.map((sec) => (
+                  <li key={sec.heading}>{sec.heading}</li>
+                ))}
+              </ul>
+            </aside>
           </div>
         </div>
       </header>

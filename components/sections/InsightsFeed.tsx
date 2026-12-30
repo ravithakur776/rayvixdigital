@@ -10,12 +10,16 @@ import {
 } from "@/lib/insights-data";
 import styles from "./InsightsFeed.module.css";
 
-export function InsightsFeed() {
+interface InsightsFeedProps {
+  excludeSlug?: string;
+}
+
+export function InsightsFeed({ excludeSlug }: InsightsFeedProps = {}) {
   const [selectedCategory, setSelectedCategory] = useState<string>("All Guides");
 
   const filteredArticles =
     selectedCategory === "All Guides"
-      ? INSIGHT_ARTICLES
+      ? INSIGHT_ARTICLES.filter((art) => art.slug !== excludeSlug)
       : INSIGHT_ARTICLES.filter((art) => art.category === selectedCategory);
 
   return (

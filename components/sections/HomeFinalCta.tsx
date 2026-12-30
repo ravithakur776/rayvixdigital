@@ -33,18 +33,26 @@ export function HomeFinalCta() {
             <span>Free Presence Check</span>
           </p>
 
-          <h2 className={styles.heading}>
-            {CTA_WORDS.map((word, idx) => (
-              <React.Fragment key={word}>
-                <span
-                  className={styles.word}
-                  style={{ animationDelay: `${idx * 45}ms` }}
-                >
-                  {word}
-                </span>
-                {idx < CTA_WORDS.length - 1 ? " " : ""}
-              </React.Fragment>
-            ))}
+          <h2
+            className={styles.heading}
+            aria-label="Get your free check on WhatsApp."
+          >
+            <span className="visually-hidden">
+              Get your free check on WhatsApp.
+            </span>
+            <span aria-hidden="true">
+              {CTA_WORDS.map((word, idx) => (
+                <React.Fragment key={word}>
+                  <span
+                    className={styles.word}
+                    style={{ animationDelay: `${idx * 45}ms` }}
+                  >
+                    {word}
+                  </span>
+                  {idx < CTA_WORDS.length - 1 ? " " : ""}
+                </React.Fragment>
+              ))}
+            </span>
           </h2>
 
           <p className={styles.lead}>

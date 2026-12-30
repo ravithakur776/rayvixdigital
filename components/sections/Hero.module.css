@@ -9,8 +9,8 @@
   overflow: hidden;
   background-color: var(--dm-bg);
   background-image: var(--dm-maroon-glow-top);
-  padding-top: clamp(2.5rem, 4.5vw, 4.25rem);
-  padding-bottom: clamp(2.5rem, 4.5vw, 4.25rem);
+  padding-top: clamp(2rem, 3.2vw, 2.75rem);
+  padding-bottom: clamp(1.75rem, 2.8vw, 2.5rem);
 }
 
 .breathingGlow {
@@ -73,10 +73,10 @@
   display: inline-flex;
   align-items: center;
   gap: var(--space-3);
-  font-family: var(--font-body);
+  font-family: var(--font-mono);
   font-size: var(--text-xs);
-  font-weight: var(--font-semibold);
-  letter-spacing: 0.2em;
+  font-weight: 500;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--dm-gold);
   margin: 0 0 var(--space-6) 0;
@@ -100,14 +100,21 @@
 
 .title {
   font-family: var(--dm-font-display);
-  font-size: clamp(2.25rem, 4.9vw, 4.35rem);
+  font-size: clamp(3.5rem, 6.9vw, 6.75rem);
   font-weight: var(--font-bold);
-  line-height: 1.04;
-  letter-spacing: -0.036em;
+  line-height: 0.98;
+  letter-spacing: -0.032em;
   color: var(--dm-text-primary);
-  max-width: 15ch;
+  max-width: 14ch;
   margin: 0 0 var(--space-6) 0;
   overflow-wrap: break-word;
+}
+
+@media (max-width: 639px) {
+  .title {
+    font-size: clamp(2.55rem, 11vw, 3.5rem);
+    line-height: 1.03;
+  }
 }
 
 .maskLine {
@@ -128,6 +135,7 @@
 .accent {
   color: var(--dm-gold);
   font-weight: var(--font-bold);
+  font-style: italic;
 }
 
 @media (prefers-reduced-motion: no-preference) {

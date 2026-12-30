@@ -27,26 +27,68 @@ body {
   font-family: var(--font-body);
   font-size: var(--text-base);
   font-weight: var(--font-regular);
-  line-height: var(--leading-normal);
+  line-height: 1.6;
   color: var(--dm-text-body);
   background-color: var(--dm-bg);
   overflow-x: hidden;
   min-height: 100dvh;
 }
 
-/* Typography */
+@media (max-width: 639px) {
+  body {
+    padding-bottom: calc(64px + env(safe-area-inset-bottom));
+  }
+}
+
+/* Typography — Serif strictly for large display headlines & pull-quotes */
 h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
+h2 {
   font-family: var(--dm-font-display);
   font-weight: var(--font-bold);
   line-height: var(--leading-tight);
   color: var(--dm-text-primary);
   letter-spacing: -0.028em;
   text-wrap: balance;
+}
+
+/* Grotesque sans-serif for card titles, subheadings, UI */
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-body);
+  font-weight: var(--font-semibold);
+  line-height: 1.25;
+  color: var(--dm-text-primary);
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+/* Global mono utility & eyebrow label tone */
+.text-label,
+[class*="eyebrow"],
+[class*="Eyebrow"],
+[class*="stepTag"],
+[class*="badge"],
+[class*="Badge"],
+[class*="featuredTag"],
+[class*="number"],
+[class*="Number"],
+[class*="factLabel"],
+[class*="detailLabel"] {
+  font-family: var(--font-mono);
+}
+
+/* Keep card titles clean grotesque sans across sections */
+[class*="cardTitle"],
+[class*="rowTitle"],
+[class*="termTitle"],
+[class*="audienceTitle"],
+[class*="faqQuestion"],
+[class*="planName"],
+[class*="unsureTitle"],
+[class*="yourBusinessTitle"] {
+  font-family: var(--font-body);
 }
 
 h1 { font-size: var(--text-5xl); }
@@ -124,10 +166,11 @@ ol {
 
 /* Utilities */
 .text-label {
+  font-family: var(--font-mono);
   font-size: 0.72rem;
-  font-weight: var(--font-semibold);
+  font-weight: 500;
   text-transform: uppercase;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.16em;
   color: var(--dm-gold);
 }
 

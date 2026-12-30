@@ -5,7 +5,7 @@
 }
 
 .container {
-  max-width: var(--container-xl);
+  max-width: var(--container-2xl);
   margin: 0 auto;
   padding: 0 var(--content-padding);
 }
@@ -291,6 +291,62 @@
   background-color: var(--dm-gold-subtle);
   border-color: var(--dm-gold);
   color: var(--dm-gold);
+}
+
+.heroGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-10);
+  align-items: center;
+}
+
+.snapshotCard {
+  background-color: rgba(20, 14, 17, 0.92);
+  border: 1px solid var(--dm-border-gold);
+  border-radius: var(--radius-sm);
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.snapshotLabel {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--dm-gold);
+  margin: 0 0 var(--space-4) 0;
+}
+
+.snapshotRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-3);
+  padding-block: 14px;
+  border-top: 1px solid var(--dm-border);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  color: var(--dm-text-body);
+}
+
+.snapshotRow strong {
+  color: var(--dm-text-primary);
+  font-weight: var(--font-semibold);
+}
+
+.snapshotNote {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--dm-text-muted);
+  margin: var(--space-4) 0 0 0;
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--dm-border);
+}
+
+@media (min-width: 1024px) {
+  .heroGrid {
+    grid-template-columns: 1.25fr 0.75fr;
+    gap: var(--space-12);
+  }
 }
 
 @media (min-width: 768px) {

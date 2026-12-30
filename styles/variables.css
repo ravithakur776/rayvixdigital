@@ -28,8 +28,8 @@
   );
 
   --dm-text-primary: #F4EFE6;   /* Warm white headlines (~17.3:1 on --dm-bg) */
-  --dm-text-body: #CCC5BC;      /* Soft grey body text (~11.6:1 on --dm-bg, ~10.8:1 on glow) */
-  --dm-text-muted: #BDB5AC;     /* Muted labels/meta/footer (~9.5:1 on --dm-bg, ~8.8:1 on glow) */
+  --dm-text-body: #D2CBC2;      /* Soft grey body text (~12.4:1 on --dm-bg) */
+  --dm-text-muted: #C6BEB5;     /* Muted labels/meta/footer (~10.4:1 on --dm-bg, WCAG AA+) */
 
   --dm-gold: #DFC9AB;           /* High-legibility brand gold (~12.0:1 on --dm-bg, ~11.1:1 on glow) */
   --dm-gold-hover: #EAD8BE;
@@ -82,33 +82,33 @@
   --color-link-hover: var(--dm-gold);
 
   /* ──────────────────────────────────────────────────
-     TYPOGRAPHY (Modern Sans-Serif Only)
+     TYPOGRAPHY (Serif Display / Grotesque Body / Mono Labels)
      ────────────────────────────────────────────────── */
-  --dm-font-display: var(--font-display), "Plus Jakarta Sans", var(--font-body), sans-serif;
+  --dm-font-display: var(--font-serif), "Playfair Display", Georgia, serif;
   --font-heading: var(--dm-font-display);
-  --font-body: var(--font-body), "Inter", "Helvetica Neue", Arial, sans-serif;
-  --font-mono: "JetBrains Mono", "Fira Code", ui-monospace, monospace;
+  --font-body: var(--font-sans), "Inter", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: var(--font-mono-loaded), "JetBrains Mono", ui-monospace, monospace;
 
   /* Type scale */
   --text-xs: 0.75rem;
-  --text-sm: 0.875rem;
-  --text-base: 1rem;
+  --text-sm: 0.9375rem;
+  --text-base: 1.0625rem;
   --text-md: 1.125rem;
   --text-lg: 1.25rem;
   --text-xl: 1.5rem;
   --text-2xl: 1.875rem;
-  --text-3xl: 2.25rem;
-  --text-4xl: 3rem;
-  --text-5xl: 3.75rem;
-  --text-6xl: 4.5rem;
-  --text-7xl: 6rem;
+  --text-3xl: 2.35rem;
+  --text-4xl: 3.15rem;
+  --text-5xl: 4rem;
+  --text-6xl: 4.75rem;
+  --text-7xl: 6.5rem;
 
   /* Line heights */
   --leading-none: 1;
-  --leading-tight: 1.08;
-  --leading-snug: 1.25;
-  --leading-normal: 1.65;
-  --leading-relaxed: 1.72;
+  --leading-tight: 1.06;
+  --leading-snug: 1.22;
+  --leading-normal: 1.6;
+  --leading-relaxed: 1.65;
 
   /* Letter spacing */
   --tracking-tight: -0.03em;
@@ -152,12 +152,12 @@
   --container-sm: 640px;
   --container-md: 768px;
   --container-lg: 1024px;
-  --container-xl: 1200px;
+  --container-xl: 1280px;
   --container-2xl: 1400px;
   --container-max: 1600px;
 
-  --content-width: var(--container-xl);
-  --content-padding: var(--space-6);
+  --content-width: var(--container-2xl);
+  --content-padding: clamp(1.25rem, 3vw, 2.5rem);
 
   /* ──────────────────────────────────────────────────
      BORDERS & RADIUS (Flat, sharp architectural)

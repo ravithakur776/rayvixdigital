@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
-import { plusJakartaSans, inter } from "@/lib/fonts";
+import { playfairDisplay, inter, jetbrainsMono } from "@/lib/fonts";
 import { SITE_CONFIG, SOCIAL_LINKS } from "@/lib/constants";
 import { STUDIO_TOUCHPOINTS } from "@/lib/contact-data";
 import { Header } from "@/components/layout/Header";
@@ -105,7 +105,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${plusJakartaSans.variable} ${inter.variable}`}
+      className={`${playfairDisplay.variable} ${inter.variable} ${jetbrainsMono.variable}`}
       data-scroll-behavior="smooth"
     >
       <body>

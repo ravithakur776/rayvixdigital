@@ -59,7 +59,7 @@ export function Header() {
 
           <div className={styles.actions}>
             <div className={styles.desktopCta}>
-              <Button href={FREE_CHECK_WHATSAPP_URL} variant="outlineLight" size="sm">
+              <Button href={FREE_CHECK_WHATSAPP_URL} variant="primary" size="sm">
                 Get My Free Check
               </Button>
             </div>

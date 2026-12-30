@@ -32,31 +32,57 @@ export default function ServicesPage() {
       {/* Header */}
       <section className={styles.hero} aria-label="Services Header">
         <div className="container">
-          <p className={styles.eyebrow}>
-            <span className={styles.eyebrowLine} aria-hidden="true" />
-            <span>Services</span>
-          </p>
-          <h1 className={styles.title}>
-            Six practical services that help customers find and call you.
-          </h1>
-          <p className={styles.lead}>
-            Clear scope, fixed written quote upfront and direct WhatsApp support
-            for clinics, coaching institutes and local businesses in Mathura,
-            Agra and Noida.
-          </p>
-          <div className={styles.heroActions}>
-            <Button
-              href={`${STUDIO_TOUCHPOINTS.whatsappUrl}?text=${encodeURIComponent(
-                "Hi Ravi, I'd like a free online presence check for my business."
-              )}`}
-              variant="primary"
-              size="lg"
-            >
-              Get My Free Check
-            </Button>
-            <Button href="/pricing" variant="outline" size="lg">
-              See Starting Prices
-            </Button>
+          <div className={styles.heroGrid}>
+            <div>
+              <p className={styles.eyebrow}>
+                <span className={styles.eyebrowLine} aria-hidden="true" />
+                <span>Services</span>
+              </p>
+              <h1 className={styles.title}>
+                Six practical services that help customers find and call you.
+              </h1>
+              <p className={styles.lead}>
+                Clear scope, fixed written quote upfront and direct WhatsApp support
+                for clinics, coaching institutes and local businesses in Mathura,
+                Agra and Noida.
+              </p>
+              <div className={styles.heroActions}>
+                <Button
+                  href={`${STUDIO_TOUCHPOINTS.whatsappUrl}?text=${encodeURIComponent(
+                    "Hi Ravi, I'd like a free online presence check for my business."
+                  )}`}
+                  variant="primary"
+                  size="lg"
+                >
+                  Get My Free Check
+                </Button>
+                <Button href="/pricing" variant="outline" size="lg">
+                  See Starting Prices
+                </Button>
+              </div>
+            </div>
+
+            <aside className={styles.heroFactsCard} aria-label="Services at a glance">
+              <p className={styles.factsEyebrow}>At a Glance</p>
+              <dl className={styles.factsList}>
+                <div className={styles.factsItem}>
+                  <dt>Services</dt>
+                  <dd>6 focused offerings</dd>
+                </div>
+                <div className={styles.factsItem}>
+                  <dt>Websites</dt>
+                  <dd>From ₹15,000 (2–4 weeks)</dd>
+                </div>
+                <div className={styles.factsItem}>
+                  <dt>Monthly Plans</dt>
+                  <dd>Care ₹2,999 · Growth ₹7,999</dd>
+                </div>
+                <div className={styles.factsItem}>
+                  <dt>Service Area</dt>
+                  <dd>Mathura · Agra · Noida</dd>
+                </div>
+              </dl>
+            </aside>
           </div>
         </div>
       </section>

@@ -6,6 +6,7 @@ import styles from "./not-found.module.css";
 export default function NotFound() {
   return (
     <div className={styles.notFoundWrapper}>
+      <title>Page Not Found | Rayvix Digital</title>
       <div className={styles.glow} aria-hidden="true" />
 
       <div className={styles.content}>

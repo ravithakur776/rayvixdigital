@@ -65,7 +65,8 @@ export function HeroMascot() {
             width={720}
             height={821}
             priority
-            sizes="(max-width: 639px) 220px, (max-width: 1023px) 290px, 380px"
+            fetchPriority="high"
+            sizes="(max-width: 639px) 220px, (max-width: 1023px) 290px, 410px"
             className={styles.img}
           />
         </div>
