@@ -1,11 +1,11 @@
 .track {
   position: fixed;
-  top: 0;
+  top: var(--header-total-height-scrolled, 69px);
   left: 0;
   right: 0;
-  height: 2.5px;
-  z-index: 9980;
-  background-color: transparent;
+  height: 3px;
+  z-index: calc(var(--z-header) + 1);
+  background-color: rgba(244, 239, 230, 0.08);
   pointer-events: none;
 }
 

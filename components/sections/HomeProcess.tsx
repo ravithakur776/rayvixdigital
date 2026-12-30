@@ -32,22 +32,25 @@ const STEPS = [
 ];
 
 /**
- * Desktop: horizontal pinned scroll across the 4 steps with gold progress line
- * and oversized numeral parallax.
- * Mobile: clean vertical stack with vertical gold line drawing downward (no pin).
+ * Desktop (>= 1024px): reliable GSAP horizontal pin showing all 4 steps
+ * fully in sequence with a filling gold progress line and zero clipped cards
+ * or trailing empty gap.
+ * Mobile (< 1024px): clean vertical stack with downward-drawing gold line (no pin).
  */
 export function HomeProcess() {
   const sectionRef = useRef<HTMLElement>(null);
+  const viewportRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const horizProgressRef = useRef<HTMLDivElement>(null);
   const vertFillRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const section = sectionRef.current;
+    const viewport = viewportRef.current;
     const track = trackRef.current;
     const hProgress = horizProgressRef.current;
     const vFill = vertFillRef.current;
-    if (!section || !track) return;
+    if (!section || !viewport || !track) return;
 
     if (prefersReducedMotion()) {
       if (hProgress) hProgress.style.transform = "scaleX(1)";
@@ -58,28 +61,37 @@ export function HomeProcess() {
     registerGsap();
     const mm = gsap.matchMedia();
 
-    // Desktop horizontal pin
+    // Desktop horizontal pin with exact viewport-relative travel distance
     mm.add("(min-width: 1024px)", () => {
-      const getScrollDist = () =>
-        Math.max(0, track.scrollWidth - window.innerWidth + 120);
+      const getTravel = () => {
+        const lastCard = track.lastElementChild as HTMLElement | null;
+        if (!lastCard) return 0;
+        const curX = Number(gsap.getProperty(track, "x")) || 0;
+        const naturalRight = lastCard.getBoundingClientRect().right - curX;
+        return Math.max(0, Math.ceil(naturalRight - window.innerWidth + 56));
+      };
+
+      gsap.set(track, { x: 0 });
 
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: section,
           start: "top top",
-          end: () => `+=${getScrollDist()}`,
+          end: () => `+=${Math.max(400, getTravel())}`,
           pin: true,
-          scrub: 0.6,
+          pinSpacing: true,
+          anticipatePin: 1,
+          scrub: 0.4,
           invalidateOnRefresh: true,
         },
       });
 
-      tl.to(track, { x: () => -getScrollDist(), ease: "none" }, 0);
+      tl.to(track, { x: () => -getTravel(), ease: "none" }, 0);
 
       if (hProgress) {
         tl.fromTo(
           hProgress,
-          { scaleX: 0.12 },
+          { scaleX: 0.1 },
           { scaleX: 1, ease: "none" },
           0
         );
@@ -87,18 +99,25 @@ export function HomeProcess() {
 
       const numerals = track.querySelectorAll("[data-numeral]");
       numerals.forEach((num) => {
-        tl.fromTo(num, { yPercent: -10 }, { yPercent: 12, ease: "none" }, 0);
+        tl.fromTo(num, { y: -12 }, { y: 12, ease: "none" }, 0);
       });
+
+      const refresh = () => ScrollTrigger.refresh();
+      document.fonts?.ready?.then(refresh);
+      const t = window.setTimeout(refresh, 300);
+      return () => {
+        window.clearTimeout(t);
+      };
     });
 
-    // Mobile vertical gold line draw
+    // Mobile vertical gold line draw (no pin)
     mm.add("(max-width: 1023px)", () => {
       if (!vFill) return;
       ScrollTrigger.create({
         trigger: section,
         start: "top 75%",
         end: "bottom 75%",
-        scrub: 0.4,
+        scrub: 0.35,
         onUpdate: (self) => {
           vFill.style.transform = `scaleY(${Math.max(0.08, self.progress).toFixed(3)})`;
         },
@@ -126,8 +145,8 @@ export function HomeProcess() {
         </div>
       </div>
 
-      {/* Horizontal track on desktop, vertical timeline on mobile */}
-      <div className={styles.trackViewport}>
+      {/* Horizontal viewport on desktop, vertical timeline on mobile */}
+      <div ref={viewportRef} className={styles.trackViewport}>
         <div className={styles.vertRail} aria-hidden="true">
           <div ref={vertFillRef} className={styles.vertFill} />
         </div>

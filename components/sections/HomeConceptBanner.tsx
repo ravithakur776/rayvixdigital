@@ -22,36 +22,37 @@ export function HomeConceptBanner() {
       if (phone && window.innerWidth >= 1024) {
         gsap.fromTo(
           phone,
-          { rotateY: -8, rotateX: 4, transformPerspective: 900 },
+          { rotateY: -8, rotateX: 5, transformPerspective: 900 },
           {
             rotateY: 8,
-            rotateX: -3,
+            rotateX: -4,
             ease: "none",
             scrollTrigger: {
               trigger: section,
-              start: "top bottom",
-              end: "bottom top",
-              scrub: 0.6,
+              start: "top 95%",
+              end: "bottom 5%",
+              scrub: 0.45,
             },
           }
         );
       }
 
-      // Chat bubbles reveal sequentially when entering viewport
+      // Chat bubbles type/reveal sequentially when entering viewport
       const bubbles = section.querySelectorAll("[data-chat-step]");
       if (bubbles.length) {
         gsap.fromTo(
           bubbles,
-          { opacity: 0, y: 12 },
+          { opacity: 0, y: 14, scale: 0.96 },
           {
             opacity: 1,
             y: 0,
-            duration: 0.5,
-            ease: MOTION.easeEntrance,
-            stagger: 0.24,
+            scale: 1,
+            duration: 0.45,
+            ease: MOTION.easeSpring,
+            stagger: 0.28,
             scrollTrigger: {
               trigger: section,
-              start: "top 75%",
+              start: "top 78%",
               once: true,
             },
           }

@@ -254,20 +254,18 @@ main[tabindex="-1"]:focus {
   background: var(--dm-gold);
 }
 
-/* Quick route fade transition (no blank flash) */
+/* Quick route fade transition (opacity only so position:fixed children stay viewport-anchored) */
 @keyframes page-fade-in {
   from {
     opacity: 0.72;
-    transform: translate3d(0, 4px, 0);
   }
   to {
     opacity: 1;
-    transform: translate3d(0, 0, 0);
   }
 }
 
 .page-transition {
-  animation: page-fade-in 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: page-fade-in 0.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* Initial hidden state driven by GSAP ScrollTrigger.batch (no competing CSS transition) */

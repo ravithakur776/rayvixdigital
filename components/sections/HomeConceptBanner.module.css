@@ -225,7 +225,8 @@
   }
 
   .phoneMock {
-    animation: concept-float 5.2s ease-in-out infinite;
+    will-change: transform;
+    transform-style: preserve-3d;
   }
 
   .mascotWrap {

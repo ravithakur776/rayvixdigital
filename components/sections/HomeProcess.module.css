@@ -2,8 +2,8 @@
 .section {
   position: relative;
   background-color: #0b090a;
-  padding-block: clamp(3.5rem, 6vw, 5.5rem);
-  overflow: hidden;
+  padding-block: clamp(3.5rem, 6vw, 5rem);
+  overflow-x: clip;
 }
 
 .header {
@@ -56,13 +56,14 @@
   height: 100%;
   background: linear-gradient(90deg, var(--dm-gold) 0%, #fff3dc 100%);
   transform-origin: left center;
-  transform: scaleX(0.12);
+  transform: scaleX(0.1);
 }
 
 .trackViewport {
   position: relative;
   width: 100%;
   padding-inline: var(--content-padding);
+  overflow: hidden;
 }
 
 /* Mobile vertical line */
@@ -94,7 +95,7 @@
 .card {
   position: relative;
   padding: clamp(1.5rem, 2.8vw, 2.5rem);
-  background-color: rgba(20, 15, 17, 0.92);
+  background-color: rgba(20, 15, 17, 0.94);
   border: 1px solid var(--dm-border-gold);
   border-radius: var(--radius-sm);
   overflow: hidden;
@@ -108,7 +109,7 @@
   font-size: clamp(3.5rem, 6vw, 5.5rem);
   font-weight: 700;
   line-height: 1;
-  color: rgba(223, 201, 171, 0.12);
+  color: rgba(223, 201, 171, 0.14);
   pointer-events: none;
   user-select: none;
 }
@@ -142,10 +143,14 @@
 
 @media (min-width: 1024px) {
   .section {
-    min-height: 90vh;
+    height: 100vh;
+    max-height: 820px;
+    min-height: 620px;
     display: flex;
     flex-direction: column;
     justify-content: center;
+    padding-top: var(--header-total-height-scrolled, 69px);
+    padding-bottom: 2rem;
   }
 
   .horizTrack {
@@ -157,13 +162,16 @@
   }
 
   .trackViewport {
-    padding-inline: max(var(--content-padding), calc((100vw - 1400px) / 2 + var(--content-padding)));
+    padding-inline: 0;
+    padding-left: max(var(--content-padding), calc((100vw - 1400px) / 2 + var(--content-padding)));
   }
 
   .track {
+    position: relative;
     flex-direction: row;
     gap: 28px;
     padding-left: 0;
+    padding-right: 48px;
     width: max-content;
     will-change: transform;
   }
