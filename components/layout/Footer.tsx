@@ -108,7 +108,7 @@ export function Footer() {
       <div className={styles.bottomBar}>
         <div className={cn("container", styles.bottomInner)}>
           <p className={styles.copyright}>
-            &copy;&nbsp;{currentYear}&nbsp;{SITE_CONFIG.name}. All rights reserved.
+            © {currentYear} {SITE_CONFIG.name}. All rights reserved.
           </p>
 
           <div className={styles.legalLinks}>

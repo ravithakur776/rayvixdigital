@@ -11,15 +11,21 @@ function resolveSiteUrl(): string {
       normalized
     );
     if (!isLocal) {
-      return normalized;
+      return normalized.replace(
+        /^https?:\/\/rayvixdigital\.com$/i,
+        "https://www.rayvixdigital.com"
+      );
     }
   }
   const vercelProd = process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim();
   if (vercelProd) {
     const cleaned = vercelProd.replace(/^https?:\/\//i, "").replace(/\/+$/, "");
+    if (/^rayvixdigital\.com$/i.test(cleaned)) {
+      return "https://www.rayvixdigital.com";
+    }
     return `https://${cleaned}`;
   }
-  return "https://rayvixdigital.com";
+  return "https://www.rayvixdigital.com";
 }
 
 const SITE_URL = resolveSiteUrl();

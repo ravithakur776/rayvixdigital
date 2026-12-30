@@ -71,8 +71,7 @@ export default function PricingPage() {
               </p>
 
               <h1 className={styles.heroTitle}>
-                Simple pricing.{" "}
-                <span className={styles.heroHighlight}>No hidden charges.</span>
+                Simple pricing. <span className={styles.heroHighlight}>No hidden charges.</span>
               </h1>
 
               <p className={styles.heroLead}>

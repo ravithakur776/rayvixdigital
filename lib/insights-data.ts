@@ -44,7 +44,7 @@ export const INSIGHT_ARTICLES: InsightArticle[] = [
       "When someone searches for a shop, clinic or coaching class nearby, Google Maps shows up before almost everything else. Here is how to add your listing properly in 5 straightforward steps.",
     category: "Google Maps",
     readTime: "4 min read",
-    publishedDate: "December 28, 2026",
+    publishedDate: "December 4, 2026",
     author: {
       name: "Ravi Thakur",
       role: "Founder & Creative Director",
@@ -106,7 +106,7 @@ export const INSIGHT_ARTICLES: InsightArticle[] = [
       "Most people read reviews before calling a new clinic, coaching class or local store. Here is how to make it effortless for happy customers to leave a genuine review.",
     category: "Google Maps",
     readTime: "4 min read",
-    publishedDate: "December 28, 2026",
+    publishedDate: "December 10, 2026",
     author: {
       name: "Ravi Thakur",
       role: "Founder & Creative Director",
@@ -158,7 +158,7 @@ export const INSIGHT_ARTICLES: InsightArticle[] = [
       "If you ask five developers in Mathura for a website quote, you might hear ₹3,000 from one and ₹50,000 from another. Here is what you actually pay for and how to compare quotes fairly.",
     category: "Websites & Pricing",
     readTime: "5 min read",
-    publishedDate: "December 28, 2026",
+    publishedDate: "December 16, 2026",
     author: {
       name: "Ravi Thakur",
       role: "Founder & Creative Director",
@@ -211,7 +211,7 @@ export const INSIGHT_ARTICLES: InsightArticle[] = [
       "Typing the same prices and sending the same 15 photos every evening wastes hours. A clean WhatsApp Business catalogue lets customers browse, pick items and message you ready to order.",
     category: "WhatsApp",
     readTime: "4 min read",
-    publishedDate: "December 28, 2026",
+    publishedDate: "December 22, 2026",
     author: {
       name: "Ravi Thakur",
       role: "Founder & Creative Director",

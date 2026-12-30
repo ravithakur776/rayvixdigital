@@ -49,8 +49,7 @@ export default function InsightsPage() {
               </div>
 
               <h1 className={styles.heroTitle}>
-                Helpful guides for{" "}
-                <span className={styles.heroHighlight}>local business owners.</span>
+                Helpful guides for <span className={styles.heroHighlight}>local business owners.</span>
               </h1>
 
               <p className={styles.heroLead}>

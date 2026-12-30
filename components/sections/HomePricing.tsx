@@ -64,9 +64,7 @@ export function HomePricing() {
           </p>
 
           <h2 className={styles.heading}>
-            Websites from <span className={styles.priceAccent}>₹15,000</span>.
-            Care plans from{" "}
-            <span className={styles.priceAccent}>₹2,999/month</span>.
+            Websites from <span className={styles.priceAccent}>₹15,000</span>. Care plans from <span className={styles.priceAccent}>₹2,999/month</span>.
           </h2>
 
           <p className={styles.lead}>

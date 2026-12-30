@@ -2,7 +2,7 @@ import React from "react";
 import styles from "./ProofBand.module.css";
 
 const PROOF_ITEMS = [
-  "2 live client sites",
+  "3 live client sites",
   "Mathura-based",
   "Hindi & English support",
   "Prices in writing",

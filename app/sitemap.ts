@@ -84,7 +84,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Dynamic Local Business Guides
   const insightRoutes: MetadataRoute.Sitemap = INSIGHT_ARTICLES.map((article) => ({
     url: `${baseUrl}/insights/${article.slug}`,
-    lastModified: currentDate,
+    lastModified: new Date(article.publishedDate),
     changeFrequency: "monthly",
     priority: 0.8
   }));
