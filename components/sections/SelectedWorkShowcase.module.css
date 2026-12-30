@@ -233,7 +233,14 @@
   transition: transform var(--duration-normal) var(--ease-out);
 }
 
-.card:hover .screenshotImg {
+.screenshotImgContain {
+  object-fit: contain;
+  object-position: center top;
+  transition: transform var(--duration-normal) var(--ease-out);
+}
+
+.card:hover .screenshotImg,
+.card:hover .screenshotImgContain {
   transform: scale(1.02);
 }
 

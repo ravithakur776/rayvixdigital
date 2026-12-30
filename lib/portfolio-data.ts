@@ -40,6 +40,7 @@ export interface ProjectItem {
   liveUrl: string;
   screenshot?: string;
   screenshotAlt: string;
+  screenshotFit?: "cover" | "contain";
   displayHost: string;
   caseStudy?: CaseStudyContent;
 }
@@ -60,7 +61,9 @@ export const SELECTED_WORK: ProjectItem[] = [
       "A results-led admissions website for Mathura's IIT-JEE & NEET academy.",
     proofChip: "Named student ranks + scholarship-test funnel",
     liveUrl: "https://empriseacademy.com",
+    screenshot: "/images/work-emprise-academy.jpg",
     screenshotAlt: "Emprise Academy website by Rayvix Digital",
+    screenshotFit: "contain",
     displayHost: "empriseacademy.com",
     caseStudy: {
       slug: "emprise-academy",

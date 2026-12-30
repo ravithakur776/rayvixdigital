@@ -109,7 +109,14 @@ export function SelectedWorkShowcase({ mode }: SelectedWorkShowcaseProps) {
                       </span>
                     </div>
 
-                    <div className={styles.screenArea}>
+                    <div
+                      className={styles.screenArea}
+                      style={
+                        project.screenshotFit === "contain"
+                          ? { backgroundColor: "#ffffff" }
+                          : undefined
+                      }
+                    >
                       {project.screenshot ? (
                         <a
                           href={project.liveUrl}
@@ -128,7 +135,11 @@ export function SelectedWorkShowcase({ mode }: SelectedWorkShowcaseProps) {
                                 ? "(max-width: 900px) 100vw, 760px"
                                 : "(max-width: 900px) 100vw, 560px"
                             }
-                            className={styles.screenshotImg}
+                            className={
+                              project.screenshotFit === "contain"
+                                ? styles.screenshotImgContain
+                                : styles.screenshotImg
+                            }
                           />
                         </a>
                       ) : (

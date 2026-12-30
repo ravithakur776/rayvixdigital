@@ -115,14 +115,25 @@ export default async function CaseStudyPage({ params }: PageProps) {
               <span className={styles.browserUrl}>{project.displayHost}</span>
             </div>
 
-            <div className={styles.screenArea}>
+            <div
+              className={styles.screenArea}
+              style={
+                project.screenshotFit === "contain"
+                  ? { backgroundColor: "#ffffff" }
+                  : undefined
+              }
+            >
               {project.screenshot ? (
                 <Image
                   src={project.screenshot}
                   alt={project.screenshotAlt}
                   fill
                   sizes="(max-width: 1200px) 100vw, 1200px"
-                  className={styles.screenshotImg}
+                  className={
+                    project.screenshotFit === "contain"
+                      ? styles.screenshotImgContain
+                      : styles.screenshotImg
+                  }
                 />
               ) : (
                 <div className={styles.fallbackPanel}>

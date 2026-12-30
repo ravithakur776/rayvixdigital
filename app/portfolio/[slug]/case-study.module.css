@@ -189,6 +189,11 @@
   object-position: center top;
 }
 
+.screenshotImgContain {
+  object-fit: contain;
+  object-position: center top;
+}
+
 .fallbackPanel {
   display: flex;
   flex-direction: column;
