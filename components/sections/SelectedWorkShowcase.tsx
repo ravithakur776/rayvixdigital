@@ -264,24 +264,26 @@ export function SelectedWorkShowcase({ mode }: SelectedWorkShowcaseProps) {
           </div>
         )}
 
-        {/* Bottom CTA Strip */}
-        <div className={styles.ctaStrip}>
-          <div>
-            <p className={styles.ctaEyebrow}>Free Concept</p>
-            <h2 className={styles.ctaHeading}>
-              Your business next — get a free homepage concept on WhatsApp
-            </h2>
-          </div>
+        {/* Bottom CTA Strip (Portfolio page only — Homepage uses HomeConceptBanner) */}
+        {!isHomepage && (
+          <div className={styles.ctaStrip}>
+            <div>
+              <p className={styles.ctaEyebrow}>Free Concept</p>
+              <h2 className={styles.ctaHeading}>
+                Your business next — get a free homepage concept on WhatsApp
+              </h2>
+            </div>
 
-          <a
-            href={WHATSAPP_CONCEPT_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={styles.ctaButton}
-          >
-            Get Free Concept on WhatsApp
-          </a>
-        </div>
+            <a
+              href={WHATSAPP_CONCEPT_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.ctaButton}
+            >
+              Get Free Concept on WhatsApp
+            </a>
+          </div>
+        )}
       </div>
     </section>
   );
