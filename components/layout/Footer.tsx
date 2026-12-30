@@ -134,6 +134,11 @@ export function Footer() {
           </button>
         </div>
       </div>
+
+      {/* Oversized very-low-opacity monumental footer wordmark */}
+      <div className={styles.wordmarkBand} aria-hidden="true">
+        <span className={styles.wordmarkText}>RAYVIX</span>
+      </div>
     </footer>
   );
 }

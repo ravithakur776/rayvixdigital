@@ -1,6 +1,7 @@
 import React from "react";
 import { Button } from "@/components/ui/Button";
 import { HeroMascot } from "@/components/sections/HeroMascot";
+import { ScrollParallax } from "@/components/ui/ScrollParallax";
 import { FREE_CHECK_WHATSAPP_URL } from "@/lib/contact-data";
 import styles from "./Hero.module.css";
 
@@ -101,9 +102,11 @@ export function Hero() {
             </p>
           </div>
 
-          {/* Right Peacock Mascot with breathing glow, float/tilt & desktop cursor lean */}
+          {/* Right Peacock Mascot with subtle scroll parallax slower than headline */}
           <div className={styles.visualCol}>
-            <HeroMascot />
+            <ScrollParallax speed={0.07}>
+              <HeroMascot />
+            </ScrollParallax>
           </div>
         </div>
 

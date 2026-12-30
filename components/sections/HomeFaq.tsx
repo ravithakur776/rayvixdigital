@@ -1,5 +1,7 @@
 import React from "react";
+import Image from "next/image";
 import { Accordion, type AccordionEntry } from "@/components/ui/Accordion";
+import { FREE_CHECK_WHATSAPP_URL } from "@/lib/contact-data";
 import styles from "./HomeFaq.module.css";
 
 const HOME_FAQS: AccordionEntry[] = [
@@ -48,6 +50,33 @@ export function HomeFaq() {
               Straight answers about pricing, timelines, Hindi support and how
               updates work after launch.
             </p>
+
+            {/* "Still unsure? WhatsApp me" card with mascot */}
+            <a
+              href={FREE_CHECK_WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.unsureCard}
+            >
+              <span className={styles.unsureAvatar}>
+                <Image
+                  src="/images/mascot-peek-v2.webp"
+                  alt="Rayvix Digital mascot"
+                  width={120}
+                  height={120}
+                  sizes="56px"
+                  className={styles.unsureImg}
+                />
+              </span>
+              <div className={styles.unsureCopy}>
+                <span className={styles.unsureTitle}>
+                  Still unsure? WhatsApp me
+                </span>
+                <span className={styles.unsureSub}>
+                  Ask directly in Hindi or English →
+                </span>
+              </div>
+            </a>
           </div>
 
           <div className={styles.accordionWrap} data-reveal="">

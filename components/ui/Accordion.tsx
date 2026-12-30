@@ -19,10 +19,12 @@ interface AccordionProps {
 export function Accordion({
   items,
   allowMultiple = false,
-  defaultOpenIndex = 0
+  defaultOpenIndex = 0,
 }: AccordionProps) {
   const [openIndices, setOpenIndices] = useState<number[]>(
-    defaultOpenIndex !== undefined && defaultOpenIndex >= 0 ? [defaultOpenIndex] : []
+    defaultOpenIndex !== undefined && defaultOpenIndex >= 0
+      ? [defaultOpenIndex]
+      : []
   );
 
   const toggleItem = (index: number) => {
@@ -36,7 +38,11 @@ export function Accordion({
   };
 
   return (
-    <div className={styles.accordionRoot} role="region" aria-label="Frequently Asked Questions">
+    <div
+      className={styles.accordionRoot}
+      role="region"
+      aria-label="Frequently Asked Questions"
+    >
       {items.map((item, index) => {
         const isOpen = openIndices.includes(index);
         const triggerId = `accordion-trigger-${index}`;
@@ -83,10 +89,10 @@ export function Accordion({
               id={contentId}
               role="region"
               aria-labelledby={triggerId}
-              className={styles.contentWrapper}
-              style={{
-                display: isOpen ? "block" : "none"
-              }}
+              aria-hidden={!isOpen}
+              className={`${styles.contentWrapper} ${
+                isOpen ? styles.contentOpen : ""
+              }`}
             >
               <div className={styles.contentInner}>
                 <p>{item.answer}</p>

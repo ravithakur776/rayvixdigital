@@ -6,6 +6,7 @@ import { HomeProblem } from "@/components/sections/HomeProblem";
 import { HomeServices } from "@/components/sections/HomeServices";
 import { HomeProcess } from "@/components/sections/HomeProcess";
 import { FeaturedWork } from "@/components/sections/FeaturedWork";
+import { HomeConceptBanner } from "@/components/sections/HomeConceptBanner";
 import { HomeFounder } from "@/components/sections/HomeFounder";
 import { HomePricing } from "@/components/sections/HomePricing";
 import { HomeFaq } from "@/components/sections/HomeFaq";
@@ -74,6 +75,9 @@ export default function Home() {
 
       {/* 5. Work & Concepts */}
       <FeaturedWork />
+
+      {/* Mid-page visual peak: Free Concept Banner */}
+      <HomeConceptBanner />
 
       {/* 6. Founder */}
       <HomeFounder />

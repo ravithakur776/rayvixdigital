@@ -81,7 +81,7 @@ export function SelectedWorkShowcase({ mode }: SelectedWorkShowcaseProps) {
 
         {/* Projects Grid */}
         {visibleItems.length > 0 ? (
-          <div className={styles.grid}>
+          <div key={activeCategory} className={styles.grid}>
             {visibleItems.map((project: ProjectItem) => {
               const isFlagshipWide =
                 Boolean(project.isFlagship) && activeCategory === "All";
@@ -221,6 +221,26 @@ export function SelectedWorkShowcase({ mode }: SelectedWorkShowcaseProps) {
                 </article>
               );
             })}
+
+            {/* Fill empty slot beside the 4th card on homepage All view */}
+            {isHomepage && activeCategory === "All" && (
+              <a
+                href={WHATSAPP_CONCEPT_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles.yourBusinessCard}
+              >
+                <span className={styles.yourBusinessEyebrow}>Next Slot</span>
+                <h3 className={styles.yourBusinessTitle}>Your business here</h3>
+                <p className={styles.yourBusinessDesc}>
+                  Message me on WhatsApp and get a free homepage concept built
+                  for your clinic, coaching class or shop.
+                </p>
+                <span className={styles.yourBusinessCta}>
+                  Get Free Concept on WhatsApp ↗
+                </span>
+              </a>
+            )}
           </div>
         ) : (
           <div className={styles.emptyState}>
