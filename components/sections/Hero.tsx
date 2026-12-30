@@ -84,21 +84,21 @@ export function Hero() {
             </p>
           </div>
 
-          {/* Right Phone Mockup Showing Live Pharmacy Demo */}
+          {/* Right Phone Mockup Showing Live XEVORAS Store */}
           <div className={styles.visualCol}>
             <a
-              href="https://pharmacy-demo-lilac.vercel.app/"
+              href="https://www.xevoras.com"
               target="_blank"
               rel="noopener noreferrer"
               className={styles.phoneLink}
-              aria-label="Open the live Shree Krishna Medicos & Pharmacy demo website"
+              aria-label="Open the live XEVORAS fashion store built by Rayvix Digital"
             >
               <div className={styles.phoneFrame}>
                 <div className={styles.phoneNotch} aria-hidden="true" />
                 <div className={styles.phoneScreen}>
                   <Image
-                    src="/images/pharmacy-demo-phone.jpg"
-                    alt="Shree Krishna Medicos & Pharmacy live mobile website demo"
+                    src="/images/xevoras-hero-phone.jpg"
+                    alt="XEVORAS website by Rayvix Digital"
                     fill
                     priority
                     sizes="(max-width: 1024px) 280px, 310px"
@@ -107,7 +107,7 @@ export function Hero() {
                 </div>
               </div>
               <span className={styles.phoneCaption}>
-                Live Pharmacy Demo · Tap to open ↗
+                XEVORAS · Live Client Store ↗
               </span>
             </a>
           </div>

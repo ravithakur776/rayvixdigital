@@ -19,11 +19,12 @@ export function SelectedWorkShowcase({ mode }: SelectedWorkShowcaseProps) {
   const [activeCategory, setActiveCategory] = useState<string>("All");
   const isHomepage = mode === "homepage";
 
-  const baseItems = isHomepage ? SELECTED_WORK.slice(0, 4) : SELECTED_WORK;
   const visibleItems =
     activeCategory === "All"
-      ? baseItems
-      : baseItems.filter((item) => item.category === activeCategory);
+      ? isHomepage
+        ? SELECTED_WORK.slice(0, 4)
+        : SELECTED_WORK
+      : SELECTED_WORK.filter((item) => item.category === activeCategory);
 
   return (
     <section
@@ -194,7 +195,9 @@ export function SelectedWorkShowcase({ mode }: SelectedWorkShowcaseProps) {
                         rel="noopener noreferrer"
                         className={styles.liveLink}
                       >
-                        View live site ↗
+                        {project.isLiveClient
+                          ? "View live site ↗"
+                          : "View concept site ↗"}
                       </a>
 
                       {caseHref && (

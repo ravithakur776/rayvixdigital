@@ -95,7 +95,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
               rel="noopener noreferrer"
               className={styles.primaryBtn}
             >
-              View live site ↗
+              {project.isLiveClient ? "View live site ↗" : "View concept site ↗"}
             </a>
             <span className={styles.proofChip}>{project.proofChip}</span>
           </div>
@@ -192,7 +192,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
                 rel="noopener noreferrer"
                 className={styles.primaryBtn}
               >
-                View live site ↗
+                {project.isLiveClient ? "View live site ↗" : "View concept site ↗"}
               </a>
               <a
                 href={WHATSAPP_CONCEPT_URL}
