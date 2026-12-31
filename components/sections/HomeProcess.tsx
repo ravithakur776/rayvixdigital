@@ -131,12 +131,10 @@ export function HomeProcess() {
     <section ref={sectionRef} className={styles.section} aria-label="How it works">
       <div className="container">
         <div className={styles.header}>
-          <p className={styles.eyebrow}>
-            <span aria-hidden="true">04</span>
-            <span className={styles.eyebrowLine} aria-hidden="true" />
-            <span>How It Works</span>
-          </p>
-          <h2 className={styles.heading}>Four clear steps. No surprises.</h2>
+          <p className="eyebrow-pill">04 · How It Works</p>
+          <h2 className={styles.heading}>
+            Four clear steps. No <em>surprises.</em>
+          </h2>
 
           {/* Desktop horizontal gold progress line */}
           <div className={styles.horizTrack} aria-hidden="true">

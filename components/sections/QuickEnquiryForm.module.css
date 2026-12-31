@@ -1,10 +1,10 @@
 .card {
-  background-color: var(--color-white);
-  border: 1px solid var(--color-champagne);
-  border-radius: var(--radius-xl);
+  background-color: var(--dm-surface);
+  border: 1px solid var(--dm-border);
+  border-radius: var(--radius-card);
   padding: var(--space-8);
   margin-bottom: var(--space-8);
-  box-shadow: none;
+  box-shadow: var(--dm-shadow-card);
 }
 
 .header {
@@ -87,15 +87,15 @@
   justify-content: center;
   gap: var(--space-2);
   width: 100%;
-  min-height: 50px;
+  min-height: 52px;
   padding: 0 var(--space-6);
-  background-color: var(--dm-gold);
-  color: var(--dm-bg);
-  border: 1px solid var(--dm-gold);
-  border-radius: var(--radius-sm);
+  background-color: var(--dm-accent);
+  color: var(--dm-accent-fg);
+  border: 1px solid var(--dm-accent);
+  border-radius: var(--radius-full);
   font-size: var(--text-sm);
-  font-weight: var(--font-semibold);
-  letter-spacing: var(--tracking-wide);
+  font-weight: 600;
+  letter-spacing: 0.03em;
   cursor: pointer;
   transition:
     background-color var(--duration-fast) var(--ease-out),
@@ -103,9 +103,9 @@
 }
 
 .submitBtn:hover {
-  background-color: var(--dm-gold-hover);
-  border-color: var(--dm-gold-hover);
-  color: var(--dm-bg);
+  background-color: var(--dm-accent-hover);
+  border-color: var(--dm-accent-hover);
+  color: var(--dm-accent-fg);
 }
 
 .submitBtn:focus-visible {

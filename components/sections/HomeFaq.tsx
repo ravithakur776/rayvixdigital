@@ -1,5 +1,4 @@
 import React from "react";
-import Image from "next/image";
 import { Accordion, type AccordionEntry } from "@/components/ui/Accordion";
 import { FREE_CHECK_WHATSAPP_URL } from "@/lib/contact-data";
 import styles from "./HomeFaq.module.css";
@@ -38,43 +37,30 @@ export function HomeFaq() {
       <div className="container">
         <div className={styles.grid}>
           <div className={styles.headerCol} data-reveal="">
-            <p className={styles.eyebrow}>
-              <span aria-hidden="true">08</span>
-              <span className={styles.eyebrowLine} aria-hidden="true" />
-              <span>FAQ</span>
-            </p>
+            <p className="eyebrow-pill">08 · FAQ</p>
             <h2 className={styles.heading}>
-              Questions local owners ask us.
+              Questions local owners <em>ask us.</em>
             </h2>
             <p className={styles.lead}>
               Straight answers about pricing, timelines, Hindi support and how
               updates work after launch.
             </p>
 
-            {/* "Still unsure? WhatsApp me" card with mascot */}
+            {/* Clean uncluttered WhatsApp card (no extra mascot here) */}
             <a
               href={FREE_CHECK_WHATSAPP_URL}
               target="_blank"
               rel="noopener noreferrer"
               className={styles.unsureCard}
             >
-              <span className={styles.unsureAvatar}>
-                <Image
-                  src="/images/mascot-peek-v2.webp"
-                  alt="Rayvix Digital mascot"
-                  width={120}
-                  height={120}
-                  sizes="56px"
-                  className={styles.unsureImg}
-                />
+              <span className={styles.unsureIcon} aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+                </svg>
               </span>
               <div className={styles.unsureCopy}>
-                <span className={styles.unsureTitle}>
-                  Still unsure? WhatsApp me
-                </span>
-                <span className={styles.unsureSub}>
-                  Ask directly in Hindi or English →
-                </span>
+                <span className={styles.unsureTitle}>Still unsure? WhatsApp me</span>
+                <span className={styles.unsureSub}>Ask directly in Hindi or English →</span>
               </div>
             </a>
           </div>

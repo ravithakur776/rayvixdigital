@@ -60,7 +60,7 @@ export function MobileNav({ isOpen, onClose }: MobileNavProps) {
         aria-hidden={!isOpen}
       >
         <div className={styles.drawerHeader}>
-          <Logo variant="dark" size="sm" layout="horizontal" />
+          <Logo variant="auto" size="sm" layout="horizontal" />
           <button
             type="button"
             className={styles.closeButton}

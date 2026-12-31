@@ -1,9 +1,8 @@
-/* Desktop floating WhatsApp button (single clean button, no duplicate mascot avatar) */
+/* Desktop floating WhatsApp pill with tiny peacock crest + Mobile Call | WhatsApp bar */
 .desktopDock {
   display: none;
 }
 
-/* Mobile sticky bottom bar: Call | WhatsApp */
 .mobileBar {
   position: fixed;
   left: 0;
@@ -13,10 +12,10 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 8px;
-  padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
-  background-color: rgba(11, 9, 10, 0.96);
-  border-top: 1px solid var(--dm-border-gold);
-  backdrop-filter: blur(10px);
+  padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+  background-color: var(--dm-mobile-bar-bg);
+  border-top: 1px solid var(--dm-border-strong);
+  backdrop-filter: blur(12px);
 }
 
 .mobileCall,
@@ -26,12 +25,11 @@
   justify-content: center;
   gap: 8px;
   min-height: 46px;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-full);
   font-family: var(--font-body);
   font-size: 0.85rem;
-  font-weight: var(--font-semibold);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0.04em;
   text-decoration: none;
 }
 
@@ -42,9 +40,9 @@
 }
 
 .mobileWa {
-  background-color: var(--dm-gold);
-  color: var(--dm-bg);
-  border: 1px solid var(--dm-gold);
+  background-color: var(--dm-accent);
+  color: var(--dm-accent-fg);
+  border: 1px solid var(--dm-accent);
 }
 
 .mobileCall:active,
@@ -77,10 +75,10 @@
     position: relative;
     display: inline-flex;
     align-items: center;
-    background-color: #141012;
-    border: 1px solid var(--dm-gold);
-    border-radius: var(--radius-sm);
-    box-shadow: 0 12px 28px -10px rgba(0, 0, 0, 0.78);
+    background-color: var(--dm-surface);
+    border: 1px solid var(--dm-border-gold);
+    border-radius: var(--radius-full);
+    box-shadow: var(--dm-shadow-card);
   }
 
   .bubbleWrap::after {
@@ -90,75 +88,81 @@
     bottom: -6px;
     width: 10px;
     height: 10px;
-    background-color: #141012;
-    border-right: 1px solid var(--dm-gold);
-    border-bottom: 1px solid var(--dm-gold);
+    background-color: var(--dm-surface);
+    border-right: 1px solid var(--dm-border-gold);
+    border-bottom: 1px solid var(--dm-border-gold);
     transform: rotate(45deg);
   }
 
   .bubble {
     display: inline-block;
-    padding: 7px 8px 7px 12px;
+    padding: 8px 6px 8px 14px;
     font-family: var(--font-body);
-    font-size: 0.78rem;
-    font-weight: var(--font-semibold);
+    font-size: 0.8rem;
+    font-weight: 600;
     color: var(--dm-text-primary);
     text-decoration: none;
     white-space: nowrap;
   }
 
   .bubble:hover {
-    color: var(--dm-gold);
+    color: var(--dm-accent);
   }
 
   .bubbleClose {
-    padding: 4px 10px 4px 2px;
+    padding: 4px 12px 4px 2px;
     font-size: 0.95rem;
     line-height: 1;
     color: var(--dm-text-muted);
     cursor: pointer;
   }
 
-  .bubbleClose:hover {
-    color: var(--dm-text-primary);
-  }
-
   .floatButton {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: var(--space-2);
+    gap: 9px;
     height: 52px;
-    padding: 0 var(--space-5);
-    background-color: var(--dm-gold);
-    color: var(--dm-bg);
-    border: 1px solid var(--dm-gold);
-    border-radius: var(--radius-sm);
+    padding: 0 22px;
+    background-color: var(--dm-accent);
+    color: var(--dm-accent-fg);
+    border: 1px solid var(--dm-accent);
+    border-radius: var(--radius-full);
     font-family: var(--font-body);
-    font-size: 0.8rem;
-    font-weight: var(--font-semibold);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
     text-decoration: none;
-    box-shadow: 0 12px 28px -10px rgba(0, 0, 0, 0.7);
+    box-shadow: var(--dm-shadow-card-hover);
     transition:
       background-color var(--duration-fast) var(--ease-out),
-      border-color var(--duration-fast) var(--ease-out),
-      transform var(--duration-fast) var(--ease-out),
-      box-shadow var(--duration-fast) var(--ease-out);
+      transform var(--duration-fast) var(--ease-out);
   }
 
   .floatButton:hover {
-    background-color: var(--dm-gold-hover);
-    border-color: var(--dm-gold-hover);
-    color: var(--dm-bg);
-    transform: translateY(-2px) scale(1.02);
-    box-shadow: 0 14px 30px -10px rgba(223, 201, 171, 0.42);
+    background-color: var(--dm-accent-hover);
+    color: var(--dm-accent-fg);
+    transform: translateY(-2px);
   }
 
   .floatButton:focus-visible {
-    outline: 2px solid var(--dm-gold);
+    outline: 2px solid var(--dm-gold-bright);
     outline-offset: 3px;
+  }
+
+  .mascotDot {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    flex-shrink: 0;
+  }
+
+  .mascotDotImg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
   }
 }
 

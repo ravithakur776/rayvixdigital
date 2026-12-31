@@ -1,23 +1,52 @@
+/* Living Mascot Stage — Maroon Portrait Medallion (Light) / Free Glow (Dark) */
 .stage {
   position: relative;
-  width: min(72vw, 250px);
+  width: min(74vw, 270px);
   aspect-ratio: 720 / 821;
   display: flex;
   align-items: center;
   justify-content: center;
   isolation: isolate;
   transform-origin: 50% 90%;
+  border-radius: 32px;
+  background-color: var(--dm-mascot-frame-bg);
+  background-image: radial-gradient(
+    ellipse 72% 68% at 50% 48%,
+    rgba(92, 26, 36, 0.75) 0%,
+    #1b080c 100%
+  );
+  border: 1px solid rgba(201, 162, 39, 0.36);
+  box-shadow: 0 32px 70px -28px rgba(92, 26, 36, 0.42);
+  overflow: hidden;
+  transition:
+    background-color 300ms ease,
+    border-color 300ms ease,
+    box-shadow 300ms ease;
+}
+
+/* Dark mode: drop card frame so mascot floats seamlessly with lighten blend */
+:global(:root[data-theme="dark"]) .stage {
+  background-color: transparent;
+  background-image: none;
+  border-color: transparent;
+  box-shadow: none;
+  overflow: visible;
+}
+
+@media (prefers-color-scheme: dark) {
+  :global(:root:not([data-theme="light"])) .stage {
+    background-color: transparent;
+    background-image: none;
+    border-color: transparent;
+    box-shadow: none;
+    overflow: visible;
+  }
 }
 
 .glow {
   position: absolute;
   inset: -14%;
-  background: radial-gradient(
-    ellipse 58% 58% at 52% 48%,
-    rgba(116, 26, 40, 0.52) 0%,
-    rgba(74, 14, 23, 0.24) 44%,
-    transparent 74%
-  );
+  background: var(--dm-mascot-wash);
   filter: blur(28px);
   z-index: 0;
   pointer-events: none;
@@ -44,7 +73,6 @@
   will-change: transform;
 }
 
-/* Subtle brand maroon/gold plumage harmony */
 .img {
   width: 100%;
   height: 100%;
@@ -52,22 +80,21 @@
   mix-blend-mode: lighten;
   filter: hue-rotate(-3deg) saturate(1.08) contrast(1.03);
   -webkit-mask-image: radial-gradient(
-    ellipse 48% 49% at 50% 51%,
-    #000 44%,
-    rgba(0, 0, 0, 0.55) 70%,
-    transparent 93%
+    ellipse 50% 52% at 50% 50%,
+    #000 48%,
+    rgba(0, 0, 0, 0.65) 74%,
+    transparent 96%
   );
   mask-image: radial-gradient(
-    ellipse 48% 49% at 50% 51%,
-    #000 44%,
-    rgba(0, 0, 0, 0.55) 70%,
-    transparent 93%
+    ellipse 50% 52% at 50% 50%,
+    #000 48%,
+    rgba(0, 0, 0, 0.65) 74%,
+    transparent 96%
   );
   user-select: none;
   pointer-events: none;
 }
 
-/* Curved teal eyelid shapes aligned over exact mascot eyes */
 .eyelid {
   position: absolute;
   border-radius: 50%;
@@ -81,7 +108,6 @@
   will-change: transform;
 }
 
-/* Exact coordinates derived from 720×821 mascot-hero.webp ASCII pixel map */
 .eyelidLeft {
   left: 37.2%;
   top: 29.4%;
@@ -100,17 +126,9 @@
 
 @media (prefers-reduced-motion: no-preference) {
   @keyframes glow-pulse {
-    0%,
-    100% {
-      transform: scale(0.96);
-      opacity: 0.78;
-    }
-    50% {
-      transform: scale(1.06);
-      opacity: 1;
-    }
+    0%, 100% { transform: scale(0.96); opacity: 0.78; }
+    50% { transform: scale(1.06); opacity: 1; }
   }
-
   .glow {
     animation: glow-pulse 7.5s ease-in-out infinite;
   }
@@ -118,12 +136,12 @@
 
 @media (min-width: 640px) {
   .stage {
-    width: 290px;
+    width: 310px;
   }
 }
 
 @media (min-width: 1024px) {
   .stage {
-    width: clamp(320px, 30vw, 390px);
+    width: clamp(330px, 30vw, 400px);
   }
 }

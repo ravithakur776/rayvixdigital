@@ -55,8 +55,9 @@
 .websiteCard {
   background-color: var(--dm-surface);
   border: 1px solid var(--dm-border-gold);
-  border-radius: var(--radius-sm);
-  padding: clamp(1.5rem, 3.5vw, 2.75rem);
+  border-radius: var(--radius-card);
+  box-shadow: var(--dm-shadow-card);
+  padding: clamp(1.75rem, 3.5vw, 3rem);
   display: flex;
   flex-direction: column;
   gap: var(--space-8);
@@ -178,8 +179,9 @@
 .planCard {
   background-color: var(--dm-surface);
   border: 1px solid var(--dm-border);
-  border-radius: var(--radius-sm);
-  padding: clamp(1.5rem, 3vw, 2.5rem);
+  border-radius: var(--radius-card);
+  box-shadow: var(--dm-shadow-card);
+  padding: clamp(1.75rem, 3vw, 2.5rem);
   display: flex;
   flex-direction: column;
   gap: var(--space-6);
@@ -250,12 +252,12 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 48px;
-  padding: 0 var(--space-6);
-  border-radius: var(--radius-sm);
+  min-height: 50px;
+  padding: 0 26px;
+  border-radius: var(--radius-full);
   font-size: var(--text-sm);
-  font-weight: var(--font-semibold);
-  letter-spacing: 0.04em;
+  font-weight: 600;
+  letter-spacing: 0.02em;
   text-decoration: none;
   transition:
     background-color var(--duration-fast) var(--ease-out),
@@ -264,27 +266,27 @@
 }
 
 .ctaPrimary {
-  background-color: var(--dm-gold);
-  color: var(--dm-bg);
-  border: 1px solid var(--dm-gold);
+  background-color: var(--dm-accent);
+  color: var(--dm-accent-fg);
+  border: 1px solid var(--dm-accent);
 }
 
 .ctaPrimary:hover {
-  background-color: var(--dm-gold-hover);
-  border-color: var(--dm-gold-hover);
-  color: var(--dm-bg);
+  background-color: var(--dm-accent-hover);
+  border-color: var(--dm-accent-hover);
+  color: var(--dm-accent-fg);
 }
 
 .ctaSecondary {
   background-color: transparent;
   color: var(--dm-text-primary);
-  border: 1px solid var(--dm-border-gold);
+  border: 1px solid var(--dm-border-strong);
 }
 
 .ctaSecondary:hover {
-  background-color: var(--dm-gold);
-  border-color: var(--dm-gold);
-  color: var(--dm-bg);
+  background-color: var(--dm-accent);
+  border-color: var(--dm-accent);
+  color: var(--dm-accent-fg);
 }
 
 .textLink {

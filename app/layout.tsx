@@ -60,7 +60,10 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0B090A",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#FBF7F2" },
+    { media: "(prefers-color-scheme: dark)", color: "#0B090A" },
+  ],
   width: "device-width",
   initialScale: 1,
 };
@@ -100,6 +103,9 @@ const LOCAL_BUSINESS_SCHEMA = {
   ],
 };
 
+// Tiny synchronous FOUC-prevention script (runs before first paint)
+const THEME_INIT_SCRIPT = `(function(){try{var s=localStorage.getItem("color-scheme");var m=document.querySelector('meta[name="color-scheme"]');var d=s==="dark"||(!s&&window.matchMedia("(prefers-color-scheme: dark)").matches);var t=s==="light"?"light":d?"dark":"light";document.documentElement.setAttribute("data-theme",t);if(m)m.setAttribute("content",s||"light dark");}catch(e){}})();`;
+
 export default function RootLayout({
   children,
 }: {
@@ -110,9 +116,13 @@ export default function RootLayout({
       lang="en"
       className={`${playfairDisplay.variable} ${inter.variable} ${jetbrainsMono.variable}`}
       data-scroll-behavior="smooth"
+      suppressHydrationWarning
     >
+      <head>
+        <meta name="color-scheme" content="light dark" />
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      </head>
       <body>
-        {/* LocalBusiness structured data for Mathura, Agra & Noida */}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -120,7 +130,6 @@ export default function RootLayout({
           }}
         />
 
-        {/* Google Analytics 4 (loads only when NEXT_PUBLIC_GA_MEASUREMENT_ID is set) */}
         {GA_ID && (
           <>
             <Script
@@ -138,35 +147,22 @@ export default function RootLayout({
           </>
         )}
 
-        {/* Skip to main content — accessibility */}
         <a href="#main-content" className="skip-link">
           Skip to main content
         </a>
 
-        {/* Global Sticky Header */}
         <Header />
 
-        {/* Main Content Area */}
         <main id="main-content" tabIndex={-1}>
           {children}
         </main>
 
-        {/* Global Editorial Footer */}
         <Footer />
 
-        {/* Sticky WhatsApp Action (mobile-safe, all pages) */}
         <WhatsAppFloat />
-
-        {/* Once-only scroll reveal observer */}
         <ScrollReveal />
-
-        {/* First-visit RV brand flash (max 600ms, skippable) */}
         <BrandFlash />
-
-        {/* Route transition maroon curtain wipe (500ms) */}
         <PageTransitionCurtain />
-
-        {/* Desktop custom cursor accent (native cursor stays visible) */}
         <CustomCursor />
       </body>
     </html>

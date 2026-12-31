@@ -1,16 +1,15 @@
-/* Flat near-black with ultra-subtle film grain */
+/* Problem — Clean Light/Dark Section with Sticky BEFORE/AFTER Google Card */
 .section {
   position: relative;
-  background-color: #090708;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
-  padding-block: clamp(4rem, 7vw, 6rem);
+  background-color: var(--dm-bg);
+  padding-block: var(--section-pad);
   overflow-x: clip;
 }
 
 .split {
   display: grid;
   grid-template-columns: 1fr;
-  gap: clamp(2rem, 4vw, 3.5rem);
+  gap: clamp(2.5rem, 4.5vw, 4.5rem);
   align-items: start;
 }
 
@@ -18,72 +17,54 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-}
-
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-3);
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  font-weight: 500;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--dm-gold);
-  margin: 0 0 var(--space-4) 0;
-}
-
-.eyebrowLine {
-  width: 24px;
-  height: 1px;
-  background-color: var(--dm-gold);
+  gap: var(--space-4);
 }
 
 .heading {
   font-family: var(--dm-font-display);
-  font-size: clamp(2.15rem, 4.4vw, 3.75rem);
-  font-weight: var(--font-bold);
-  line-height: 1.06;
-  letter-spacing: -0.03em;
+  font-size: clamp(2.2rem, 4.4vw, 3.65rem);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.036em;
   color: var(--dm-text-primary);
-  margin: 0 0 var(--space-4) 0;
+  margin: 0;
   max-width: 14ch;
 }
 
 .lead {
-  font-size: var(--text-base);
-  line-height: 1.6;
+  font-size: clamp(1.02rem, 1.25vw, 1.1rem);
+  line-height: 1.65;
   color: var(--dm-text-body);
   max-width: 44ch;
-  margin: 0 0 var(--space-6) 0;
+  margin: 0 0 var(--space-2) 0;
 }
 
-/* Before -> After Google Listing Card */
+/* Clean BEFORE -> AFTER Google Listing Card */
 .mockCard {
   width: 100%;
-  max-width: 430px;
-  padding: 20px;
-  background-color: rgba(18, 14, 15, 0.92);
-  border: 1px dashed rgba(154, 48, 66, 0.55);
-  border-radius: var(--radius-sm);
+  max-width: 440px;
+  padding: 24px;
+  background-color: var(--dm-surface);
+  border: 1px dashed var(--dm-problem-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--dm-shadow-card);
   transition:
-    border-color 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.45s var(--ease-out),
     background-color 0.45s ease,
     box-shadow 0.45s ease;
 }
 
 .mockCardAfter {
   border-style: solid;
-  border-color: var(--dm-gold);
-  background: linear-gradient(155deg, rgba(64, 16, 26, 0.42) 0%, rgba(18, 14, 16, 0.96) 72%);
-  box-shadow: 0 22px 46px -22px rgba(223, 201, 171, 0.28);
+  border-color: var(--dm-gold-bright);
+  box-shadow: var(--dm-shadow-card-hover);
 }
 
 .mockTop {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 12px;
+  margin-bottom: 14px;
 }
 
 .mockPin {
@@ -92,106 +73,94 @@
   transition: color 0.35s ease;
 }
 
-.mockCardAfter .mockPin {
-  color: var(--dm-gold);
-}
+.mockCardAfter .mockPin { color: var(--dm-gold-bright); }
 
 .mockBadge {
   font-family: var(--font-mono);
   font-size: 0.65rem;
   font-weight: 600;
-  letter-spacing: 0.12em;
-  color: #e0919e;
-  background-color: rgba(116, 26, 40, 0.32);
-  border: 1px solid rgba(154, 48, 66, 0.5);
-  padding: 3px 8px;
-  border-radius: var(--radius-sm);
-  transition: all 0.35s ease;
+  letter-spacing: 0.1em;
+  color: var(--dm-problem-accent);
+  background-color: var(--dm-problem-bg);
+  border: 1px solid var(--dm-problem-border);
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
 }
 
 .mockCardAfter .mockBadge {
-  color: var(--dm-bg);
-  background-color: var(--dm-gold);
-  border-color: var(--dm-gold);
+  color: var(--dm-accent-fg);
+  background-color: var(--dm-accent);
+  border-color: var(--dm-accent);
 }
 
 .mockName {
   font-family: var(--font-body);
-  font-size: 1.05rem;
-  font-weight: 600;
-  color: #b5aca6;
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: var(--dm-text-muted);
   margin: 0 0 8px 0;
-  transition: color 0.35s ease;
 }
 
-.mockCardAfter .mockName {
-  color: var(--dm-text-primary);
-}
+.mockCardAfter .mockName { color: var(--dm-text-primary); }
 
 .mockStarsRow {
   display: flex;
   align-items: center;
   gap: 8px;
-  margin-bottom: 14px;
+  margin-bottom: 16px;
 }
 
 .mockStars {
   display: inline-flex;
   gap: 2px;
-  color: #463f40;
+  color: var(--dm-border-strong);
   transition: color 0.4s ease;
 }
 
-.mockStarsGold {
-  color: #dfc9ab;
-}
+.mockStarsGold { color: var(--dm-gold-bright); }
 
 .mockNoReviews {
   font-family: var(--font-mono);
   font-size: 0.72rem;
-  color: #d68e9b;
-  transition: color 0.35s ease;
+  color: var(--dm-problem-accent);
 }
 
-.mockCardAfter .mockNoReviews {
-  color: var(--dm-gold);
-}
+.mockCardAfter .mockNoReviews { color: var(--dm-gold); }
 
-/* 3 photo slots that light up in AFTER state */
 .mockPhotos {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 8px;
-  margin-bottom: 14px;
+  margin-bottom: 16px;
 }
 
 .mockPhotos span {
-  height: 44px;
-  border-radius: var(--radius-sm);
-  background-color: rgba(244, 239, 230, 0.05);
-  border: 1px solid rgba(244, 239, 230, 0.08);
-  transition: all 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  height: 52px;
+  border-radius: 12px;
+  background-color: var(--dm-bg-deep);
+  border: 1px solid var(--dm-border);
+  transition: all 0.45s var(--ease-out);
 }
 
 .mockPhotosOn span:nth-child(1) {
-  background: linear-gradient(135deg, #5a1b28 0%, #241116 100%);
-  border-color: rgba(223, 201, 171, 0.4);
+  background: linear-gradient(135deg, #5c1a24 0%, #3a0e15 100%);
+  border-color: var(--dm-border-gold);
 }
 .mockPhotosOn span:nth-child(2) {
-  background: linear-gradient(135deg, #3f2d22 0%, #171210 100%);
-  border-color: rgba(223, 201, 171, 0.4);
+  background: linear-gradient(135deg, #8a690e 0%, #523d07 100%);
+  border-color: var(--dm-border-gold);
   transition-delay: 80ms;
 }
 .mockPhotosOn span:nth-child(3) {
-  background: linear-gradient(135deg, #1b3d4a 0%, #11181c 100%);
-  border-color: rgba(223, 201, 171, 0.4);
+  background: linear-gradient(135deg, #164e63 0%, #0c2c38 100%);
+  border-color: var(--dm-border-gold);
   transition-delay: 160ms;
 }
 
 .mockActions {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 8px;
 }
 
 .mockDisabledBtn,
@@ -199,46 +168,45 @@
 .mockCallBtn {
   font-family: var(--font-mono);
   font-size: 0.7rem;
-  padding: 5px 10px;
-  border-radius: var(--radius-sm);
-  transition: all 0.35s ease;
+  padding: 6px 12px;
+  border-radius: var(--radius-full);
 }
 
 .mockDisabledBtn {
-  color: #a39a94;
-  border: 1px solid rgba(244, 239, 230, 0.12);
-  background-color: rgba(244, 239, 230, 0.03);
+  color: var(--dm-text-muted);
+  border: 1px solid var(--dm-border);
+  background-color: var(--dm-bg);
 }
 
 .mockOkBtn {
   color: var(--dm-text-primary);
   border: 1px solid var(--dm-border-gold);
-  background-color: rgba(223, 201, 171, 0.08);
+  background-color: var(--dm-gold-subtle);
 }
 
 .mockCallBtn {
-  color: var(--dm-bg);
-  background-color: var(--dm-gold);
-  border: 1px solid var(--dm-gold);
+  color: var(--dm-accent-fg);
+  background-color: var(--dm-accent);
+  border: 1px solid var(--dm-accent);
   font-weight: 600;
 }
 
 .toggleBtn {
-  margin-top: 14px;
+  margin-top: 16px;
   width: 100%;
-  min-height: 40px;
+  min-height: 44px;
   font-family: var(--font-mono);
   font-size: 0.72rem;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--dm-gold);
+  color: var(--dm-accent);
   border: 1px solid var(--dm-border-gold);
-  border-radius: var(--radius-sm);
-  background-color: rgba(223, 201, 171, 0.06);
+  border-radius: var(--radius-full);
+  background-color: var(--dm-gold-subtle);
   cursor: pointer;
 }
 
-/* Right cards */
+/* Right Hairline Cards */
 .cards {
   display: flex;
   flex-direction: column;
@@ -249,39 +217,39 @@
   display: grid;
   grid-template-columns: 44px 1fr;
   gap: var(--space-4);
-  padding: clamp(1.5rem, 2.8vw, 2.25rem);
-  background-color: rgba(22, 13, 16, 0.8);
-  border: 1px solid rgba(154, 48, 66, 0.25);
-  border-left: 2px solid rgba(154, 48, 66, 0.75);
-  border-radius: var(--radius-sm);
-  transition: border-color var(--duration-fast) var(--ease-out);
+  padding: clamp(1.75rem, 3vw, 2.5rem);
+  background-color: var(--dm-surface);
+  border: 1px solid var(--dm-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--dm-shadow-card);
+  transition: border-color var(--duration-fast) var(--ease-out), transform var(--duration-fast) var(--ease-out);
 }
 
 .card:hover {
-  border-color: rgba(154, 48, 66, 0.55);
-  border-left-color: #e0919e;
+  border-color: var(--dm-border-gold);
+  transform: translateY(-2px);
 }
 
 .number {
   font-family: var(--font-mono);
-  font-size: var(--text-xs);
+  font-size: 0.78rem;
   font-weight: 600;
   letter-spacing: 0.14em;
-  color: #e0919e;
+  color: var(--dm-gold);
   padding-top: 4px;
 }
 
 .rowTitle {
   font-family: var(--font-body);
-  font-size: clamp(1.18rem, 1.8vw, 1.4rem);
-  font-weight: 600;
+  font-size: clamp(1.22rem, 1.8vw, 1.48rem);
+  font-weight: 700;
   color: var(--dm-text-primary);
   margin: 0 0 8px 0;
 }
 
 .rowDescription {
   font-size: var(--text-base);
-  line-height: 1.6;
+  line-height: 1.65;
   color: var(--dm-text-body);
   margin: 0;
 }
@@ -297,12 +265,6 @@
     top: calc(var(--header-total-height-scrolled, 69px) + 32px);
   }
 
-  .toggleBtn {
-    display: none;
-  }
-
-  .cards {
-    gap: var(--space-8);
-    padding-block: 2rem;
-  }
+  .toggleBtn { display: none; }
+  .cards { gap: var(--space-6); padding-block: 1rem; }
 }

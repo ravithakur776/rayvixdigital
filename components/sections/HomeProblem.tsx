@@ -64,13 +64,11 @@ export function HomeProblem() {
         <div className={styles.split}>
           {/* Left pinned column on desktop: Headline + Before/After Mock Google Listing */}
           <div className={styles.leftCol}>
-            <p className={styles.eyebrow} data-reveal="">
-              <span aria-hidden="true">02</span>
-              <span className={styles.eyebrowLine} aria-hidden="true" />
-              <span>The Problem</span>
+            <p className="eyebrow-pill" data-reveal="">
+              02 · The Problem
             </p>
             <h2 className={styles.heading} data-reveal="">
-              Your shop is good. Online, nobody can see it.
+              Your shop is good. Online, nobody can <em>see it.</em>
             </h2>
             <p className={styles.lead} data-reveal="">
               Most customers check Google before they ever pick up the phone or

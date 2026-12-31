@@ -1,22 +1,21 @@
 .section {
-  background-color: #0b090a;
-  padding-block: clamp(2.5rem, 5vw, 4rem);
-  border-top: 1px solid var(--dm-border);
-  overflow-x: clip;
+  background-color: var(--dm-bg);
+  padding-block: clamp(3.5rem, 6vw, 5.5rem);
 }
 
 .grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: var(--space-5);
+  gap: var(--space-6);
 }
 
 .sampleCard,
 .mapCard {
-  background-color: #110d0f;
-  border: 1px solid var(--dm-border-gold);
-  border-radius: var(--radius-sm);
-  padding: clamp(1.5rem, 3vw, 2.25rem);
+  background-color: var(--dm-surface);
+  border: 1px solid var(--dm-border);
+  border-radius: var(--radius-card);
+  padding: clamp(1.75rem, 3vw, 2.5rem);
+  box-shadow: var(--dm-shadow-card);
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
@@ -24,26 +23,29 @@
 
 .topRow {
   display: flex;
-  align-items: center;
   flex-wrap: wrap;
+  align-items: center;
   gap: 10px;
 }
 
 .sampleBadge {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: var(--radius-full);
+  background-color: var(--dm-accent);
+  color: var(--dm-accent-fg);
   font-family: var(--font-mono);
-  font-size: 0.66rem;
+  font-size: 0.68rem;
   font-weight: 600;
-  letter-spacing: 0.14em;
-  color: var(--dm-bg);
-  background-color: var(--dm-gold);
-  padding: 3px 8px;
-  border-radius: var(--radius-sm);
+  letter-spacing: 0.12em;
 }
 
 .sampleMeta,
 .mapEyebrow {
   font-family: var(--font-mono);
   font-size: 0.72rem;
+  font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--dm-gold);
@@ -52,53 +54,50 @@
 .heading,
 .mapHeading {
   font-family: var(--dm-font-display);
-  font-size: clamp(1.45rem, 2.6vw, 2.05rem);
-  line-height: 1.12;
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
   color: var(--dm-text-primary);
   margin: 0;
 }
 
 .checks {
-  list-style: none;
-  padding: 0;
-  margin: 0;
   display: flex;
   flex-direction: column;
   gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 .checks li {
   display: grid;
-  grid-template-columns: 34px 1fr;
-  gap: 10px;
-  padding-top: 12px;
-  border-top: 1px solid rgba(244, 239, 230, 0.08);
+  grid-template-columns: 32px 1fr;
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1px solid var(--dm-border);
 }
 
 .num {
   font-family: var(--font-mono);
-  font-size: 0.74rem;
+  font-size: 0.76rem;
+  font-weight: 600;
   color: var(--dm-gold);
   padding-top: 2px;
 }
 
 .checks strong {
   display: block;
-  font-family: var(--font-body);
-  font-size: var(--text-sm);
+  font-size: 0.98rem;
+  font-weight: 600;
   color: var(--dm-text-primary);
-  margin-bottom: 2px;
+  margin-bottom: 4px;
 }
 
-.checks p {
-  font-size: 0.88rem;
-  line-height: 1.5;
-  color: var(--dm-text-body);
-  margin: 0;
-}
-
+.checks p,
 .mapDesc {
-  font-size: var(--text-sm);
+  font-size: 0.94rem;
   line-height: 1.6;
   color: var(--dm-text-body);
   margin: 0;
@@ -106,14 +105,10 @@
 
 .routeMap {
   margin-top: auto;
-  padding: 14px;
-  border-radius: var(--radius-sm);
-  background: radial-gradient(
-    ellipse 80% 70% at 15% 65%,
-    rgba(74, 14, 23, 0.45) 0%,
-    rgba(10, 8, 9, 0.9) 75%
-  );
-  border: 1px solid rgba(223, 201, 171, 0.2);
+  border-radius: 18px;
+  background: var(--dm-panel-bg-gradient);
+  border: 1px solid var(--dm-panel-border);
+  padding: 18px;
 }
 
 .routeSvg {
@@ -125,14 +120,14 @@
 .responseNote {
   font-family: var(--font-mono);
   font-size: 0.72rem;
-  letter-spacing: 0.06em;
-  color: var(--dm-gold);
+  letter-spacing: 0.04em;
+  color: var(--dm-text-muted);
   margin: 0;
 }
 
-@media (min-width: 960px) {
+@media (min-width: 900px) {
   .grid {
     grid-template-columns: 1.15fr 0.85fr;
-    gap: var(--space-6);
+    gap: var(--space-8);
   }
 }

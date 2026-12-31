@@ -1,27 +1,21 @@
-/* ============================================================
-   RAYVIX DIGITAL — Unified Global Footer (Dark-Minimal)
-   ============================================================ */
+/* Unified Global Footer — Light-First + Dark Mode */
 
 .footer {
-  background-color: #080607;
-  background-image: radial-gradient(
-    ellipse 70% 40% at 50% 0%,
-    rgba(92, 20, 32, 0.28) 0%,
-    transparent 70%
-  );
+  background-color: var(--dm-bg-deep);
+  background-image: var(--dm-maroon-glow-section);
   color: var(--dm-text-body);
-  border-top: 1px solid rgba(223, 201, 171, 0.16);
+  border-top: 1px solid var(--dm-border);
   overflow: hidden;
 }
 
 .mainFooter {
-  padding-block: var(--space-16);
+  padding-block: clamp(4rem, 7vw, 5.5rem);
 }
 
 .grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: var(--space-12);
+  gap: var(--space-10);
 }
 
 .brandCol {
@@ -33,43 +27,47 @@
 .brandDescription {
   color: var(--dm-text-body);
   font-size: var(--text-sm);
-  line-height: var(--leading-normal);
-  max-width: 38ch;
-  margin-top: var(--space-1);
+  line-height: 1.65;
+  max-width: 36ch;
 }
 
 .statusIndicator {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-2);
-  margin-top: var(--space-1);
-  font-size: var(--text-xs);
-  color: var(--dm-text-muted);
+  gap: 8px;
+  padding: 6px 12px;
+  width: fit-content;
+  border-radius: var(--radius-full);
+  background-color: var(--dm-pill-bg);
+  border: 1px solid var(--dm-pill-border);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--dm-pill-text);
   letter-spacing: 0.04em;
 }
 
 .statusDot {
   width: 6px;
   height: 6px;
-  background-color: var(--dm-gold);
+  background-color: var(--dm-gold-bright);
   border-radius: 50%;
   flex-shrink: 0;
 }
 
 .colHeading {
-  font-family: var(--dm-font-display);
-  font-size: var(--text-xs);
-  font-weight: var(--font-semibold);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
   color: var(--dm-gold);
   text-transform: uppercase;
   letter-spacing: 0.16em;
-  margin-bottom: var(--space-6);
+  margin-bottom: var(--space-5);
 }
 
 .linkList {
   display: flex;
   flex-direction: column;
-  gap: var(--space-3);
+  gap: 10px;
 }
 
 .footerLink {
@@ -77,12 +75,10 @@
   font-size: var(--text-sm);
   text-decoration: none;
   transition: color var(--duration-fast) var(--ease-out);
-  display: inline-flex;
-  align-items: center;
 }
 
 .footerLink:hover {
-  color: var(--dm-text-primary);
+  color: var(--dm-accent);
 }
 
 .connectCol {
@@ -96,34 +92,33 @@
   font-size: var(--text-sm);
   color: var(--dm-text-primary);
   text-decoration: none;
-  font-weight: var(--font-medium);
+  font-weight: 600;
   border-bottom: 1px solid var(--dm-border-gold);
   padding-bottom: 2px;
   width: fit-content;
-  transition: color var(--duration-fast) var(--ease-out);
 }
 
 .connectEmail:hover {
-  color: var(--dm-gold);
+  color: var(--dm-accent);
 }
 
 .socialRow {
   display: flex;
   align-items: center;
-  gap: var(--space-3);
-  margin-top: var(--space-2);
+  gap: 10px;
+  margin-top: var(--space-1);
 }
 
 .socialButton {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 38px;
-  height: 38px;
-  border-radius: var(--radius-sm);
-  background-color: transparent;
-  border: 1px solid var(--dm-border);
-  color: var(--dm-text-body);
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-full);
+  background-color: var(--dm-surface);
+  border: 1px solid var(--dm-border-strong);
+  color: var(--dm-text-primary);
   transition:
     border-color var(--duration-fast) var(--ease-out),
     color var(--duration-fast) var(--ease-out),
@@ -132,9 +127,8 @@
 }
 
 .socialButton:hover {
-  background-color: var(--dm-surface);
-  border-color: var(--dm-gold);
-  color: var(--dm-gold);
+  border-color: var(--dm-accent);
+  color: var(--dm-accent);
 }
 
 .bottomBar {
@@ -146,7 +140,7 @@
 .wordmarkBand {
   width: 100%;
   text-align: center;
-  padding: 0 12px calc(76px + env(safe-area-inset-bottom));
+  padding: 6px 12px calc(76px + env(safe-area-inset-bottom));
   overflow: hidden;
   pointer-events: none;
   user-select: none;
@@ -155,11 +149,11 @@
 .wordmarkText {
   display: block;
   font-family: var(--dm-font-display);
-  font-size: clamp(4.2rem, 19vw, 14rem);
-  font-weight: var(--font-bold);
+  font-size: clamp(4.2rem, 19vw, 13.5rem);
+  font-weight: 700;
   letter-spacing: 0.14em;
-  line-height: 0.85;
-  color: rgba(244, 239, 230, 0.15);
+  line-height: 0.84;
+  color: var(--dm-wordmark-color);
 }
 
 .bottomInner {
@@ -185,35 +179,33 @@
   font-size: var(--text-xs);
   color: var(--dm-text-muted);
   text-decoration: none;
-  transition: color var(--duration-fast) var(--ease-out);
 }
 
 .legalLink:hover {
-  color: var(--dm-text-primary);
+  color: var(--dm-accent);
 }
 
 .backToTopButton {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-2);
+  gap: 8px;
   font-size: var(--text-xs);
+  font-weight: 500;
   color: var(--dm-text-primary);
-  background: transparent;
+  background: var(--dm-surface);
   border: 1px solid var(--dm-border-strong);
-  padding: var(--space-2) var(--space-4);
-  border-radius: var(--radius-sm);
+  padding: 8px 16px;
+  border-radius: var(--radius-full);
   cursor: pointer;
   min-height: 38px;
   transition:
     border-color var(--duration-fast) var(--ease-out),
-    color var(--duration-fast) var(--ease-out),
-    background-color var(--duration-fast) var(--ease-out);
+    color var(--duration-fast) var(--ease-out);
 }
 
 .backToTopButton:hover {
-  background: var(--dm-surface);
-  border-color: var(--dm-gold);
-  color: var(--dm-gold);
+  border-color: var(--dm-accent);
+  color: var(--dm-accent);
 }
 
 .featherIcon {

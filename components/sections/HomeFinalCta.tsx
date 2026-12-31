@@ -1,8 +1,8 @@
 "use client";
 
 import React, { useEffect, useRef } from "react";
+import Image from "next/image";
 import { Button } from "@/components/ui/Button";
-import { Logo } from "@/components/ui/Logo";
 import { MagneticButton } from "@/components/motion/MagneticButton";
 import { STUDIO_TOUCHPOINTS, FREE_CHECK_WHATSAPP_URL } from "@/lib/contact-data";
 import { isDesktopFinePointer, prefersReducedMotion } from "@/lib/motion";
@@ -26,7 +26,7 @@ export function HomeFinalCta() {
       const rect = section.getBoundingClientRect();
       const x = ((e.clientX - rect.left) / Math.max(rect.width, 1)) * 100;
       const y = ((e.clientY - rect.top) / Math.max(rect.height, 1)) * 100;
-      glow.style.background = `radial-gradient(ellipse 52% 58% at ${x.toFixed(1)}% ${y.toFixed(1)}%, rgba(116, 26, 40, 0.5) 0%, rgba(74, 14, 23, 0.18) 45%, transparent 74%)`;
+      glow.style.background = `radial-gradient(ellipse 46% 52% at ${x.toFixed(1)}% ${y.toFixed(1)}%, rgba(92, 26, 36, 0.16) 0%, rgba(201, 162, 39, 0.08) 45%, transparent 74%)`;
     };
 
     section.addEventListener("pointermove", onMove, { passive: true });
@@ -43,16 +43,19 @@ export function HomeFinalCta() {
       <div ref={glowRef} className={styles.glow} aria-hidden="true" />
       <div className="container">
         <div className={styles.inner} data-reveal="">
-          <div className={styles.crestWrap} aria-hidden="true">
-            <span className={styles.crestRing} />
-            <Logo layout="monogram" variant="dark" size="lg" withLink={false} />
+          {/* Unique peacock pose (mascot-peek-v2.webp — distinct from Hero & Concept Banner!) */}
+          <div className={styles.mascotMedallion}>
+            <Image
+              src="/images/mascot-peek-v2.webp"
+              alt="Rayvix Digital mascot"
+              width={256}
+              height={256}
+              sizes="112px"
+              className={styles.mascotImg}
+            />
           </div>
 
-          <p className={styles.eyebrow}>
-            <span aria-hidden="true">09</span>
-            <span className={styles.eyebrowLine} aria-hidden="true" />
-            <span>Free Presence Check</span>
-          </p>
+          <p className="eyebrow-pill">09 · Free Presence Check</p>
 
           <h2
             className={styles.heading}
@@ -60,12 +63,11 @@ export function HomeFinalCta() {
           >
             {CTA_WORDS.map((word, idx) => (
               <React.Fragment key={word}>
-                <span
-                  className={styles.word}
-                  style={{ animationDelay: `${idx * 45}ms` }}
-                >
-                  {word}
-                </span>
+                {word === "WhatsApp." ? (
+                  <em className={styles.italicWord}>{word}</em>
+                ) : (
+                  <span className={styles.word}>{word}</span>
+                )}
                 {idx < CTA_WORDS.length - 1 ? " " : ""}
               </React.Fragment>
             ))}
@@ -78,12 +80,11 @@ export function HomeFinalCta() {
           </p>
 
           <div className={styles.actions}>
-            <MagneticButton strength={12} className={styles.pulseWrap}>
+            <MagneticButton strength={12} radius={80}>
               <Button
                 href={FREE_CHECK_WHATSAPP_URL}
                 variant="primary"
                 size="lg"
-                className={styles.goldFloodBtn}
                 icon={
                   <svg
                     width="16"
@@ -114,13 +115,9 @@ export function HomeFinalCta() {
           </p>
 
           <div className={styles.contactLine}>
-            <a href={`tel:${STUDIO_TOUCHPOINTS.phoneRaw}`}>
-              {STUDIO_TOUCHPOINTS.phone}
-            </a>
+            <a href={`tel:${STUDIO_TOUCHPOINTS.phoneRaw}`}>{STUDIO_TOUCHPOINTS.phone}</a>
             <span aria-hidden="true">·</span>
-            <a href={`mailto:${STUDIO_TOUCHPOINTS.email}`}>
-              {STUDIO_TOUCHPOINTS.email}
-            </a>
+            <a href={`mailto:${STUDIO_TOUCHPOINTS.email}`}>{STUDIO_TOUCHPOINTS.email}</a>
             <span aria-hidden="true">·</span>
             <span>Mathura, Agra &amp; Noida</span>
           </div>

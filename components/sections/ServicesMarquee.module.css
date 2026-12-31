@@ -1,35 +1,17 @@
 .strip {
   position: relative;
   width: 100%;
-  background: linear-gradient(
-    90deg,
-    rgba(20, 8, 12, 0.98) 0%,
-    rgba(52, 13, 21, 0.72) 50%,
-    rgba(20, 8, 12, 0.98) 100%
-  );
-  border-top: 1px solid rgba(223, 201, 171, 0.2);
-  border-bottom: 1px solid rgba(223, 201, 171, 0.2);
+  background-color: var(--dm-bg);
+  border-bottom: 1px solid var(--dm-border);
   overflow: hidden;
-  padding-block: 19px;
+  padding-block: 20px;
 }
 
 .viewport {
   width: 100%;
   overflow: hidden;
-  -webkit-mask-image: linear-gradient(
-    to right,
-    transparent,
-    #000 7%,
-    #000 93%,
-    transparent
-  );
-  mask-image: linear-gradient(
-    to right,
-    transparent,
-    #000 7%,
-    #000 93%,
-    transparent
-  );
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
 }
 
 .track {
@@ -46,9 +28,9 @@
 
 .item {
   font-family: var(--dm-font-display);
-  font-size: clamp(0.95rem, 1.45vw, 1.15rem);
-  font-weight: var(--font-semibold);
-  letter-spacing: 0.16em;
+  font-size: clamp(0.92rem, 1.4vw, 1.12rem);
+  font-weight: 600;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--dm-text-primary);
   white-space: nowrap;
@@ -56,40 +38,16 @@
 }
 
 .feather {
-  color: var(--dm-gold);
+  color: var(--dm-gold-bright);
   flex-shrink: 0;
-  opacity: 0.9;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  @keyframes marquee-scroll {
-    from {
-      transform: translate3d(0, 0, 0);
-    }
-    to {
-      transform: translate3d(-50%, 0, 0);
-    }
-  }
-
-  .track {
-    will-change: transform;
-  }
+  .track { will-change: transform; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .viewport {
-    -webkit-mask-image: none;
-    mask-image: none;
-  }
-
-  .track {
-    width: 100%;
-    justify-content: center;
-    flex-wrap: wrap;
-    row-gap: 10px;
-  }
-
-  .group[aria-hidden="true"] {
-    display: none;
-  }
+  .viewport { -webkit-mask-image: none; mask-image: none; }
+  .track { width: 100%; justify-content: center; flex-wrap: wrap; row-gap: 10px; }
+  .group[aria-hidden="true"] { display: none; }
 }

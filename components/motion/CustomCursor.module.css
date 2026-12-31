@@ -26,7 +26,7 @@
   margin-left: -3px;
   margin-top: -3px;
   border-radius: 50%;
-  background-color: var(--dm-gold);
+  background-color: var(--dm-gold-bright);
 }
 
 .ring {
@@ -35,7 +35,7 @@
   margin-left: -17px;
   margin-top: -17px;
   border-radius: 50%;
-  border: 1px solid rgba(223, 201, 171, 0.52);
+  border: 1px solid var(--dm-gold-bright);
   background-color: transparent;
   transition:
     opacity 0.2s ease,
@@ -52,13 +52,13 @@
 }
 
 .ring[data-mode="active"] {
-  width: 66px;
-  height: 66px;
-  margin-left: -33px;
-  margin-top: -33px;
-  border-color: var(--dm-gold);
-  background-color: rgba(11, 9, 10, 0.86);
-  backdrop-filter: blur(4px);
+  width: 68px;
+  height: 68px;
+  margin-left: -34px;
+  margin-top: -34px;
+  border-color: var(--dm-gold-bright);
+  background-color: var(--dm-panel-bg);
+  box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.35);
 }
 
 .label {
@@ -67,5 +67,5 @@
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--dm-gold);
+  color: var(--dm-panel-gold);
 }

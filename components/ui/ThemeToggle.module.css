@@ -1,0 +1,41 @@
+.toggleBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--dm-border-strong);
+  background-color: var(--dm-surface);
+  color: var(--dm-text-primary);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition:
+    border-color var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out);
+}
+
+.toggleBtn:hover {
+  border-color: var(--dm-gold-bright);
+  color: var(--dm-accent);
+  transform: scale(1.04);
+}
+
+.toggleBtn:focus-visible {
+  outline: 2px solid var(--dm-gold-bright);
+  outline-offset: 2px;
+}
+
+/* Pure CSS icon swap synced to data-theme + OS preference (zero hydration flash) */
+.iconMoon { display: inline-flex; }
+.iconSun { display: none; }
+
+:global(:root[data-theme="dark"]) .iconMoon { display: none; }
+:global(:root[data-theme="dark"]) .iconSun { display: inline-flex; }
+
+@media (prefers-color-scheme: dark) {
+  :global(:root:not([data-theme="light"])) .iconMoon { display: none; }
+  :global(:root:not([data-theme="light"])) .iconSun { display: inline-flex; }
+}

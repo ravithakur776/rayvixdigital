@@ -4,7 +4,8 @@
   -webkit-overflow-scrolling: touch;
   overscroll-behavior-x: contain;
   border: 1px solid var(--dm-border);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-card);
+  box-shadow: var(--dm-shadow-card);
   background-color: var(--dm-surface);
 }
 

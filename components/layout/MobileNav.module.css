@@ -1,11 +1,10 @@
-/* ============================================================
-   RAYVIX DIGITAL — Mobile Navigation Drawer (Dark-Minimal)
-   ============================================================ */
+/* Mobile Navigation Drawer — Light-First + Dark Mode */
 
 .overlay {
   position: fixed;
   inset: 0;
-  background-color: rgba(0, 0, 0, 0.72);
+  background-color: rgba(16, 10, 12, 0.54);
+  backdrop-filter: blur(4px);
   z-index: var(--z-overlay);
   opacity: 0;
   pointer-events: none;
@@ -51,21 +50,18 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
-  border-radius: var(--radius-sm);
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-full);
   color: var(--dm-text-primary);
-  background: transparent;
+  background: var(--dm-surface);
   border: 1px solid var(--dm-border-strong);
-  transition: border-color var(--duration-fast) var(--ease-out),
-    color var(--duration-fast) var(--ease-out);
   cursor: pointer;
 }
 
 .closeButton:hover {
-  background: var(--dm-surface);
-  border-color: var(--dm-gold);
-  color: var(--dm-gold);
+  border-color: var(--dm-accent);
+  color: var(--dm-accent);
 }
 
 .navList {
@@ -75,75 +71,63 @@
   flex: 1;
 }
 
-.navItem {
-  list-style: none;
-}
+.navItem { list-style: none; }
 
 .navLink {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  min-height: 52px;
+  min-height: 54px;
   padding: var(--space-3) var(--space-1);
   font-family: var(--dm-font-display);
   font-size: var(--text-2xl);
-  font-weight: var(--font-semibold);
+  font-weight: 600;
   color: var(--dm-text-body);
   text-decoration: none;
   border-bottom: 1px solid var(--dm-border);
-  transition: color var(--duration-fast) var(--ease-out),
-    padding-left var(--duration-fast) var(--ease-out);
+  transition: color var(--duration-fast) var(--ease-out), padding-left var(--duration-fast) var(--ease-out);
 }
 
 .navLink:hover,
 .navLinkActive {
-  color: var(--dm-text-primary);
+  color: var(--dm-accent);
   padding-left: var(--space-2);
 }
 
 .navLinkNumber {
-  font-family: var(--dm-font-display);
+  font-family: var(--font-mono);
   font-size: var(--text-xs);
   color: var(--dm-gold);
-  font-weight: var(--font-semibold);
-  letter-spacing: 0.16em;
-  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  letter-spacing: 0.14em;
 }
 
 .drawerFooter {
   display: flex;
   flex-direction: column;
-  gap: var(--space-6);
+  gap: var(--space-5);
   padding-top: var(--space-6);
   border-top: 1px solid var(--dm-border);
 }
 
-.contactBlock {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
-}
+.contactBlock { display: flex; flex-direction: column; gap: 4px; }
 
 .contactLabel {
-  font-size: var(--text-xs);
-  font-weight: var(--font-semibold);
-  letter-spacing: 0.18em;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--dm-text-muted);
 }
 
 .contactEmail {
   font-size: var(--text-sm);
-  color: var(--dm-gold);
-  text-decoration: none;
-  font-weight: var(--font-medium);
+  color: var(--dm-accent);
+  font-weight: 600;
 }
 
-.socialRow {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-}
+.socialRow { display: flex; align-items: center; gap: 10px; }
 
 .socialIconLink {
   display: inline-flex;
@@ -151,16 +135,13 @@
   justify-content: center;
   width: 40px;
   height: 40px;
-  border-radius: var(--radius-sm);
-  background-color: transparent;
+  border-radius: var(--radius-full);
+  background-color: var(--dm-surface);
   border: 1px solid var(--dm-border-strong);
-  color: var(--dm-text-body);
-  transition: border-color var(--duration-fast) var(--ease-out),
-    color var(--duration-fast) var(--ease-out);
+  color: var(--dm-text-primary);
 }
 
 .socialIconLink:hover {
-  background-color: var(--dm-surface);
-  border-color: var(--dm-gold);
-  color: var(--dm-gold);
+  border-color: var(--dm-accent);
+  color: var(--dm-accent);
 }

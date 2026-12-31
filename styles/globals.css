@@ -1,5 +1,5 @@
 /* ============================================================
-   RAYVIX DIGITAL — Global Styles (Dark-Minimal System)
+   RAYVIX DIGITAL — Global Styles (Light-First + Dark Mode)
    ============================================================ */
 
 @import url("./variables.css");
@@ -14,20 +14,40 @@
 
 html {
   font-size: 100%;
-  color-scheme: dark;
   background-color: var(--dm-bg);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
   scroll-behavior: smooth;
   scroll-padding-top: var(--header-total-height-scrolled, 69px);
+  accent-color: var(--dm-accent);
+}
+
+/* Smooth 300ms color transition when toggling themes (never flashes on load) */
+html.theme-animating,
+html.theme-animating body,
+html.theme-animating header,
+html.theme-animating footer,
+html.theme-animating section,
+html.theme-animating article,
+html.theme-animating aside,
+html.theme-animating nav,
+html.theme-animating a,
+html.theme-animating button,
+html.theme-animating input,
+html.theme-animating select,
+html.theme-animating textarea {
+  transition:
+    background-color 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 300ms cubic-bezier(0.22, 1, 0.36, 1) !important;
 }
 
 body {
   font-family: var(--font-body);
   font-size: var(--text-base);
   font-weight: var(--font-regular);
-  line-height: 1.6;
+  line-height: 1.62;
   color: var(--dm-text-body);
   background-color: var(--dm-bg);
   overflow-x: hidden;
@@ -36,35 +56,44 @@ body {
 
 @media (max-width: 639px) {
   body {
-    padding-bottom: calc(64px + env(safe-area-inset-bottom));
+    padding-bottom: calc(68px + env(safe-area-inset-bottom));
   }
 }
 
-/* Typography — Serif strictly for large display headlines & pull-quotes */
+/* Typography — Bold grotesque sans headlines + ONE italic serif emotional word */
 h1,
 h2 {
   font-family: var(--dm-font-display);
   font-weight: var(--font-bold);
   line-height: var(--leading-tight);
   color: var(--dm-text-primary);
-  letter-spacing: -0.028em;
+  letter-spacing: -0.032em;
   text-wrap: balance;
 }
 
-/* Grotesque sans-serif for card titles, subheadings, UI */
+h1 em,
+h2 em,
+.serif-italic {
+  font-family: var(--font-display-italic);
+  font-style: italic;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--dm-italic-accent);
+}
+
 h3,
 h4,
 h5,
 h6 {
   font-family: var(--font-body);
   font-weight: var(--font-semibold);
-  line-height: 1.25;
+  line-height: 1.24;
   color: var(--dm-text-primary);
-  letter-spacing: -0.015em;
+  letter-spacing: -0.018em;
   text-wrap: balance;
 }
 
-/* Global mono utility & eyebrow label tone */
+/* Monospace eyebrows, badges & numeric labels */
 .text-label,
 [class*="eyebrow"],
 [class*="Eyebrow"],
@@ -72,23 +101,9 @@ h6 {
 [class*="badge"],
 [class*="Badge"],
 [class*="featuredTag"],
-[class*="number"],
-[class*="Number"],
 [class*="factLabel"],
 [class*="detailLabel"] {
   font-family: var(--font-mono);
-}
-
-/* Keep card titles clean grotesque sans across sections */
-[class*="cardTitle"],
-[class*="rowTitle"],
-[class*="termTitle"],
-[class*="audienceTitle"],
-[class*="faqQuestion"],
-[class*="planName"],
-[class*="unsureTitle"],
-[class*="yourBusinessTitle"] {
-  font-family: var(--font-body);
 }
 
 h1 { font-size: var(--text-5xl); }
@@ -111,12 +126,15 @@ a {
 }
 
 a:hover {
-  color: var(--dm-gold);
+  color: var(--dm-accent);
 }
 
 a:focus-visible,
-button:focus-visible {
-  outline: 2px solid var(--dm-gold);
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--dm-gold-bright);
   outline-offset: 3px;
   border-radius: var(--radius-sm);
 }
@@ -132,7 +150,6 @@ svg {
   height: auto;
 }
 
-/* Controls */
 input,
 button,
 textarea,
@@ -152,7 +169,7 @@ ol {
   list-style: none;
 }
 
-/* Container */
+/* Centred ~1280px container */
 .container {
   width: 100%;
   max-width: var(--content-width);
@@ -164,7 +181,33 @@ ol {
 .container--wide { max-width: var(--container-2xl); }
 .container--full { max-width: var(--container-max); }
 
-/* Utilities */
+/* Reusable Eyebrow Pill (Retrix clean hierarchy) */
+.eyebrow-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: var(--radius-full);
+  background-color: var(--dm-pill-bg);
+  border: 1px solid var(--dm-pill-border);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--dm-pill-text);
+  line-height: 1.2;
+}
+
+.eyebrow-pill::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--dm-gold-bright);
+  flex-shrink: 0;
+}
+
 .text-label {
   font-family: var(--font-mono);
   font-size: 0.72rem;
@@ -193,10 +236,10 @@ ol {
   left: var(--space-4);
   z-index: calc(var(--z-modal) + 100);
   padding: var(--space-3) var(--space-6);
-  background-color: var(--dm-surface);
-  color: var(--dm-text-primary);
-  border: 1px solid var(--dm-gold);
-  border-radius: var(--radius-sm);
+  background-color: var(--dm-accent);
+  color: var(--dm-accent-fg);
+  border: 1px solid var(--dm-gold-bright);
+  border-radius: var(--radius-full);
   font-family: var(--font-body);
   font-size: var(--text-sm);
   font-weight: var(--font-semibold);
@@ -208,9 +251,9 @@ ol {
 .skip-link:hover,
 .skip-link:focus,
 .skip-link:focus-visible {
-  color: var(--dm-text-primary);
+  color: var(--dm-accent-fg);
   transform: translateY(0);
-  outline: 2px solid var(--dm-gold);
+  outline: 2px solid var(--dm-gold-bright);
   outline-offset: 3px;
 }
 
@@ -218,11 +261,10 @@ main[tabindex="-1"]:focus {
   outline: none;
 }
 
-/* Dividers */
 .divider {
   width: 48px;
   height: 1px;
-  background-color: var(--dm-gold);
+  background-color: var(--dm-gold-bright);
   border: none;
 }
 
@@ -231,14 +273,14 @@ main[tabindex="-1"]:focus {
   background-color: var(--dm-border);
 }
 
-/* Selection & Scrollbar */
 ::selection {
-  background-color: var(--dm-gold);
-  color: var(--dm-bg);
+  background-color: var(--dm-accent);
+  color: var(--dm-accent-fg);
 }
 
+/* Adaptive Scrollbars */
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 9px;
 }
 
 ::-webkit-scrollbar-track {
@@ -246,40 +288,57 @@ main[tabindex="-1"]:focus {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(200, 173, 141, 0.35);
+  background: rgba(138, 105, 14, 0.34);
   border-radius: var(--radius-full);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--dm-gold);
+  background: var(--dm-accent);
 }
 
-/* Quick route fade transition (opacity only so position:fixed children stay viewport-anchored) */
+/* Route fade transition (opacity only so fixed children stay viewport-anchored) */
 @keyframes page-fade-in {
-  from {
-    opacity: 0.72;
-  }
-  to {
-    opacity: 1;
-  }
+  from { opacity: 0.78; }
+  to { opacity: 1; }
 }
 
 .page-transition {
-  animation: page-fade-in 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: page-fade-in 0.22s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Initial hidden state driven by GSAP ScrollTrigger.batch (no competing CSS transition) */
 @media (prefers-reduced-motion: no-preference) {
   [data-reveal][data-reveal-state="hidden"] {
     opacity: 0;
   }
 }
 
-@media (max-width: 768px) {
+/* Theme-aware logo swaps without JS hydration flicker */
+.logo-for-light { display: block; }
+.logo-for-dark { display: none; }
+
+:root[data-theme="dark"] .logo-for-light { display: none; }
+:root[data-theme="dark"] .logo-for-dark { display: block; }
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .logo-for-light { display: none; }
+  :root:not([data-theme="light"]) .logo-for-dark { display: block; }
+}
+
+@media (max-width: 639px) {
   h1 { font-size: var(--text-3xl); }
   h2 { font-size: var(--text-2xl); }
   h3 { font-size: var(--text-xl); }
   h4 { font-size: var(--text-lg); }
+
+  .eyebrow-pill {
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+    padding: 5px 11px;
+    white-space: nowrap;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

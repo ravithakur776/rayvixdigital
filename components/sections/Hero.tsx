@@ -18,10 +18,8 @@ export function Hero() {
           <div className={styles.heroGrid}>
             {/* Left Editorial Column */}
             <div className={styles.copyCol}>
-              <p className={styles.eyebrow} data-hero="eyebrow">
-                <span className={styles.sectionNum} aria-hidden="true">01</span>
-                <span className={styles.eyebrowLine} aria-hidden="true" />
-                <span>WEBSITES • BRANDING • GOOGLE • ADS</span>
+              <p className="eyebrow-pill" data-hero="eyebrow">
+                <span>01 · Websites • Branding • Google • Ads</span>
               </p>
 
               {/* Real spaces between every word and line in markup */}
@@ -38,7 +36,7 @@ export function Hero() {
                   <span className={styles.lineInner} data-hero="line">
                     bring you{" "}
                     <span className={styles.goldUnderlineWord}>
-                      <span className={styles.accent}>calls</span>
+                      <em className={styles.accent}>calls</em>
                       <span
                         className={styles.underlineDraw}
                         data-hero="underline"
@@ -94,25 +92,11 @@ export function Hero() {
               </p>
             </div>
 
-            {/* Right Peacock Mascot with scroll parallax & intro feather-fan rotation */}
+            {/* Right Peacock Mascot with scroll parallax & living motion */}
             <div className={styles.visualCol} data-hero="mascot">
               <ScrollParallax speed={0.07}>
                 <HeroMascot />
               </ScrollParallax>
-            </div>
-          </div>
-
-          {/* Simple Local Info Strip */}
-          <div className={styles.metaStrip}>
-            <div className={styles.metaItem}>
-              <span className={styles.metaDot} aria-hidden="true" />
-              <span>Mathura · Agra · Noida</span>
-            </div>
-            <div className={styles.metaItem}>
-              <span>Direct work with the founder</span>
-            </div>
-            <div className={styles.metaItem}>
-              <span>Hindi &amp; English support</span>
             </div>
           </div>
         </div>

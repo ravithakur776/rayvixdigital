@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 import styles from "./Logo.module.css";
 
 export interface LogoProps {
-  variant?: "light" | "dark";
+  variant?: "light" | "dark" | "auto";
   size?: "sm" | "md" | "lg";
   layout?: "horizontal" | "stacked" | "monogram";
   withLink?: boolean;
@@ -14,20 +14,17 @@ export interface LogoProps {
 }
 
 export function Logo({
-  variant = "light",
+  variant = "auto",
   size = "md",
   layout = "horizontal",
   withLink = true,
   priority = false,
   className,
 }: LogoProps) {
-  const isDark = variant === "dark";
-
-  // Dimensions based on size
   const monogramDimensions = {
     sm: { width: 32, height: 32 },
-    md: { width: 42, height: 42 },
-    lg: { width: 56, height: 56 },
+    md: { width: 40, height: 40 },
+    lg: { width: 54, height: 54 },
   }[size];
 
   const stackedDimensions = {
@@ -36,59 +33,101 @@ export function Logo({
     lg: { width: 240, height: 260 },
   }[size];
 
-  const variantClass = isDark ? styles.variantDark : styles.variantLight;
   const sizeClass = {
     sm: styles.sizeSm,
     md: styles.sizeMd,
     lg: styles.sizeLg,
   }[size];
 
-  let logoContent: React.ReactNode;
-
-  if (layout === "monogram") {
-    logoContent = (
-      <div className={cn(styles.monogram, className)}>
+  const renderMonogram = () => {
+    if (variant === "dark") {
+      return (
         <Image
-          src={isDark ? "/images/monogram-dark.png" : "/images/monogram-light.png"}
+          src="/images/monogram-dark.png"
           alt="Rayvix Digital Monogram"
           width={monogramDimensions.width}
           height={monogramDimensions.height}
           priority={priority}
         />
-      </div>
+      );
+    }
+    if (variant === "light") {
+      return (
+        <Image
+          src="/images/monogram-light.png"
+          alt="Rayvix Digital Monogram"
+          width={monogramDimensions.width}
+          height={monogramDimensions.height}
+          priority={priority}
+        />
+      );
+    }
+    // Auto theme-aware swap with zero hydration flash
+    return (
+      <>
+        <Image
+          src="/images/monogram-light.png"
+          alt="Rayvix Digital Monogram"
+          width={monogramDimensions.width}
+          height={monogramDimensions.height}
+          priority={priority}
+          className="logo-for-light"
+        />
+        <Image
+          src="/images/monogram-dark.png"
+          alt="Rayvix Digital Monogram"
+          width={monogramDimensions.width}
+          height={monogramDimensions.height}
+          priority={priority}
+          className="logo-for-dark"
+        />
+      </>
+    );
+  };
+
+  let logoContent: React.ReactNode;
+
+  if (layout === "monogram") {
+    logoContent = (
+      <div className={cn(styles.monogram, className)}>{renderMonogram()}</div>
     );
   } else if (layout === "stacked") {
     logoContent = (
-      <div className={cn(styles.logoWrapper, variantClass, sizeClass, className)}>
-        <Image
-          src={isDark ? "/images/logo-dark.png" : "/images/logo-light.png"}
-          alt="Rayvix Digital — Creative, Web & Systems Studio"
-          width={stackedDimensions.width}
-          height={stackedDimensions.height}
-          priority={priority}
-        />
+      <div className={cn(styles.logoWrapper, sizeClass, className)}>
+        {variant === "auto" ? (
+          <>
+            <Image
+              src="/images/logo-light.png"
+              alt="Rayvix Digital"
+              width={stackedDimensions.width}
+              height={stackedDimensions.height}
+              priority={priority}
+              className="logo-for-light"
+            />
+            <Image
+              src="/images/logo-dark.png"
+              alt="Rayvix Digital"
+              width={stackedDimensions.width}
+              height={stackedDimensions.height}
+              priority={priority}
+              className="logo-for-dark"
+            />
+          </>
+        ) : (
+          <Image
+            src={variant === "dark" ? "/images/logo-dark.png" : "/images/logo-light.png"}
+            alt="Rayvix Digital"
+            width={stackedDimensions.width}
+            height={stackedDimensions.height}
+            priority={priority}
+          />
+        )}
       </div>
     );
   } else {
-    // Horizontal layout (recommended for sticky header & navigation)
     logoContent = (
-      <div
-        className={cn(
-          styles.horizontalLockup,
-          variantClass,
-          sizeClass,
-          className
-        )}
-      >
-        <div className={styles.monogram}>
-          <Image
-            src={isDark ? "/images/monogram-dark.png" : "/images/monogram-light.png"}
-            alt="Rayvix Monogram"
-            width={monogramDimensions.width}
-            height={monogramDimensions.height}
-            priority={priority}
-          />
-        </div>
+      <div className={cn(styles.horizontalLockup, sizeClass, className)}>
+        <div className={styles.monogram}>{renderMonogram()}</div>
         <div className={styles.textGroup}>
           <span className={styles.brandName}>Rayvix</span>
           <span className={styles.brandTag}>Digital</span>

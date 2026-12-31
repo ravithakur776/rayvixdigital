@@ -68,16 +68,18 @@ export function SelectedWorkShowcase({ mode }: SelectedWorkShowcaseProps) {
       <div className={`container ${styles.innerContainer}`}>
         {/* Header */}
         <div className={styles.header}>
-          <p className={styles.eyebrow}>
-            {isHomepage && <span className={styles.sectionNum} aria-hidden="true">05</span>}
-            <span className={styles.eyebrowLine} aria-hidden="true" />
-            <span>SELECTED WORK</span>
+          <p className="eyebrow-pill">
+            {isHomepage ? "05 · Selected Work" : "Selected Work"}
           </p>
 
           {isHomepage ? (
-            <h2 className={styles.heading}>Real websites. Real businesses.</h2>
+            <h2 className={styles.heading}>
+              Real websites. Real <em>businesses.</em>
+            </h2>
           ) : (
-            <h1 className={styles.headingPage}>Real websites. Real businesses.</h1>
+            <h1 className={styles.headingPage}>
+              Real websites. Real <em>businesses.</em>
+            </h1>
           )}
 
           <p className={styles.sub}>

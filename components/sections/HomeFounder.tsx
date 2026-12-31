@@ -102,14 +102,12 @@ export function HomeFounder() {
 
           {/* Story with scrubbed pull-quote + staggered trust chips */}
           <div className={styles.copy}>
-            <p className={styles.eyebrow} data-reveal="">
-              <span aria-hidden="true">06</span>
-              <span className={styles.eyebrowLine} aria-hidden="true" />
-              <span>Founder</span>
+            <p className="eyebrow-pill" data-reveal="">
+              06 · Founder
             </p>
 
             <h2 className={styles.heading} data-reveal="">
-              Ravi Thakur, Founder
+              Ravi Thakur, <em>Founder</em>
             </h2>
 
             <blockquote className={styles.pullQuote} data-quote-block="">

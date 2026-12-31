@@ -1,7 +1,4 @@
-/* ============================================================
-   RAYVIX DIGITAL — Global Button System (Dark-Minimal)
-   Flat, sharp, zero gradients, zero shadows.
-   ============================================================ */
+/* Global Button System — Solid Maroon (Light) / Solid Gold (Dark) */
 
 .button {
   display: inline-flex;
@@ -9,10 +6,10 @@
   justify-content: center;
   gap: var(--space-2);
   font-family: var(--font-body);
-  font-weight: var(--font-medium);
-  letter-spacing: 0.04em;
+  font-weight: 600;
+  letter-spacing: 0.02em;
   text-decoration: none;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-full);
   border: 1px solid transparent;
   cursor: pointer;
   transition:
@@ -28,7 +25,7 @@
 }
 
 .button:focus-visible {
-  outline: 2px solid var(--dm-gold);
+  outline: 2px solid var(--dm-gold-bright);
   outline-offset: 3px;
 }
 
@@ -40,47 +37,46 @@
 }
 
 .sizeSm {
-  min-height: 38px;
-  padding: 0 var(--space-4);
-  font-size: var(--text-xs);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  min-height: 40px;
+  padding: 0 18px;
+  font-size: 0.8rem;
+  letter-spacing: 0.03em;
 }
 
 .sizeMd {
-  min-height: 44px;
-  padding: 0 var(--space-6);
-  font-size: var(--text-sm);
+  min-height: 46px;
+  padding: 0 24px;
+  font-size: 0.92rem;
 }
 
 .sizeLg {
-  min-height: 52px;
-  padding: 0 var(--space-8);
-  font-size: var(--text-base);
+  min-height: 54px;
+  padding: 0 30px;
+  font-size: 0.98rem;
 }
 
-/* Primary & Secondary: muted gold fill, matte near-black text */
+/* Primary: solid maroon in light mode, solid gold in dark mode */
 .variantPrimary,
 .variantSecondary {
-  background-color: var(--dm-gold);
-  color: var(--dm-bg);
-  border-color: var(--dm-gold);
+  background-color: var(--dm-accent);
+  color: var(--dm-accent-fg);
+  border-color: var(--dm-accent);
 }
 
 .variantPrimary:hover,
 .variantSecondary:hover {
-  background-color: var(--dm-gold-hover);
-  border-color: var(--dm-gold-hover);
-  color: var(--dm-bg);
-  transform: translateY(-1px) scale(1.015);
-  box-shadow: 0 10px 26px -10px rgba(223, 201, 171, 0.45);
+  background-color: var(--dm-accent-hover);
+  border-color: var(--dm-accent-hover);
+  color: var(--dm-accent-fg);
+  transform: translateY(-1px);
+  box-shadow: 0 14px 30px -14px rgba(92, 26, 36, 0.42);
 }
 
 .button:active {
-  transform: scale(0.99);
+  transform: scale(0.98);
 }
 
-/* Outline: hairline border, warm white text */
+/* Outline */
 .variantOutline,
 .variantOutlineLight {
   background-color: transparent;
@@ -91,10 +87,9 @@
 .variantOutline:hover,
 .variantOutlineLight:hover {
   background-color: var(--dm-surface-hover);
-  border-color: var(--dm-gold);
-  color: var(--dm-gold);
-  transform: translateY(-1px) scale(1.015);
-  box-shadow: 0 10px 26px -14px rgba(223, 201, 171, 0.25);
+  border-color: var(--dm-accent);
+  color: var(--dm-accent);
+  transform: translateY(-1px);
 }
 
 /* Ghost */
@@ -107,7 +102,7 @@
 
 .variantGhost:hover,
 .variantGhostLight:hover {
-  color: var(--dm-text-primary);
+  color: var(--dm-accent);
 }
 
 .fullWidth {

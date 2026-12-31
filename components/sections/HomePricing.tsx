@@ -57,14 +57,10 @@ export function HomePricing() {
     <section className={styles.section} aria-label="Pricing overview">
       <div className="container">
         <div className={styles.header} data-reveal="">
-          <p className={styles.eyebrow}>
-            <span aria-hidden="true">07</span>
-            <span className={styles.eyebrowLine} aria-hidden="true" />
-            <span>Pricing</span>
-          </p>
+          <p className="eyebrow-pill">07 · Pricing</p>
 
           <h2 className={styles.heading}>
-            Websites from <span className={styles.priceAccent}>₹15,000</span>. Care plans from <span className={styles.priceAccent}>₹2,999/month</span>.
+            Websites from <em className={styles.priceAccent}>₹15,000</em>. Care plans from <em className={styles.priceAccent}>₹2,999/month</em>.
           </h2>
 
           <p className={styles.lead}>

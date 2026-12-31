@@ -56,7 +56,7 @@ export const metadata: Metadata = {
 
 export default function Home() {
   return (
-    <div data-theme="dark-minimal">
+    <div>
       {/* Desktop-only subtle cursor-follow gold glow */}
       <CursorGlow />
 

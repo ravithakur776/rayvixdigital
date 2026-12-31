@@ -22,7 +22,7 @@ export function Footer() {
       <div className={styles.mainFooter}>
         <div className={cn("container", styles.grid)}>
           <div className={styles.brandCol}>
-            <Logo variant="dark" size="md" layout="horizontal" />
+            <Logo variant="auto" size="md" layout="horizontal" />
             <p className={styles.brandDescription}>
               Websites, Google profiles and content for clinics, coaching
               institutes and local businesses in Mathura, Agra and Noida.

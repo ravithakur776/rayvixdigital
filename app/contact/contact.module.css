@@ -120,15 +120,10 @@
 
 .qualifierWrap {
   margin-bottom: clamp(2.5rem, 5vw, 4rem);
-  padding: clamp(1.5rem, 3vw, 2.5rem);
-  background-color: #120d0f;
-  background-image: radial-gradient(
-    ellipse 70% 80% at 90% 10%,
-    rgba(96, 22, 34, 0.35) 0%,
-    transparent 70%
-  );
-  border: 1px solid var(--dm-border-gold);
-  border-radius: var(--radius-sm);
+  padding: clamp(1.75rem, 3vw, 2.5rem);
+  background-color: var(--dm-bg-deep);
+  border: 1px solid var(--dm-border);
+  border-radius: var(--radius-card);
 }
 
 .qualifierHeader {
@@ -259,6 +254,28 @@
   position: relative;
   width: min(56vw, 220px);
   aspect-ratio: 640 / 734;
+  border-radius: 28px;
+  background-color: var(--dm-mascot-frame-bg);
+  background-image: radial-gradient(ellipse 72% 68% at 50% 48%, rgba(92, 26, 36, 0.75) 0%, #1b080c 100%);
+  border: 1px solid rgba(201, 162, 39, 0.36);
+  overflow: hidden;
+  box-shadow: var(--dm-shadow-card-hover);
+}
+
+:global(:root[data-theme="dark"]) .mascotImgWrap {
+  background-color: transparent;
+  background-image: none;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  :global(:root:not([data-theme="light"])) .mascotImgWrap {
+    background-color: transparent;
+    background-image: none;
+    border-color: transparent;
+    box-shadow: none;
+  }
 }
 
 .mascotImg {

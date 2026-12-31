@@ -8,6 +8,7 @@ import { FREE_CHECK_WHATSAPP_URL } from "@/lib/contact-data";
 import { cn } from "@/lib/utils";
 import { Logo } from "@/components/ui/Logo";
 import { Button } from "@/components/ui/Button";
+import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { MobileNav } from "./MobileNav";
 import styles from "./Header.module.css";
 
@@ -61,7 +62,7 @@ export function Header() {
         className={cn(styles.header, isScrolled && styles.headerScrolled)}
       >
         <div className={cn("container", styles.inner)}>
-          <Logo variant="dark" size="md" layout="horizontal" priority />
+          <Logo variant="auto" size="md" layout="horizontal" priority />
 
           <nav
             ref={navRef}
@@ -95,6 +96,8 @@ export function Header() {
           </nav>
 
           <div className={styles.actions}>
+            <ThemeToggle />
+
             <div className={styles.desktopCta}>
               <Button href={FREE_CHECK_WHATSAPP_URL} variant="primary" size="sm">
                 Get My Free Check

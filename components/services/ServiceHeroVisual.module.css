@@ -5,10 +5,10 @@
   font-size: 0.62rem;
   font-weight: 600;
   letter-spacing: 0.14em;
-  color: var(--dm-bg);
-  background-color: var(--dm-gold);
-  padding: 3px 8px;
-  border-radius: var(--radius-sm);
+  color: var(--dm-accent-fg);
+  background-color: var(--dm-accent);
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
   width: fit-content;
 }
 
@@ -23,11 +23,11 @@
 
 .webCard {
   position: relative;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-card);
   overflow: hidden;
-  border: 1px solid var(--dm-border-gold);
-  background-color: #141012;
-  box-shadow: 0 24px 54px -20px rgba(0, 0, 0, 0.8);
+  border: 1px solid var(--dm-border);
+  background-color: var(--dm-surface);
+  box-shadow: var(--dm-shadow-card-hover);
 }
 
 .webBack {
@@ -51,8 +51,8 @@
   display: flex;
   align-items: center;
   gap: 5px;
-  padding: 7px 10px;
-  background-color: #0e0b0c;
+  padding: 8px 12px;
+  background-color: var(--dm-bg-deep);
   border-bottom: 1px solid var(--dm-border);
 }
 
@@ -60,7 +60,7 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background-color: rgba(244, 239, 230, 0.25);
+  background-color: var(--dm-border-strong);
 }
 
 .miniBar small {
@@ -88,13 +88,18 @@
 
 /* 2. Google Profile & Local SEO: Stylised Map */
 .mapPanel {
-  padding: 20px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--dm-border-gold);
-  background: radial-gradient(circle at 50% 40%, rgba(74, 14, 23, 0.45) 0%, #100d0e 76%);
+  padding: 24px;
+  border-radius: var(--radius-card);
+  border: 1px solid var(--dm-panel-border);
+  background: var(--dm-panel-bg-gradient);
+  color: var(--dm-panel-fg);
+  box-shadow: var(--dm-shadow-card);
   display: flex;
   flex-direction: column;
   gap: 14px;
+  --dm-text-primary: #fbf7f2;
+  --dm-text-muted: #e0d1c5;
+  --dm-border: rgba(255, 255, 255, 0.14);
 }
 
 .mapGrid {
@@ -235,10 +240,11 @@
 
 /* 4. Branding: Specimen Board */
 .brandBoard {
-  padding: 22px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--dm-border-gold);
-  background-color: #120e10;
+  padding: 24px;
+  border-radius: var(--radius-card);
+  border: 1px solid var(--dm-border);
+  background-color: var(--dm-surface);
+  box-shadow: var(--dm-shadow-card);
   display: flex;
   flex-direction: column;
   gap: 18px;
@@ -300,13 +306,17 @@
 
 /* 5. Ads: Dashboard Chart */
 .adsCard {
-  padding: 22px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--dm-border-gold);
-  background-color: #120e10;
+  padding: 24px;
+  border-radius: var(--radius-card);
+  border: 1px solid var(--dm-panel-border);
+  background: var(--dm-panel-bg-gradient);
+  color: var(--dm-panel-fg);
+  box-shadow: var(--dm-shadow-card);
   display: flex;
   flex-direction: column;
   gap: 14px;
+  --dm-text-primary: #fbf7f2;
+  --dm-text-muted: #e0d1c5;
 }
 
 .adsHead {
@@ -359,13 +369,20 @@
 
 /* 6. WhatsApp Automation: Chat Thread */
 .waThread {
-  padding: 20px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--dm-border-gold);
-  background-color: #120e10;
+  padding: 24px;
+  border-radius: var(--radius-card);
+  border: 1px solid var(--dm-panel-border);
+  background: var(--dm-panel-bg-gradient);
+  color: var(--dm-panel-fg);
+  box-shadow: var(--dm-shadow-card);
   display: flex;
   flex-direction: column;
   gap: 10px;
+  --dm-text-primary: #fbf7f2;
+  --dm-text-muted: #e0d1c5;
+  --dm-border: rgba(255, 255, 255, 0.14);
+  --dm-gold: #e8c76a;
+  --dm-border-gold: rgba(232, 199, 106, 0.45);
 }
 
 .waHead {

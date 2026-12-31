@@ -53,7 +53,7 @@
   letter-spacing: -0.02em;
   line-height: 0.85;
   color: transparent;
-  -webkit-text-stroke: 1px rgba(223, 201, 171, 0.1);
+  -webkit-text-stroke: 1px var(--dm-outline-stroke);
   pointer-events: none;
   user-select: none;
   white-space: nowrap;
@@ -239,11 +239,10 @@
 }
 
 .ctaCard {
-  background-color: var(--dm-bg-deep);
-  background-image: var(--dm-maroon-glow-section);
-  border: 1px solid var(--dm-border-gold);
-  border-radius: var(--radius-sm);
-  padding: clamp(2rem, 5vw, 4rem);
+  background: var(--dm-panel-bg-gradient);
+  border: 1px solid var(--dm-panel-border);
+  border-radius: var(--radius-card);
+  padding: clamp(2.25rem, 5vw, 4rem);
 }
 
 .ctaContent {
@@ -253,9 +252,9 @@
 .ctaTitle {
   font-family: var(--dm-font-display);
   font-size: clamp(1.75rem, 3.4vw, 2.5rem);
-  font-weight: var(--font-bold);
+  font-weight: 700;
   line-height: 1.1;
-  color: var(--dm-text-primary);
+  color: var(--dm-panel-fg);
   letter-spacing: -0.026em;
   margin: 0 0 var(--space-4) 0;
 }
@@ -263,7 +262,7 @@
 .ctaLead {
   font-size: var(--text-base);
   line-height: 1.7;
-  color: var(--dm-text-body);
+  color: var(--dm-panel-body);
   margin: 0 0 var(--space-8) 0;
 }
 
@@ -278,41 +277,31 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 48px;
-  padding: 0 var(--space-6);
-  border-radius: var(--radius-sm);
+  min-height: 50px;
+  padding: 0 28px;
+  border-radius: var(--radius-full);
   font-size: var(--text-sm);
-  font-weight: var(--font-semibold);
-  letter-spacing: 0.04em;
+  font-weight: 600;
   text-decoration: none;
-  transition:
-    background-color var(--duration-fast) var(--ease-out),
-    border-color var(--duration-fast) var(--ease-out),
-    color var(--duration-fast) var(--ease-out);
 }
 
 .ctaPrimaryLink {
-  background-color: var(--dm-gold);
-  color: var(--dm-bg);
-  border: 1px solid var(--dm-gold);
+  background-color: var(--dm-panel-gold);
+  color: #1a1210;
+  border: 1px solid var(--dm-panel-gold);
 }
 
-.ctaPrimaryLink:hover {
-  background-color: var(--dm-gold-hover);
-  border-color: var(--dm-gold-hover);
-  color: var(--dm-bg);
-}
+.ctaPrimaryLink:hover { opacity: 0.92; color: #1a1210; }
 
 .ctaSecondaryLink {
   background-color: transparent;
-  color: var(--dm-text-primary);
-  border: 1px solid var(--dm-border-gold);
+  color: var(--dm-panel-fg);
+  border: 1px solid rgba(255, 255, 255, 0.35);
 }
 
 .ctaSecondaryLink:hover {
-  background-color: var(--dm-gold-subtle);
-  border-color: var(--dm-gold);
-  color: var(--dm-gold);
+  border-color: var(--dm-panel-gold);
+  color: var(--dm-panel-gold);
 }
 
 .heroGrid {
@@ -323,10 +312,11 @@
 }
 
 .snapshotCard {
-  background-color: rgba(20, 14, 17, 0.92);
-  border: 1px solid var(--dm-border-gold);
-  border-radius: var(--radius-sm);
-  padding: clamp(1.5rem, 3vw, 2.25rem);
+  background-color: var(--dm-surface);
+  border: 1px solid var(--dm-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--dm-shadow-card);
+  padding: clamp(1.75rem, 3vw, 2.25rem);
 }
 
 .snapshotLabel {

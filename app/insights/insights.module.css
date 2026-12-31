@@ -115,9 +115,10 @@
 }
 
 .topicsCard {
-  background-color: rgba(20, 14, 17, 0.92);
-  border: 1px solid var(--dm-border-gold);
-  border-radius: var(--radius-sm);
+  background-color: var(--dm-surface);
+  border: 1px solid var(--dm-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--dm-shadow-card);
   padding: clamp(1.5rem, 3vw, 2.25rem);
 }
 
@@ -172,9 +173,10 @@
 .featuredCard {
   background-color: var(--dm-surface);
   border: 1px solid var(--dm-border);
-  border-left: 3px solid var(--dm-gold);
-  border-radius: var(--radius-sm);
-  padding: var(--space-12);
+  border-left: 4px solid var(--dm-accent);
+  border-radius: var(--radius-card);
+  box-shadow: var(--dm-shadow-card);
+  padding: clamp(2rem, 3.5vw, 3rem);
   max-width: 900px;
 }
 
@@ -195,14 +197,15 @@
 }
 
 .featuredBadge {
-  font-size: var(--text-xs);
-  letter-spacing: var(--tracking-wider);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  background-color: var(--dm-gold);
-  color: var(--dm-bg);
-  padding: var(--space-1) var(--space-3);
+  background-color: var(--dm-accent);
+  color: var(--dm-accent-fg);
+  padding: 5px 12px;
   border-radius: var(--radius-full);
-  font-weight: var(--font-semibold);
+  font-weight: 600;
 }
 
 .featuredCategory {
