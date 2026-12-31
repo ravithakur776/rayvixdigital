@@ -1,5 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-  <rect width="64" height="64" rx="10" fill="#0B090A" />
-  <rect x="2" y="2" width="60" height="60" rx="8" fill="none" stroke="#DFC9AB" stroke-opacity="0.7" stroke-width="2.5" />
-  <text x="32" y="43" text-anchor="middle" fill="#DFC9AB" font-family="'Helvetica Neue', Arial, sans-serif" font-size="34" font-weight="800" letter-spacing="-1">RV</text>
-</svg>
