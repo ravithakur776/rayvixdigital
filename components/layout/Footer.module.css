@@ -54,6 +54,27 @@
   flex-shrink: 0;
 }
 
+.serviceAreaNav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--dm-text-muted);
+}
+
+.serviceAreaNav a {
+  color: var(--dm-gold);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+
+.serviceAreaNav a:hover {
+  color: var(--dm-accent);
+  border-bottom-color: var(--dm-border-gold);
+}
+
 .colHeading {
   font-family: var(--font-mono);
   font-size: 0.72rem;

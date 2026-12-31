@@ -58,6 +58,16 @@ export function Footer() {
               <span className={styles.statusDot} aria-hidden="true" />
               <span>Based in Mathura, Uttar Pradesh</span>
             </div>
+
+            <nav className={styles.serviceAreaNav} aria-label="Service areas">
+              <Link href="/website-design-mathura">Mathura</Link>
+              <span aria-hidden="true">·</span>
+              <Link href="/website-design-vrindavan">Vrindavan</Link>
+              <span aria-hidden="true">·</span>
+              <Link href="/website-design-agra">Agra</Link>
+              <span aria-hidden="true">·</span>
+              <Link href="/contact">Noida</Link>
+            </nav>
           </div>
 
           <div>

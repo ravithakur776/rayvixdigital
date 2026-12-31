@@ -32,16 +32,35 @@ export const metadata: Metadata = {
 export default function PricingPage() {
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    name: `${SITE_CONFIG.name} Pricing`,
-    description:
-      "Website Build from ₹15,000 (2–4 weeks), Care Plan ₹2,999/month and Growth Plan ₹7,999/month.",
-    url: `${SITE_CONFIG.url}/pricing`,
-    provider: {
-      "@type": "Organization",
-      name: SITE_CONFIG.name,
-      url: SITE_CONFIG.url,
-    },
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: SITE_CONFIG.url },
+          { "@type": "ListItem", position: 2, name: "Pricing", item: `${SITE_CONFIG.url}/pricing` },
+        ],
+      },
+      {
+        "@type": "WebPage",
+        name: `${SITE_CONFIG.name} Pricing`,
+        description:
+          "Website Build from ₹15,000 (2–4 weeks), Care Plan ₹2,999/month and Growth Plan ₹7,999/month.",
+        url: `${SITE_CONFIG.url}/pricing`,
+        provider: {
+          "@type": ["LocalBusiness", "ProfessionalService"],
+          name: SITE_CONFIG.name,
+          url: SITE_CONFIG.url,
+        },
+      },
+      {
+        "@type": "FAQPage",
+        mainEntity: PRICING_FAQS.map((faq) => ({
+          "@type": "Question",
+          name: faq.question,
+          acceptedAnswer: { "@type": "Answer", text: faq.answer },
+        })),
+      },
+    ],
   };
 
   const whatsappCheckHref = `${STUDIO_TOUCHPOINTS.whatsappUrl}?text=${encodeURIComponent(

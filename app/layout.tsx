@@ -68,14 +68,19 @@ export const viewport: Viewport = {
 
 const LOCAL_BUSINESS_SCHEMA = {
   "@context": "https://schema.org",
-  "@type": "LocalBusiness",
+  "@type": ["LocalBusiness", "ProfessionalService"],
   name: SITE_CONFIG.name,
   description: SITE_CONFIG.description,
   url: SITE_CONFIG.url,
   image: `${SITE_CONFIG.url}/opengraph-image`,
   telephone: STUDIO_TOUCHPOINTS.phoneRaw,
   email: STUDIO_TOUCHPOINTS.email,
-  priceRange: "₹₹",
+  priceRange: "₹15,000+",
+  founder: {
+    "@type": "Person",
+    name: "Ravi Thakur",
+    jobTitle: "Founder",
+  },
   address: {
     "@type": "PostalAddress",
     addressLocality: "Mathura",
@@ -84,8 +89,24 @@ const LOCAL_BUSINESS_SCHEMA = {
   },
   areaServed: [
     { "@type": "City", name: "Mathura" },
+    { "@type": "City", name: "Vrindavan" },
     { "@type": "City", name: "Agra" },
     { "@type": "City", name: "Noida" },
+  ],
+  openingHoursSpecification: [
+    {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+      ],
+      opens: "10:00",
+      closes: "19:00",
+    },
   ],
   contactPoint: {
     "@type": "ContactPoint",

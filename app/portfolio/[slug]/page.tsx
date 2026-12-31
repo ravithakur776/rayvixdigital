@@ -69,8 +69,22 @@ export default async function CaseStudyPage({ params }: PageProps) {
     CASE_STUDY_PROJECTS.find((p) => p.caseStudy.slug !== cs.slug) ||
     CASE_STUDY_PROJECTS[0];
 
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: SITE_CONFIG.url },
+      { "@type": "ListItem", position: 2, name: "Portfolio", item: `${SITE_CONFIG.url}/portfolio` },
+      { "@type": "ListItem", position: 3, name: project.name, item: `${SITE_CONFIG.url}/portfolio/${cs.slug}` },
+    ],
+  };
+
   return (
     <div className={styles.page}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       {/* Oversized Story Hero */}
       <section className={styles.heroSection} aria-label={`${project.name} Case Study`}>
         <div className="container">

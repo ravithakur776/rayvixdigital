@@ -75,22 +75,34 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
 
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "Article",
-    headline: article.title,
-    description: article.excerpt,
-    author: {
-      "@type": "Person",
-      name: article.author.name,
-      jobTitle: article.author.role
-    },
-    publisher: {
-      "@type": "Organization",
-      name: SITE_CONFIG.name,
-      url: SITE_CONFIG.url
-    },
-    datePublished: article.publishedDate,
-    articleSection: article.category,
-    keywords: article.tags.join(", ")
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: SITE_CONFIG.url },
+          { "@type": "ListItem", position: 2, name: "Guides", item: `${SITE_CONFIG.url}/insights` },
+          { "@type": "ListItem", position: 3, name: article.title, item: `${SITE_CONFIG.url}/insights/${article.slug}` },
+        ],
+      },
+      {
+        "@type": "Article",
+        headline: article.title,
+        description: article.excerpt,
+        author: {
+          "@type": "Person",
+          name: article.author.name,
+          jobTitle: article.author.role,
+        },
+        publisher: {
+          "@type": "Organization",
+          name: SITE_CONFIG.name,
+          url: SITE_CONFIG.url,
+        },
+        datePublished: article.publishedDate,
+        articleSection: article.category,
+        keywords: article.tags.join(", "),
+      },
+    ],
   };
 
   return (

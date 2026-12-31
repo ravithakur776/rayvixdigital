@@ -58,9 +58,55 @@ export default async function ServiceDetailPage({ params }: PageProps) {
   const whatsappHref = `${STUDIO_TOUCHPOINTS.whatsappUrl}?text=${encodeURIComponent(
     service.whatsappMessage
   )}`;
+  const serviceUrl = `${SITE_CONFIG.url}/services/${service.slug}`;
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: SITE_CONFIG.url },
+          { "@type": "ListItem", position: 2, name: "Services", item: `${SITE_CONFIG.url}/services` },
+          { "@type": "ListItem", position: 3, name: service.title, item: serviceUrl },
+        ],
+      },
+      {
+        "@type": "Service",
+        name: service.title,
+        serviceType: service.title,
+        description: service.shortLine,
+        url: serviceUrl,
+        provider: {
+          "@type": ["LocalBusiness", "ProfessionalService"],
+          name: SITE_CONFIG.name,
+          url: SITE_CONFIG.url,
+          telephone: STUDIO_TOUCHPOINTS.phoneRaw,
+        },
+        areaServed: [
+          { "@type": "City", name: "Mathura" },
+          { "@type": "City", name: "Vrindavan" },
+          { "@type": "City", name: "Agra" },
+          { "@type": "City", name: "Noida" },
+        ],
+      },
+      {
+        "@type": "FAQPage",
+        mainEntity: service.faqs.map((faq) => ({
+          "@type": "Question",
+          name: faq.question,
+          acceptedAnswer: { "@type": "Answer", text: faq.answer },
+        })),
+      },
+    ],
+  };
 
   return (
     <div className={styles.page}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       {/* Hero */}
       <section className={styles.hero} aria-label={`${service.title} Overview`}>
         <div className="container">
