@@ -10,6 +10,7 @@ import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { BrandFlash } from "@/components/motion/BrandFlash";
 import { PageTransitionCurtain } from "@/components/motion/PageTransitionCurtain";
 import { CustomCursor } from "@/components/motion/CustomCursor";
+import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import "@/styles/globals.css";
 import "@/styles/fonts.css";
 
@@ -60,10 +61,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#FBF7F2" },
-    { media: "(prefers-color-scheme: dark)", color: "#0B090A" },
-  ],
+  themeColor: "#FBF7F2",
   width: "device-width",
   initialScale: 1,
 };
@@ -103,8 +101,8 @@ const LOCAL_BUSINESS_SCHEMA = {
   ],
 };
 
-// Tiny synchronous FOUC-prevention script (runs before first paint)
-const THEME_INIT_SCRIPT = `(function(){try{var s=localStorage.getItem("color-scheme");var m=document.querySelector('meta[name="color-scheme"]');var d=s==="dark"||(!s&&window.matchMedia("(prefers-color-scheme: dark)").matches);var t=s==="light"?"light":d?"dark":"light";document.documentElement.setAttribute("data-theme",t);if(m)m.setAttribute("content",s||"light dark");}catch(e){}})();`;
+// Strict LIGHT default on every first visit; switches to dark ONLY if user chose & saved dark
+const THEME_INIT_SCRIPT = `(function(){try{var s=localStorage.getItem("color-scheme");var t=s==="dark"?"dark":"light";document.documentElement.setAttribute("data-theme",t);var m=document.querySelector('meta[name="color-scheme"]');if(m)m.setAttribute("content",t);var tc=document.querySelector('meta[name="theme-color"]');if(tc)tc.setAttribute("content",t==="dark"?"#0B090A":"#FBF7F2");}catch(e){document.documentElement.setAttribute("data-theme","light");}})();`;
 
 export default function RootLayout({
   children,
@@ -114,12 +112,13 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      data-theme="light"
       className={`${playfairDisplay.variable} ${inter.variable} ${jetbrainsMono.variable}`}
       data-scroll-behavior="smooth"
       suppressHydrationWarning
     >
       <head>
-        <meta name="color-scheme" content="light dark" />
+        <meta name="color-scheme" content="light" />
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
       <body>
@@ -160,6 +159,7 @@ export default function RootLayout({
         <Footer />
 
         <WhatsAppFloat />
+        <SmoothScroll />
         <ScrollReveal />
         <BrandFlash />
         <PageTransitionCurtain />

@@ -7,6 +7,7 @@ import { Accordion } from "@/components/ui/Accordion";
 import { PAYMENT_TERMS, PRICING_FAQS } from "@/lib/pricing-data";
 import { STUDIO_TOUCHPOINTS } from "@/lib/contact-data";
 import { SITE_CONFIG } from "@/lib/constants";
+import { ScrollParallax } from "@/components/ui/ScrollParallax";
 import styles from "./pricing.module.css";
 
 export const metadata: Metadata = {
@@ -56,9 +57,11 @@ export default function PricingPage() {
 
       {/* Hero */}
       <section className={styles.heroSection} aria-label="Pricing introduction">
-        <span className={styles.heroBgWord} aria-hidden="true">
-          ₹15,000
-        </span>
+        <ScrollParallax speed={-0.06} className={styles.heroBgWrap}>
+          <span className={styles.heroBgWord} aria-hidden="true">
+            ₹15,000
+          </span>
+        </ScrollParallax>
         <div className={styles.container}>
           <nav className={styles.breadcrumbs} aria-label="Breadcrumb navigation">
             <Link href="/" className={styles.breadcrumbLink}>Home</Link>

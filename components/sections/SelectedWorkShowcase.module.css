@@ -20,10 +20,17 @@
   isolation: isolate;
 }
 
-.bgWord {
+.bgWordWrap {
   position: absolute;
   top: clamp(2rem, 6vw, 4.5rem);
   right: -2vw;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+}
+
+.bgWord {
+  display: block;
   font-family: var(--dm-font-display);
   font-size: clamp(7.5rem, 25vw, 20rem);
   font-weight: 700;
@@ -31,10 +38,7 @@
   line-height: 0.85;
   color: transparent;
   -webkit-text-stroke: 1px var(--dm-outline-stroke);
-  pointer-events: none;
-  user-select: none;
   white-space: nowrap;
-  z-index: 0;
 }
 
 .innerContainer {
@@ -474,6 +478,18 @@
   .ctaStrip {
     flex-direction: row;
     align-items: center;
+  }
+}
+
+@media (min-width: 1280px) {
+  .sectionPortfolio .card:not(.cardFlagship):nth-child(even) {
+    transform: translateX(10px);
+  }
+  .sectionPortfolio .card:not(.cardFlagship):nth-child(odd) {
+    transform: translateX(-10px);
+  }
+  .sectionPortfolio .card:not(.cardFlagship):hover {
+    transform: translateY(-4px) translateX(0);
   }
 }
 

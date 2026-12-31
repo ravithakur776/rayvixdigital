@@ -1,14 +1,40 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useRef } from "react";
 import Link from "next/link";
 import { SITE_CONFIG, NAV_LINKS, SERVICE_CATEGORIES, SOCIAL_LINKS } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 import { Logo } from "@/components/ui/Logo";
+import { gsap, registerGsap, prefersReducedMotion } from "@/lib/motion";
 import styles from "./Footer.module.css";
 
 export function Footer() {
   const currentYear = 2026;
+  const wordmarkRef = useRef<HTMLSpanElement>(null);
+
+  useEffect(() => {
+    const el = wordmarkRef.current;
+    if (!el || prefersReducedMotion()) return;
+    registerGsap();
+
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        el,
+        { backgroundPosition: "0% 50%" },
+        {
+          backgroundPosition: "100% 50%",
+          ease: "none",
+          scrollTrigger: {
+            trigger: el,
+            start: "top bottom",
+            end: "bottom top",
+            scrub: 0.45,
+          },
+        }
+      );
+    });
+    return () => ctx.revert();
+  }, []);
 
   const scrollToTop = () => {
     window.scrollTo({
@@ -151,9 +177,11 @@ export function Footer() {
         </div>
       </div>
 
-      {/* Oversized very-low-opacity monumental footer wordmark */}
+      {/* Oversized monumental footer wordmark with scroll-driven gold gradient sheen */}
       <div className={styles.wordmarkBand} aria-hidden="true">
-        <span className={styles.wordmarkText}>RAYVIX</span>
+        <span ref={wordmarkRef} className={styles.wordmarkText}>
+          RAYVIX
+        </span>
       </div>
     </footer>
   );

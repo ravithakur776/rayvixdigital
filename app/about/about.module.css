@@ -90,10 +90,17 @@
   border-bottom: 1px solid var(--dm-border);
 }
 
-.bgWord {
+.bgWordWrap {
   position: absolute;
   top: clamp(0.5rem, 3vw, 2rem);
   right: -2vw;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+}
+
+.bgWord {
+  display: block;
   font-family: var(--dm-font-display);
   font-size: clamp(7rem, 26vw, 22rem);
   font-weight: var(--font-bold);
@@ -101,10 +108,7 @@
   line-height: 0.85;
   color: transparent;
   -webkit-text-stroke: 1px var(--dm-outline-stroke);
-  pointer-events: none;
-  user-select: none;
   white-space: nowrap;
-  z-index: 0;
 }
 
 .innerContainer {

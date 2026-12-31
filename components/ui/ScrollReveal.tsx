@@ -11,9 +11,9 @@ import {
 } from "@/lib/motion";
 
 /**
- * Global GSAP ScrollTrigger.batch reveal system across all pages.
- * - [data-reveal]: staggered rise + fade (once)
- * - [data-mask-img]: clip-path reveal + inner parallax scale 1.15 -> 1
+ * Global GSAP ScrollTrigger.batch choreography across all pages:
+ * - [data-reveal]: staggered depth settle (slight rotateX on desktop + rise + fade, once)
+ * - [data-mask-img]: clip-path reveal + inner image scale parallax 1.12 -> 1
  */
 export function ScrollReveal() {
   const pathname = usePathname();
@@ -28,13 +28,14 @@ export function ScrollReveal() {
     if (prefersReducedMotion()) {
       targets.forEach((el) => {
         el.setAttribute("data-reveal-state", "visible");
-        gsap.set(el, { clearProps: "all", opacity: 1, y: 0 });
+        gsap.set(el, { clearProps: "all", opacity: 1, y: 0, rotateX: 0 });
       });
       return;
     }
 
+    const isDesktop = window.innerWidth >= 1024;
+
     const ctx = gsap.context(() => {
-      // Mark above-fold visible immediately so hero/LCP never waits
       const belowFold: HTMLElement[] = [];
       targets.forEach((el) => {
         const rect = el.getBoundingClientRect();
@@ -42,7 +43,12 @@ export function ScrollReveal() {
           el.setAttribute("data-reveal-state", "visible");
         } else {
           el.setAttribute("data-reveal-state", "hidden");
-          gsap.set(el, { opacity: 0, y: 24 });
+          gsap.set(el, {
+            opacity: 0,
+            y: isDesktop ? 26 : 16,
+            rotateX: isDesktop ? 3.5 : 0,
+            transformPerspective: 1000,
+          });
           belowFold.push(el);
         }
       });
@@ -58,16 +64,16 @@ export function ScrollReveal() {
             gsap.to(batch, {
               opacity: 1,
               y: 0,
+              rotateX: 0,
               duration: MOTION.durationEntrance,
               ease: MOTION.easeEntrance,
-              stagger: { amount: 0.22, from: "start" },
+              stagger: { amount: 0.24, from: "start" },
               clearProps: "transform",
             });
           },
         });
       }
 
-      // Clip-path mask reveals + subtle inner image scale parallax
       const maskImgs = Array.from(
         document.querySelectorAll<HTMLElement>("[data-mask-img]")
       );
@@ -87,10 +93,10 @@ export function ScrollReveal() {
             },
           }
         );
-        if (img && window.innerWidth >= 1024) {
+        if (img && isDesktop) {
           gsap.fromTo(
             img,
-            { scale: 1.15 },
+            { scale: 1.12 },
             {
               scale: 1,
               ease: "none",
@@ -106,7 +112,7 @@ export function ScrollReveal() {
       });
     });
 
-    const refreshTimer = window.setTimeout(() => ScrollTrigger.refresh(), 120);
+    const refreshTimer = window.setTimeout(() => ScrollTrigger.refresh(), 140);
 
     return () => {
       window.clearTimeout(refreshTimer);

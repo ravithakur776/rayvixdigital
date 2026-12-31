@@ -8,6 +8,7 @@ import {
   STUDIO_PRINCIPLES,
 } from "@/lib/about-data";
 import { SITE_CONFIG } from "@/lib/constants";
+import { ScrollParallax } from "@/components/ui/ScrollParallax";
 import styles from "./about.module.css";
 
 export const metadata: Metadata = {
@@ -89,9 +90,11 @@ export default function AboutPage() {
 
       {/* 2. Founder Story */}
       <section className={styles.founderSection} aria-label="Founder story">
-        <span className={styles.bgWord} aria-hidden="true">
-          RAVI
-        </span>
+        <ScrollParallax speed={-0.06} className={styles.bgWordWrap}>
+          <span className={styles.bgWord} aria-hidden="true">
+            RAVI
+          </span>
+        </ScrollParallax>
         <div className={`container ${styles.innerContainer}`}>
           <div className={styles.founderGrid}>
             <div className={styles.founderPhotoFrame}>

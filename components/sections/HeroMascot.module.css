@@ -33,16 +33,6 @@
   overflow: visible;
 }
 
-@media (prefers-color-scheme: dark) {
-  :global(:root:not([data-theme="light"])) .stage {
-    background-color: transparent;
-    background-image: none;
-    border-color: transparent;
-    box-shadow: none;
-    overflow: visible;
-  }
-}
-
 .glow {
   position: absolute;
   inset: -14%;

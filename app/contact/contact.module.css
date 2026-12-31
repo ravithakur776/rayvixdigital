@@ -269,15 +269,6 @@
   box-shadow: none;
 }
 
-@media (prefers-color-scheme: dark) {
-  :global(:root:not([data-theme="light"])) .mascotImgWrap {
-    background-color: transparent;
-    background-image: none;
-    border-color: transparent;
-    box-shadow: none;
-  }
-}
-
 .mascotImg {
   width: 100%;
   height: 100%;

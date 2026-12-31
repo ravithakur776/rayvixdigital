@@ -4,6 +4,7 @@ import React, { useLayoutEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { Flip, registerGsap, prefersReducedMotion, MOTION } from "@/lib/motion";
+import { ScrollParallax } from "@/components/ui/ScrollParallax";
 import {
   SELECTED_WORK,
   WORK_CATEGORIES,
@@ -61,9 +62,11 @@ export function SelectedWorkShowcase({ mode }: SelectedWorkShowcaseProps) {
       aria-label="Selected Work"
     >
       {!isHomepage && (
-        <span className={styles.bgWord} aria-hidden="true">
-          WORK
-        </span>
+        <ScrollParallax speed={-0.06} className={styles.bgWordWrap}>
+          <span className={styles.bgWord} aria-hidden="true">
+            WORK
+          </span>
+        </ScrollParallax>
       )}
       <div className={`container ${styles.innerContainer}`}>
         {/* Header */}
