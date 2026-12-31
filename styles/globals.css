@@ -306,11 +306,8 @@ main[tabindex="-1"]:focus {
   animation: page-fade-in 0.22s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  [data-reveal][data-reveal-state="hidden"] {
-    opacity: 0;
-  }
-}
+/* Initial reveal opacity is managed directly by GSAP with scroll safety fallback
+   so no section can ever remain stuck invisible after fast/jump scrolling. */
 
 /* Theme-aware logo swaps without JS hydration flicker (strict light default) */
 .logo-for-light { display: block; }
